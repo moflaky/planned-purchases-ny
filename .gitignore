@@ -1,0 +1,18 @@
+# Build output
+target/
+node_modules/
+dist/
+
+# Terraform: state can hold secrets, so it stays on the owner's computer
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+
+# Secrets and local working files
+.env
+.env.*
+.dev.vars
+.wrangler/
+.local/

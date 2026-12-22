@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "projects.json",
+  "description": "The one data file the site loads. Rules that span fields are checked in crates/core.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "source_updated_at",
+    "equipment_types",
+    "projects",
+    "closed_ids"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "generated_at": {
+      "$ref": "#/$defs/utcTimestamp"
+    },
+    "source_updated_at": {
+      "$ref": "#/$defs/utcTimestamp"
+    },
+    "equipment_types": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/equipmentType"
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/project"
+      }
+    },
+    "closed_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "utcTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "equipmentType": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      }
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "types",
+        "facility",
+        "city",
+        "county",
+        "stage",
+        "stage_label",
+        "cost_usd",
+        "received_on",
+        "status_on",
+        "description"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "types": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "facility": {
+          "type": "string"
+        },
+        "city": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "county": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stage": {
+          "enum": [
+            "review",
+            "approved",
+            "construction"
+          ]
+        },
+        "stage_label": {
+          "enum": [
+            "Under state review",
+            "Conditionally approved",
+            "Approved, not started",
+            "Under construction"
+          ]
+        },
+        "cost_usd": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "received_on": {
+          "$ref": "#/$defs/date"
+        },
+        "status_on": {
+          "$ref": "#/$defs/date"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

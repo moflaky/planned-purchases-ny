@@ -26,7 +26,7 @@ Only the fundamentals this code leans on. Line links point at real code.
 
 **What it is.** `Option<T>` is a value or nothing. `Result<T, E>` is success or an error. Rust has no null, so the compiler makes you handle the empty case.
 
-**Here.** [`cost_usd`](../../crates/core/src/contract.rs#L54) is `Option<NonZeroU64>`: no cost, or a cost above zero. A cost of 0 cannot be stored. [`validate`](../../crates/core/src/contract.rs#L101) returns `Result<(), Vec<Violation>>`, so one run reports every broken rule.
+**Here.** [`cost_usd`](../../crates/core/src/contract.rs#L54) is `Option<NonZeroU64>`: no cost, or a cost above zero. A cost of 0 cannot be stored. [`validate`](../../crates/core/src/contract.rs#L125) returns `Result<(), Vec<Violation>>`, so one run reports every broken rule.
 
 One catch: serde lets an `Option` field be missing from the JSON. The contract requires the key, so [`present`](../../crates/core/src/contract.rs#L60) turns that off.
 
@@ -38,7 +38,7 @@ One catch: serde lets an `Option` field be missing from the JSON. The contract r
 
 **What it is.** Every value has one owner and is freed when the owner goes away. `&T` borrows a value to read it without taking it over.
 
-**Here.** [`validate`](../../crates/core/src/contract.rs#L101) takes `&self`, so the caller keeps the file and can write it afterwards. Its [sets of ids](../../crates/core/src/contract.rs#L109) are `HashSet<&str>`: they point into the file and copy nothing. A `Violation` outlives the loop, so it [clones](../../crates/core/src/contract.rs#L116) the id. [`map_status`](../../crates/source-ny/src/status.rs#L10) borrows the text and copies it only for wording it does not know.
+**Here.** [`validate`](../../crates/core/src/contract.rs#L125) takes `&self`, so the caller keeps the file and can write it afterwards. Its [sets of ids](../../crates/core/src/contract.rs#L133) are `HashSet<&str>`: they point into the file and copy nothing. A `Violation` outlives the loop, so it [clones](../../crates/core/src/contract.rs#L166) the id. [`map_status`](../../crates/source-ny/src/status.rs#L10) borrows the text and copies it only for wording it does not know.
 
 **Trade-off.** Borrowing avoids copies but ties lifetimes together. Cloning an id for an error message costs almost nothing and keeps the types simple.
 

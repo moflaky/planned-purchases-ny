@@ -143,3 +143,34 @@ fn validate_reports_each_broken_rule_at_once() {
         ])
     );
 }
+
+#[test]
+fn validate_reports_blank_and_repeated_values() {
+    let mut file = accept(json(SAMPLE)).expect("sample is accepted");
+    file.equipment_types[0].label = " ".to_string();
+    file.equipment_types.push(file.equipment_types[1].clone());
+    file.closed_ids.push(file.closed_ids[0].clone());
+    file.projects[0].city = Some(String::new());
+    let repeated = file.projects[2].types[0].clone();
+    file.projects[2].types.push(repeated.clone());
+
+    assert_eq!(
+        file.validate(),
+        Err(vec![
+            Violation::Blank {
+                owner: "equipment type 0".to_string(),
+                field: "label",
+            },
+            Violation::DuplicateTypeId(file.equipment_types[1].id.clone()),
+            Violation::DuplicateClosedId(file.closed_ids[0].clone()),
+            Violation::Blank {
+                owner: "project 0".to_string(),
+                field: "city",
+            },
+            Violation::RepeatedType {
+                project: file.projects[2].id.clone(),
+                type_id: repeated,
+            },
+        ])
+    );
+}

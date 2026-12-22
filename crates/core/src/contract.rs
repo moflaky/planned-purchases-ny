@@ -69,11 +69,29 @@ where
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Violation {
     WrongSchemaVersion(u32),
-    NoTypes { project: String },
-    UnknownType { project: String, type_id: String },
+    /// A text field is empty or only spaces. `owner` says whose it is.
+    Blank {
+        owner: String,
+        field: &'static str,
+    },
+    DuplicateTypeId(String),
+    DuplicateClosedId(String),
+    RepeatedType {
+        project: String,
+        type_id: String,
+    },
+    NoTypes {
+        project: String,
+    },
+    UnknownType {
+        project: String,
+        type_id: String,
+    },
     DuplicateProjectId(String),
     ListedAndClosed(String),
-    StageMismatch { project: String },
+    StageMismatch {
+        project: String,
+    },
 }
 
 impl fmt::Display for Violation {
@@ -81,6 +99,12 @@ impl fmt::Display for Violation {
         match self {
             Self::WrongSchemaVersion(found) => {
                 write!(f, "schema_version is {found}, expected {SCHEMA_VERSION}")
+            }
+            Self::Blank { owner, field } => write!(f, "{owner} has a blank {field}"),
+            Self::DuplicateTypeId(id) => write!(f, "equipment type {id:?} appears twice"),
+            Self::DuplicateClosedId(id) => write!(f, "{id} is in closed_ids twice"),
+            Self::RepeatedType { project, type_id } => {
+                write!(f, "project {project} lists type {type_id:?} twice")
             }
             Self::NoTypes { project } => write!(f, "project {project} has no types"),
             Self::UnknownType { project, type_id } => {
@@ -106,12 +130,38 @@ impl ProjectsFile {
         }
 
         // These sets borrow the strings in `self`; nothing is copied.
-        let known_types: HashSet<&str> =
-            self.equipment_types.iter().map(|t| t.id.as_str()).collect();
-        let closed: HashSet<&str> = self.closed_ids.iter().map(String::as_str).collect();
+        let mut known_types: HashSet<&str> = HashSet::new();
+        for (index, kind) in self.equipment_types.iter().enumerate() {
+            let owner = || format!("equipment type {index}");
+            require_text(&mut violations, owner, "id", &kind.id);
+            require_text(&mut violations, owner, "label", &kind.label);
+            if !known_types.insert(&kind.id) {
+                violations.push(Violation::DuplicateTypeId(kind.id.clone()));
+            }
+        }
+        let mut closed: HashSet<&str> = HashSet::new();
+        for id in &self.closed_ids {
+            if !closed.insert(id) {
+                violations.push(Violation::DuplicateClosedId(id.clone()));
+            }
+        }
         let mut seen: HashSet<&str> = HashSet::new();
 
-        for project in &self.projects {
+        for (index, project) in self.projects.iter().enumerate() {
+            // Named by position, because the id itself may be the blank field.
+            let owner = || format!("project {index}");
+            for (field, value) in [
+                ("id", Some(&project.id)),
+                ("title", Some(&project.title)),
+                ("facility", Some(&project.facility)),
+                ("city", project.city.as_ref()),
+                ("county", project.county.as_ref()),
+                ("description", Some(&project.description)),
+            ] {
+                if let Some(value) = value {
+                    require_text(&mut violations, owner, field, value);
+                }
+            }
             if !seen.insert(&project.id) {
                 violations.push(Violation::DuplicateProjectId(project.id.clone()));
             }
@@ -123,7 +173,14 @@ impl ProjectsFile {
                     project: project.id.clone(),
                 });
             }
+            let mut listed: HashSet<&str> = HashSet::new();
             for type_id in &project.types {
+                if !listed.insert(type_id) {
+                    violations.push(Violation::RepeatedType {
+                        project: project.id.clone(),
+                        type_id: type_id.clone(),
+                    });
+                }
                 if !known_types.contains(type_id.as_str()) {
                     violations.push(Violation::UnknownType {
                         project: project.id.clone(),
@@ -143,5 +200,19 @@ impl ProjectsFile {
         } else {
             Err(violations)
         }
+    }
+}
+
+fn require_text(
+    violations: &mut Vec<Violation>,
+    owner: impl Fn() -> String,
+    field: &'static str,
+    value: &str,
+) {
+    if value.trim().is_empty() {
+        violations.push(Violation::Blank {
+            owner: owner(),
+            field,
+        });
     }
 }

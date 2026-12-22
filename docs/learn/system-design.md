@@ -54,7 +54,7 @@ Each project:
 
 There is no `region` field: the county already says where a project is.
 
-The schema cannot say that each type id exists, that project ids are unique, that no id is both open and closed, or that a label belongs to its stage. [`validate`](../../crates/core/src/contract.rs#L101) checks those.
+The schema requires text fields to hold at least one non-space character, and forbids a repeated id in `closed_ids` or in one project's `types`. It cannot say that each type id exists, that equipment type ids and project ids are unique, that no id is both open and closed, or that a label belongs to its stage. [`validate`](../../crates/core/src/contract.rs#L125) checks those, and repeats the schema's text and duplicate rules.
 
 ## Decisions
 

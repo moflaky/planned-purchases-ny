@@ -49,3 +49,13 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      # Only Chromium: the tests are about layout and behaviour at two widths.
+      - run: npx playwright install --with-deps --only-shell chromium
+      # Builds again, then drives the built page at 390 and 1,360 px.
+      - run: npm run test:e2e
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-results
+          path: web/test-results
+          retention-days: 7

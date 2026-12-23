@@ -1,0 +1,75 @@
+.map-panel {
+  padding: 8px 0 10px;
+  background: var(--sea);
+}
+
+.map {
+  position: relative;
+}
+.map svg {
+  display: block;
+}
+
+.county {
+  fill: var(--paper);
+  stroke: #a98f78;
+  stroke-width: 0.8px;
+  vector-effect: non-scaling-stroke;
+}
+.county.has-projects {
+  fill: #f3e0c8;
+}
+.county.highlighted {
+  fill: #e6b98a;
+}
+
+.pin-lines line {
+  stroke: var(--ink);
+  stroke-width: 1px;
+}
+.pin-lines circle {
+  fill: var(--ink);
+}
+
+.pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* The whole 44 px circle is the target; the dot inside is what shows. */
+.pin {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  pointer-events: auto;
+}
+.pin-count {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 2.5px solid var(--white);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 800;
+}
+.pin.current .pin-count,
+.pin[aria-pressed="true"] .pin-count {
+  width: 42px;
+  height: 42px;
+  background: var(--pink);
+}
+
+.map-help {
+  padding: 0 20px;
+}

@@ -68,8 +68,62 @@ Measured on the `workers.dev` address:
 | `.json`, `.css` | yes (weak `W/` when compressed) | `304`, no body |
 | `.html` | no | `200`, downloaded again |
 
-All send `Cache-Control: public, max-age=0, must-revalidate`. A `_headers` file
-that adds `no-transform` restores the HTML `ETag`, but we have not added one.
+All send `Cache-Control: public, max-age=0, must-revalidate`, Cloudflare's
+default. Adding `no-transform` restores the HTML `ETag`, but we have not: the
+page is about 2 KB compressed.
+
+## Security headers
+
+[`web/public/_headers`](../web/public/_headers) is copied into the build, and
+Cloudflare adds its lines to every reply. The browser tests run under the same
+file. To see Cloudflare's own code apply it, without an account:
+
+```sh
+cd web && npm ci && npm run build
+cd ../infra && npm ci && npx wrangler dev --local
+```
+
+## A narrower token
+
+The token in use can change every Worker in the account. Deploying a Worker can
+also attach the account's databases to it, so a stolen token reaches further than
+this site. Cloudflare can limit a token to one Worker, and `wrangler deploy` to a
+Worker that already exists needs only the role **Editor** on it
+([Cloudflare's table](https://developers.cloudflare.com/workers/authorization/workers/#wrangler)).
+
+1. In the Cloudflare dashboard, open **Manage account**, **Settings**, **Access
+   management**, **Account API tokens**, and select **Create token**
+   ([Cloudflare's steps](https://developers.cloudflare.com/fundamentals/api/get-started/account-owned-tokens/)).
+2. Start from scratch. For the scope choose **Specified Workers** and only
+   `planned-purchases-ny`; for **Individual Workers** choose **Editor**. Add
+   nothing else.
+3. In GitHub, open **Settings**, **Environments**, **production**, and replace
+   the value of `CLOUDFLARE_API_TOKEN`. The account id stays the same.
+4. Start one refresh by hand and check that it passes.
+5. Then take the old token out of use. Terraform still needs one with **Admin**
+   on all Workers if it must create or delete the Worker; keep that off GitHub.
+
+## Cost and limits
+
+Checked on 2026-12-22 in each service's own documentation.
+
+| What | Limit | Our use |
+|---|---|---|
+| [Static file requests](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/) | Free and unlimited; storage is free | Every request |
+| [Files per version](https://developers.cloudflare.com/workers/platform/limits/) | 20,000, up to 25 MiB each | 8 files, each under 0.1 MB |
+| [Workers per account](https://developers.cloudflare.com/workers/platform/limits/) | 100 on the free plan | 1 |
+| [GitHub runner minutes](https://docs.github.com/en/billing/concepts/product-billing/github-actions) | Standard runners are free for public repositories | One run a day |
+| GitHub artifacts | 500 MB on the free plan, shared by the account | About 0.1 MB a day, kept 7 days |
+| GitHub caches | 10 GB a repository, then old ones are deleted | About 2 GB |
+| [The state's API](https://dev.socrata.com/docs/app-tokens.html) | Free; without a key, busy addresses may be slowed | 6 requests a day |
+
+A very popular day changes nothing. There is no script to run, so no request
+counts against the account's 100,000 a day, and other Workers in the account keep
+that whole allowance.
+
+What would change this: adding a `main` script or `run_worker_first`, turning on
+Workers Caching, making the repository private, using larger runners, or raising
+GitHub's cache limit.
 
 ## One rule
 

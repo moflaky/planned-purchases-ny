@@ -1,0 +1,48 @@
+// Text for money, dates and places.
+
+export const NO_COST = "Cost not given";
+
+const MONTHS = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+];
+
+/** "$47K", "$5.9M", "$178M": short enough for a list row. */
+export function formatCostShort(cost: number | null): string {
+  if (cost === null || cost <= 0) return NO_COST;
+  // Each unit starts where the one below would round up to 1000 of itself.
+  if (cost >= 999_500_000) return `$${(cost / 1e9).toFixed(1)}B`;
+  if (cost >= 99_950_000) return `$${Math.round(cost / 1e6)}M`;
+  if (cost >= 999_500) return `$${(cost / 1e6).toFixed(1)}M`;
+  if (cost >= 1_000) return `$${Math.round(cost / 1e3)}K`;
+  return `$${cost}`;
+}
+
+/** Every dollar, for the detail view. */
+export function formatCostFull(cost: number | null): string {
+  if (cost === null || cost <= 0) return NO_COST;
+  return `$${cost.toLocaleString("en-US")}`;
+}
+
+/**
+ * "2026-11-06" or "2026-11-06T06:30:00Z" as "Nov 6, 2026".
+ * It reads the digits and never builds a `Date`, so the visitor's time zone
+ * cannot move the day.
+ */
+export function formatDate(isoText: string): string {
+  const year = isoText.slice(0, 4);
+  const month = MONTHS[Number(isoText.slice(5, 7)) - 1];
+  const day = Number(isoText.slice(8, 10));
+  return `${month} ${day}, ${year}`;
+}
+
+/** "Rochester, Monroe County", or whichever half the filing has. */
+export function formatPlace(city: string | null, county: string | null): string {
+  return [city, county === null ? null : `${county} County`]
+    .filter((part) => part !== null)
+    .join(", ");
+}
+
+export function countText(count: number, noun = "project"): string {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`;
+}

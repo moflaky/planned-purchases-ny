@@ -10,16 +10,27 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "build": "vite build"
+    "build": "vite build",
+    "preview": "vite preview --port 4317 --strictPort",
+    "test:e2e": "playwright test",
+    "build:map": "node scripts/build-map.mjs"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "eslint": "^10.17.0",
+    "topojson-client": "^3.1.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.77.0",
+    "us-atlas": "^3.0.1",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource-variable/overpass": "^5.3.1"
   }
 }

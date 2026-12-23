@@ -1,0 +1,56 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  countText,
+  formatCostFull,
+  formatCostShort,
+  formatDate,
+  formatPlace,
+} from "../src/logic/format";
+
+describe("cost", () => {
+  it.each([
+    [null, "Cost not given"],
+    [0, "Cost not given"],
+    [500, "$500"],
+    [46_895, "$47K"],
+    [999_499, "$999K"],
+    [999_500, "$1.0M"],
+    [5_899_581, "$5.9M"],
+    [99_949_999, "$99.9M"],
+    [99_950_000, "$100M"],
+    [177_588_343, "$178M"],
+    [999_500_000, "$1.0B"],
+  ])("shortens %s to %s", (cost, text) => {
+    expect(formatCostShort(cost)).toBe(text);
+  });
+
+  it("gives every dollar in full", () => {
+    expect(formatCostFull(5_899_581)).toBe("$5,899,581");
+    expect(formatCostFull(null)).toBe("Cost not given");
+  });
+});
+
+describe("dates", () => {
+  it("shows the day written in the file", () => {
+    expect(formatDate("2026-01-01")).toBe("Jan 1, 2026");
+    expect(formatDate("2026-12-31")).toBe("Dec 31, 2026");
+  });
+
+  it("takes the date part of a timestamp without converting it", () => {
+    expect(formatDate("2026-12-22T00:05:00Z")).toBe("Dec 22, 2026");
+    expect(formatDate("2026-12-22T23:55:00Z")).toBe("Dec 22, 2026");
+  });
+});
+
+it("writes whichever half of a place there is", () => {
+  expect(formatPlace("Rochester", "Monroe")).toBe("Rochester, Monroe County");
+  expect(formatPlace("Testville", null)).toBe("Testville");
+  expect(formatPlace(null, "Erie")).toBe("Erie County");
+  expect(formatPlace(null, null)).toBe("");
+});
+
+it("counts in the singular and plural", () => {
+  expect(countText(1)).toBe("1 project");
+  expect(countText(0)).toBe("0 projects");
+});

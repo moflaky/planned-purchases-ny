@@ -1,0 +1,180 @@
+/* A computer: the list on the left, the map and detail on the right.
+   The width here matches WIDE in app.ts. */
+@media (min-width: 1000px) {
+  html {
+    scroll-padding-bottom: 0;
+  }
+
+  .narrow-only {
+    display: none !important;
+  }
+  span.wide-only {
+    display: inline !important;
+  }
+  a.wide-only {
+    display: inline-flex !important;
+  }
+  p.wide-only:not([hidden]),
+  section.wide-only:not([hidden]) {
+    display: block !important;
+  }
+
+  /* One screen tall, so the list scrolls while the map and detail stay. */
+  #projects-screen {
+    display: flex;
+    flex-direction: column;
+    height: max(100vh, 860px);
+  }
+  #projects-screen main,
+  .content {
+    flex: 1;
+    min-height: 0;
+  }
+  #projects-screen main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 28px;
+    padding: 18px 24px;
+  }
+  .top h1 {
+    font-size: 28px;
+    line-height: 1.1;
+  }
+  .type-filters {
+    gap: 8px;
+    margin-top: 0;
+  }
+  .type-filters button {
+    min-width: 56px;
+    padding: 0 14px;
+    font-size: 15px;
+  }
+  .count {
+    display: block;
+    font-size: 16px;
+  }
+  .count-row {
+    justify-content: space-between;
+  }
+  .detail-panel .facts {
+    grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+  .leads-link-top {
+    align-items: center;
+    min-height: 44px;
+    margin-left: auto;
+    padding: 0 16px;
+    border-radius: 4px;
+    background: var(--pink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .leads-link-top,
+  .leads-link-top:hover {
+    color: var(--white);
+  }
+
+  .content {
+    display: grid;
+    grid-template-columns: 430px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .list-column {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .toolbar {
+    padding: 18px 20px 10px;
+    gap: 12px;
+  }
+  .results {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--line);
+  }
+  .project-list {
+    padding: 0 12px 0 20px;
+  }
+  .row {
+    border-bottom: 0;
+    border-top: 1px solid var(--line);
+  }
+  .row-open {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title cost"
+      "who date"
+      "stage stage";
+    column-gap: 12px;
+    padding: 11px 10px;
+  }
+  .row-title {
+    font-size: 17px;
+  }
+  .row-who {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .row.selected .row-who {
+    color: var(--ink);
+  }
+  .row-cost {
+    margin-top: 0;
+    font-size: 18px;
+    color: var(--ink);
+    text-align: right;
+  }
+  .row-date {
+    font-size: 14px;
+    text-align: right;
+  }
+  .row-save {
+    display: none;
+  }
+
+  .map-column {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: var(--sea);
+  }
+  .map-slot-wide {
+    flex: none;
+  }
+  .detail-panel {
+    flex: 1 1 260px;
+    min-height: 260px;
+    overflow-y: auto;
+    padding: 18px 26px 22px;
+  }
+  /* The panel is already in view, so the way back only shows to keyboards. */
+  .detail-panel .close:not(:focus-visible) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .detail-dialog {
+    width: 640px;
+    height: fit-content;
+    max-height: 85vh;
+    margin: auto;
+    border-radius: 6px;
+    padding: 16px 26px 26px;
+  }
+}

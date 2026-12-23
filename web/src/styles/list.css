@@ -1,0 +1,140 @@
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 20px 10px;
+}
+
+.count-row,
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.active-filters:not(:has(> :not([hidden]))) {
+  display: none;
+}
+/* On a phone the subtitle already gives the count. */
+.count {
+  display: none;
+}
+.count-row {
+  justify-content: flex-end;
+}
+
+.chip {
+  padding: 0 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 22px;
+  background: var(--sky);
+}
+
+.results:focus {
+  outline-offset: -3px;
+}
+
+.project-list,
+.lead-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.project-list {
+  padding: 0 20px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.row.selected {
+  background: var(--sky);
+}
+
+.row-open {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "title title"
+    "who who"
+    "cost stage"
+    "date date";
+  column-gap: 10px;
+  padding: 13px 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-weight: 400;
+}
+.row-title {
+  grid-area: title;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.row-who {
+  grid-area: who;
+  font-size: 15px;
+}
+.row-cost {
+  grid-area: cost;
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--link);
+}
+.row-stage {
+  grid-area: stage;
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--link);
+}
+.row-date {
+  grid-area: date;
+  font-size: 13px;
+  color: var(--muted);
+}
+/* The muted and pink text must stay readable on the selected row. */
+.row.selected .row-date {
+  color: var(--ink);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+  font-size: 17px;
+}
+
+.bottom-bar {
+  position: sticky;
+  bottom: 0;
+  padding: 12px 20px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.bottom-bar .primary {
+  display: flex;
+}
+.bottom-bar .notice {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+/* The bar is taller with a warning in it. */
+@media (max-width: 999.98px) {
+  html:has(.bottom-bar .notice:not([hidden])) {
+    scroll-padding-bottom: 210px;
+  }
+}
+.toolbar .notice {
+  margin: 0;
+}

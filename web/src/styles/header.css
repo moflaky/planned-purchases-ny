@@ -1,0 +1,39 @@
+.top {
+  padding: 24px 20px 18px;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.top h1 {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.subtitle {
+  margin-top: 8px;
+  font-size: 16px;
+  color: var(--pale);
+}
+
+.type-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 6px;
+  margin-top: 14px;
+}
+.type-filters:empty {
+  display: none;
+}
+.type-filters button {
+  min-width: 48px;
+  padding: 0 10px;
+  font-size: 14px;
+  border: 1.5px solid var(--white);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--white);
+}
+.type-filters button[aria-pressed="true"] {
+  background: var(--pink);
+}

@@ -34,8 +34,26 @@ robot              c-arm|bi-?plane    equipment
 machine            simulator
 ```
 
+## How the labels were made
+
+AI made these labels. No person checked the held-out labels. The owner accepted this method instead of labeling by hand.
+
+- The labelers followed a nine-rule written guide, [guide.md](guide.md), based on fixtures A and B and the answers for fixture C.
+- Two Claude models (Opus and Sonnet) each labeled all 184 filings (fixture C, the sample and the unscored check) separately, from the guide and the text only. They agreed on all 184, exact types included.
+- A third reading (Opus) argued both sides of 44 of them: the 24 hardest (a labeler was unsure, or an earlier draft suggestion differed) and 20 ordinary ones. It matched on included or not for all 44, and on exact types for 43. For the other one, the 2 to 1 majority stands.
+
+| Set | Filings | Included | Not included |
+| --- | --- | --- | --- |
+| Sample | 100 | 61 | 39 |
+| Unscored check | 30 | 0 | 30 |
+
+### Limits
+
+- Related models can share blind spots. Full agreement shows that the guide is clear, not that the answers are right.
+- Passing the test means the rules agree with the guide as Claude reads it. It does not mean a sales rep or the owner would agree.
+
 ## Proof that the labels came first
 
-SHA-256 of the labeled file, recorded once the owner has signed it and before the rules are frozen:
+SHA-256 of the final labeled file, recorded before the rules are written:
 
-`not signed yet`
+`6fdea1189d3da002711845097f88e646cf34c80f3a9408b5dacf015a2999142c`

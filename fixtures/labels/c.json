@@ -1,7 +1,7 @@
 {
   "set": "c",
-  "origin": "owner",
-  "state": "awaiting owner",
+  "origin": "AI-labeled; the owner accepted this method",
+  "state": "final",
   "match": "exact",
   "retrieved_on": "2026-12-22",
   "filings": [
@@ -12,7 +12,7 @@
       "status": "Under Construction",
       "cost": "681780.0",
       "description": "Perform renovations at the Huntington on Broadway Dialysis extension clinic to update the reverse osmosis room with new equipment and flooring",
-      "label": null
+      "label": []
     },
     {
       "id": "251135",
@@ -21,7 +21,9 @@
       "status": "Under Construction",
       "cost": "6761167.0",
       "description": "Perform renovations to expand the physical therapy space, move the staff lounge, and replace some four bedded rooms with new single bedded rooms, without change to total number of beds",
-      "label": null
+      "label": [
+        "beds"
+      ]
     },
     {
       "id": "251158",
@@ -30,7 +32,9 @@
       "status": "Under Construction",
       "cost": "7976090.0",
       "description": "Perform renovations to expand the Comprehensive Psychiatric Emergency Program (CPEP) and add 4 Extended Observation Beds (EOBs), with no change to the number of certified beds",
-      "label": null
+      "label": [
+        "beds"
+      ]
     },
     {
       "id": "251174",
@@ -39,7 +43,9 @@
       "status": "Under Construction",
       "cost": "6967835.0",
       "description": "Certify Comprehensive Psychiatric Emergency Program (CPEP) services and perform renovations to create a new CPEP space with five Extended Observation Beds, and a mobile crisis unit, with no change to the total number of certified beds",
-      "label": null
+      "label": [
+        "beds"
+      ]
     },
     {
       "id": "251188",
@@ -48,7 +54,7 @@
       "status": "Under Review",
       "cost": "0.0",
       "description": "Establish Regency Dialysis Operations LLC as the new operator of Hudson Hill Dialysis Center, a 12-station Chronic Renal Dialysis Diagnostic and Treatment Center currently operated by Regency Dialysis Center, LLC",
-      "label": null
+      "label": []
     },
     {
       "id": "251189",
@@ -57,7 +63,9 @@
       "status": "Contingent Approval Letter Sent",
       "cost": "9675641.0",
       "description": "Perform renovations on the sixth floor of Tisch Hospital to convert an existing anesthesia storage space into an operating room",
-      "label": null
+      "label": [
+        "procedure-rooms"
+      ]
     },
     {
       "id": "251203",
@@ -66,7 +74,7 @@
       "status": "Awaiting Construction Start Notification from Applicant",
       "cost": "1504218.0",
       "description": "Perform renovations to construct a 4-bay acute dialysis area and a pulmonary function testing lab on the 5th floor of the Maze Building",
-      "label": null
+      "label": []
     },
     {
       "id": "251221",
@@ -75,7 +83,7 @@
       "status": "Under Construction",
       "cost": "1026500.0",
       "description": "Perform renovations to relocate and update a reverse osmosis room and equipment repair room",
-      "label": null
+      "label": []
     },
     {
       "id": "251230",
@@ -84,7 +92,9 @@
       "status": "Under Construction",
       "cost": "5111000.0",
       "description": "Decertify 10 Physical Medicine and Rehabilitation Beds, Relocate 20 Physical Medicine and Rehabilitation Beds to the 3rd floor of the Augustana Building, and perform renovations to update 11 patient rooms",
-      "label": null
+      "label": [
+        "beds"
+      ]
     },
     {
       "id": "251248",
@@ -93,7 +103,9 @@
       "status": "Awaiting Construction Start Notification from Applicant",
       "cost": "21978228",
       "description": "Perform renovations to build eight coronary care rooms to permanently house eight certified coronary care beds",
-      "label": null
+      "label": [
+        "beds"
+      ]
     },
     {
       "id": "251253",
@@ -102,7 +114,7 @@
       "status": "Awaiting Construction Start Notification from Applicant",
       "cost": "917200.0",
       "description": "Certify 8 additional chronic renal dialysis stations for a total of 16 stations, and perform requisite renovations",
-      "label": null
+      "label": []
     },
     {
       "id": "251259",
@@ -111,7 +123,9 @@
       "status": "Under Construction",
       "cost": "5946901.0",
       "description": "Decertify three (3) RHCF beds and perform renovations to relocate the Huntington's Disease unit from the 1st to the 3rd floor and update residential space",
-      "label": null
+      "label": [
+        "beds"
+      ]
     },
     {
       "id": "251263",
@@ -120,7 +134,9 @@
       "status": "Awaiting Construction Start Notification from Applicant",
       "cost": "730000.0",
       "description": "Perform renovations to 34 SNF beds to install ventilators keeping the standard bed designation",
-      "label": null
+      "label": [
+        "beds"
+      ]
     },
     {
       "id": "251273",
@@ -129,7 +145,7 @@
       "status": "Awaiting Construction Start Notification from Applicant",
       "cost": "4258393.0",
       "description": "Certify Home Peritoneal Dialysis Training and Support services and perform renovations to create a home dialysis training suite",
-      "label": null
+      "label": []
     },
     {
       "id": "251289",
@@ -138,7 +154,7 @@
       "status": "Under Construction",
       "cost": "393596.0",
       "description": "Certify Nursing Home Hemodialysis - Bedside Only services and perform requisite renovations",
-      "label": null
+      "label": []
     },
     {
       "id": "251294",
@@ -147,7 +163,7 @@
       "status": "Awaiting Construction Start Notification from Applicant",
       "cost": "526748.0",
       "description": "Certify Medical Services - Other Medical Specialties, install an ultrasound machine, perform renovations, and rename the Mt. Vernon Neighborhood Health Center extension clinic - FQHC - Safety Net",
-      "label": null
+      "label": []
     },
     {
       "id": "251300",
@@ -156,7 +172,7 @@
       "status": "Under Construction",
       "cost": "305499.0",
       "description": "Certify Nursing Home Hemodialysis and perform requisite renovations to construct a four (4) station dialysis den at the facility",
-      "label": null
+      "label": []
     },
     {
       "id": "251309",
@@ -165,7 +181,7 @@
       "status": "Under Construction",
       "cost": "317205.0",
       "description": "Decertify 50 Adult Day Health Care slots, Certify Nursing Home Hemodialysis services, and perform requisite renovations",
-      "label": null
+      "label": []
     },
     {
       "id": "252104",
@@ -174,7 +190,9 @@
       "status": "Under Construction",
       "cost": "82951898",
       "description": "Perform renovations to update and expand the emergency department and add 5 new operating rooms.",
-      "label": null
+      "label": [
+        "procedure-rooms"
+      ]
     },
     {
       "id": "252149",
@@ -183,7 +201,9 @@
       "status": "Contingent Approval Letter Sent",
       "cost": "8160407.0",
       "description": "Convert 7 Medical/Surgical beds to Physical Medicine and Rehabilitation beds and perform renovations to expand the Pediatric Inpatient Rehabilitation Unit",
-      "label": null
+      "label": [
+        "beds"
+      ]
     },
     {
       "id": "252154",
@@ -192,7 +212,9 @@
       "status": "Awaiting Construction Start Notification from Applicant",
       "cost": "600000.0",
       "description": "Perform renovations to replace six (6) psychiatric beds within three rooms, as well as three patient toilet rooms, that are currently unavailable",
-      "label": null
+      "label": [
+        "beds"
+      ]
     },
     {
       "id": "252168",
@@ -201,7 +223,7 @@
       "status": "Under Review",
       "cost": "0.0",
       "description": "Decertify 160 RHCF beds",
-      "label": null
+      "label": []
     },
     {
       "id": "252185",
@@ -210,7 +232,7 @@
       "status": "Under Construction",
       "cost": "444635.0",
       "description": "Certify Nursing Home Hemodialysis and perform requisite renovations to construct a four (4) station dialysis den",
-      "label": null
+      "label": []
     },
     {
       "id": "252188",
@@ -219,7 +241,7 @@
       "status": "Under Construction",
       "cost": "46912176",
       "description": "Decertify thirteen (13) Residential Health Care Facility beds and perform renovations to modernize the facility",
-      "label": null
+      "label": []
     },
     {
       "id": "252196",
@@ -228,7 +250,7 @@
       "status": "Under Construction",
       "cost": "14583030",
       "description": "Relocate the Seneca Ridge Medical Complex extension clinic from 370 East Ridge Road, Rochester to 1630 Portland Avenue, Rochester, rename the clinic Rochester General Hospital Dialysis Complex, and certify 16 additional chronic renal dislysis station",
-      "label": null
+      "label": []
     },
     {
       "id": "252214",
@@ -237,7 +259,7 @@
       "status": "Under Review",
       "cost": "0.0",
       "description": "Decertify 70 RHCF Beds",
-      "label": null
+      "label": []
     },
     {
       "id": "252217",
@@ -246,7 +268,7 @@
       "status": "Under Review",
       "cost": "500.0",
       "description": "Decertify 167 Beds to pursue Critical Access Hospital Designation (Companion to CON #251193 and LRA #262015)",
-      "label": null
+      "label": []
     },
     {
       "id": "252227",
@@ -255,7 +277,9 @@
       "status": "Awaiting Construction Start Notification from Applicant",
       "cost": "24779632",
       "description": "Decertify two (2) Maternity beds and perform renovations to upgrade the obstetrical unit ? SNTP",
-      "label": null
+      "label": [
+        "beds"
+      ]
     },
     {
       "id": "261013",
@@ -264,7 +288,7 @@
       "status": "Awaiting Construction Start Notification from Applicant",
       "cost": "1249381.0",
       "description": "Certify a new extension clinic to provide Home Hemodialysis and Home Peritoneal Dialysis Training and Support Services located at 258 Herricks Road, Mineola and perform requisite renovations",
-      "label": null
+      "label": []
     },
     {
       "id": "261037",
@@ -273,7 +297,9 @@
       "status": "Contingent Approval Letter Sent",
       "cost": "11536000",
       "description": "Convert 6 Physical Medicine and Rehabilitation beds to Neonatal Continuing Care beds and perform renovations to expand the Neonatal Intensive Care Unit",
-      "label": null
+      "label": [
+        "beds"
+      ]
     },
     {
       "id": "261077",
@@ -282,7 +308,9 @@
       "status": "Contingent Approval Letter Sent",
       "cost": "19646121",
       "description": "Perform renovations to the third floor of the Greenberg Pavilion to relocate two operating rooms from the 10th floor of the F-Building",
-      "label": null
+      "label": [
+        "procedure-rooms"
+      ]
     },
     {
       "id": "261097",
@@ -291,7 +319,9 @@
       "status": "Awaiting Construction Start Notification from Applicant",
       "cost": "9288043.0",
       "description": "Perform renovations to convert an outpatient consultation office into an outpatient Ambulatory Endoscopy Suite with three endoscopy procedure rooms, a six-bed recovery bay, and associated support spaces",
-      "label": null
+      "label": [
+        "procedure-rooms"
+      ]
     },
     {
       "id": "261109",
@@ -300,7 +330,7 @@
       "status": "Under Construction",
       "cost": "750000.0",
       "description": "Perform renovations to relocate two (2) ultrasound exam rooms to existing space on the 1st floor",
-      "label": null
+      "label": []
     },
     {
       "id": "261124",
@@ -309,7 +339,7 @@
       "status": "Under Review",
       "cost": "2000.0",
       "description": "Convert six (6) Chemical Dependence - Rehabilitation beds to six (6) Chemical Dependence - Detoxification beds at the St. Joseph's Medical Center - St. Vincent's Westchester Division Hospital",
-      "label": null
+      "label": []
     },
     {
       "id": "261139",
@@ -318,7 +348,7 @@
       "status": "Under Review",
       "cost": "2000.0",
       "description": "Convert 12 RHCF beds to Ventilator Dependent beds",
-      "label": null
+      "label": []
     },
     {
       "id": "261155",
@@ -327,7 +357,9 @@
       "status": "Awaiting Construction Start Notification from Applicant",
       "cost": "1946824.86",
       "description": "Perform renovations to update a cardiovascular operating room with new equipment and interior finishes",
-      "label": null
+      "label": [
+        "procedure-rooms"
+      ]
     },
     {
       "id": "261181",
@@ -336,7 +368,7 @@
       "status": "Under Review",
       "cost": "130690340",
       "description": "Construct a new 5-story tower to the ground level and perform renovations to expand the Emergency Department with no change to total certified beds",
-      "label": null
+      "label": []
     },
     {
       "id": "261239",
@@ -345,7 +377,7 @@
       "status": "Under Review",
       "cost": "245790.0",
       "description": "Convert 20 Transitional Care beds to Medical / Surgical beds",
-      "label": null
+      "label": []
     },
     {
       "id": "261261",
@@ -354,7 +386,7 @@
       "status": "Awaiting Construction Start Notification from Applicant",
       "cost": "196300.0",
       "description": "Perform renovations to create an Endoscopy prep patient care area on the first floor of the hospital",
-      "label": null
+      "label": []
     },
     {
       "id": "262027",
@@ -363,7 +395,7 @@
       "status": "Under Review",
       "cost": "0.0",
       "description": "Establish Pinestone Dialysis, LLC as the new operator of East Patchogue Dialysis, a 13-station chronic renal dialysis clinic currently operated as an extension clinic of Bronx Dialysis Center",
-      "label": null
+      "label": []
     },
     {
       "id": "262028",
@@ -372,7 +404,7 @@
       "status": "Under Review",
       "cost": "22250.0",
       "description": "Decertify fourteen (14) maternity beds",
-      "label": null
+      "label": []
     },
     {
       "id": "262034",
@@ -381,7 +413,7 @@
       "status": "Under Review",
       "cost": "0.0",
       "description": "Establish Pannale Dialysis, LLC as the new operator of Ridge Care Dialysis, a 25-station Chronic Renal Dialysis Diagnostic and Treatment Center currently operated by Knickerbocker Dialysis, Inc at 1734 Hancock Street, Ridgewood",
-      "label": null
+      "label": []
     },
     {
       "id": "262052",
@@ -390,7 +422,9 @@
       "status": "Under Review",
       "cost": "4824682.0",
       "description": "Perform renovations to convert a Cardiac Operating Room into a Hybrid Operating Room and relocate an Isolation Room in the PACU suite to create space for an equipment room",
-      "label": null
+      "label": [
+        "procedure-rooms"
+      ]
     },
     {
       "id": "262107",
@@ -399,7 +433,7 @@
       "status": "Under Review",
       "cost": "797451.0",
       "description": "Convert 18 Physical Medicine and Rehabilitation beds to Medical / Surgical beds to establish a Medical Surgical Unit, with no change to the total number of certified beds",
-      "label": null
+      "label": []
     },
     {
       "id": "262135",
@@ -408,7 +442,7 @@
       "status": "Awaiting Construction Start Notification from Applicant",
       "cost": "414360.0",
       "description": "Certify Medical Services - Other Medical Specialties and decertify Linear Accelerator andRadiology ? Therapeutic O/P at MVHS Herkimer Medical Office extension clinic and performrenovations to accommodate cardiology services",
-      "label": null
+      "label": []
     },
     {
       "id": "262161",
@@ -417,7 +451,7 @@
       "status": "Under Review",
       "cost": "0.0",
       "description": "Establish Amsterdam Operations Associates, LLC as the new operator of Amsterdam Nursing Home Corp (1992), a 409 bed Residential Health Care Facility, and rename the facility to Amsterdam Center for Rehabilitation and Nursing",
-      "label": null
+      "label": []
     },
     {
       "id": "262165",
@@ -426,7 +460,7 @@
       "status": "Under Review",
       "cost": "25600.0",
       "description": "Convert two (2) Maternity beds to two (2) Medical/Surgical beds, with no change to the total number of certified beds",
-      "label": null
+      "label": []
     },
     {
       "id": "262168",
@@ -435,7 +469,7 @@
       "status": "Under Review",
       "cost": "500.0",
       "description": "Certify Nursing Home Hemodialysis services at FMS - Huntington Dialysis Center",
-      "label": null
+      "label": []
     },
     {
       "id": "262181",
@@ -444,7 +478,9 @@
       "status": "Under Review",
       "cost": "7619074.0",
       "description": "Perform renovations at the North Central Bronx Hospital to update the surgical suite and create a new endoscopy suite",
-      "label": null
+      "label": [
+        "procedure-rooms"
+      ]
     },
     {
       "id": "262207",
@@ -453,7 +489,9 @@
       "status": "Under Review",
       "cost": "3501000.0",
       "description": "Decertify four (4) Psychiatric beds and perform renovations to relocate the Child/Adolescent Psychiatric Unit to the 6th floor",
-      "label": null
+      "label": [
+        "beds"
+      ]
     },
     {
       "id": "262216",
@@ -462,7 +500,9 @@
       "status": "Under Review",
       "cost": "12500000",
       "description": "Decertify one (1) Neonatal Continuing Care bed, twelve (12) Pediatric beds and performrenovations to realign and modernize the neonatal and pediatric units",
-      "label": null
+      "label": [
+        "beds"
+      ]
     },
     {
       "id": "251222",
@@ -471,7 +511,7 @@
       "status": "Partial Completion",
       "cost": "2000.0",
       "description": "Decertify all current services and all 40 Medical/Surgical Beds, certify Medical Services - Other Medical Specialties, convert to a Diagnostic and Treatment Center, rename the facility, and update the address with no change in location",
-      "label": null
+      "label": []
     },
     {
       "id": "261070",
@@ -480,7 +520,9 @@
       "status": "Must Request Permission to Start Construction",
       "cost": "222660.0",
       "description": "Convert eleven (11) Neonatal Intermediate Care beds to Neonatal Intensive Care beds, and certify five (5) new Neonatal Intensive Care Beds",
-      "label": null
+      "label": [
+        "beds"
+      ]
     },
     {
       "id": "262230",
@@ -489,7 +531,7 @@
       "status": "Received",
       "cost": "393423.0",
       "description": "Certify a new extension clinic located at 7785 North State Street, Lowville",
-      "label": null
+      "label": []
     }
   ]
 }

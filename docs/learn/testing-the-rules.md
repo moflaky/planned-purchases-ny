@@ -1,13 +1,13 @@
 # Testing the sorting rules
 
-The rules read a filing's description and decide whether it belongs on the site. To trust them, compare their answers with a person's.
+The rules read a filing's description and decide whether it belongs on the site. To test them, compare their answers with labels made beforehand. Ours are AI-made, except fixtures A and B, which come from the spec.
 
 ## Precision and recall
 
 - **Precision:** of what the rules included, how much belongs? Low precision means the rep calls hospitals with nothing to buy.
 - **Recall:** of what belongs, how much did the rules include? Low recall means leads silently go missing.
 
-Made-up example. A person labels 100 filings and says 40 belong. The rules include 38, and 35 of those are right.
+Made-up example. Of 100 labeled filings, 40 belong. The rules include 38, and 35 of those are right.
 
 | | Belongs | Does not belong |
 | --- | --- | --- |
@@ -22,9 +22,15 @@ Why not just count correct answers? Here 92 of 100 are correct, yet 1 lead in 8 
 
 Someone who has read the test filings writes rules that fit those sentences, even without meaning to. The score then measures memory, not how the rules will do on next month's filings. So the rule writer does not see the sample.
 
-The repo publishes a SHA-256 of the labeled file before the rules are final, and the file itself afterwards. Changing even one label would change the hash, so anyone can check that the labels were not adjusted to fit the results. It is a commitment: it proves the file existed in that form without revealing it. It does not prove that nobody peeked. That rests on process.
+The repo publishes a SHA-256 of the labeled file before the rules are written, and the file itself afterwards. Changing even one label would change the hash, so anyone can check that the labels were not adjusted to fit the results. It is a commitment: it proves the file existed in that form without revealing it. It does not prove that nobody peeked. That rests on process.
 
-The same idea in machine learning is the split between training data and a test set.
+In machine learning this is the split between training data and a test set.
+
+## AI as the judge
+
+No person labeled the sample. Two Claude models labeled it separately from a written guide, and a third argued both sides of the hardest cases. This is called **LLM-as-judge**: fast and cheap, with the criteria written down where anyone can dispute them.
+
+The two agreed on every filing (**inter-annotator agreement**). That shows the guide leaves little room for interpretation. It does not show the answers are right: related models can make the same mistake together. So a pass means the rules agree with the guide as Claude reads it. The next step would be a person labeling a random handful and measuring how often they differ.
 
 ## Why the score on fixture A proves little
 
@@ -32,7 +38,7 @@ The draft rules were written after reading many of those filings. A high score s
 
 ## The trade-off of 100 filings
 
-More filings give a surer score and cost the owner more labeling time. With 100, a measured 90% is roughly anywhere from 83% to 94% (95% confidence interval).
+More filings give a surer score and cost more labeling. With 100, a measured 90% is roughly anywhere from 83% to 94% (95% confidence interval).
 
 It is weaker than that in practice, because each measure uses only part of the sample. If 40 filings belong, recall of 90% is 36 of 40, and the range is about 77% to 96%. So a result just over the pass mark is not clearly different from one just under it. Halving the range takes about four times as many labels.
 

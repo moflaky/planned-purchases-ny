@@ -1,7 +1,7 @@
 //! Checks on the labeled filings in `fixtures/labels/`, before any rule reads them.
 //!
 //! These guard the test set itself: a lost filing, a mistyped type id or a
-//! "signed" set with a gap would make a later score wrong without failing it.
+//! "final" set with a gap would make a later score wrong without failing it.
 
 use std::collections::{BTreeMap, HashSet};
 use std::fs;
@@ -125,11 +125,11 @@ fn every_filing_has_its_fields_and_only_known_type_ids() {
 }
 
 #[test]
-fn a_set_that_is_not_waiting_for_the_owner_has_every_label() {
+fn a_set_that_is_not_awaiting_labels_has_every_label() {
     for (name, set) in sets() {
         match text(&set, "state") {
-            "awaiting owner" => {}
-            "from spec" | "signed" => {
+            "awaiting labels" => {}
+            "from spec" | "final" => {
                 for filing in filings(&set) {
                     // "unsure" and null are both missing answers.
                     assert!(filing["label"].is_array(), "{name}: {filing}");
@@ -141,12 +141,12 @@ fn a_set_that_is_not_waiting_for_the_owner_has_every_label() {
 }
 
 #[test]
-fn a_committed_holdout_is_signed_and_complete() {
+fn a_committed_holdout_is_final_and_complete() {
     if !path("holdout.json").exists() {
         return;
     }
     let set = load("holdout.json");
-    assert_eq!(text(&set, "state"), "signed");
+    assert_eq!(text(&set, "state"), "final");
     let count = |group| {
         filings(&set)
             .iter()

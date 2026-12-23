@@ -11,6 +11,6 @@ pub mod time_text;
 
 pub use contract::{EquipmentType, Project, ProjectsFile, SCHEMA_VERSION, Violation};
 pub use filing::{Filing, Status};
-pub use source::{Batch, Source};
+pub use source::{Batch, LeftOut, LeftOutReason, Source, UnknownValue};
 pub use stage::{Stage, StageLabel};
 pub use time_text::{Date, UtcTimestamp};

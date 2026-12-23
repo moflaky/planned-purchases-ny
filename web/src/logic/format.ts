@@ -43,6 +43,20 @@ export function formatPlace(city: string | null, county: string | null): string 
     .join(", ");
 }
 
+/** The refresh runs daily, so this allows for two missed runs. */
+const STALE_AFTER_DAYS = 3;
+
+/**
+ * A warning when the file has not been rebuilt for more than three days, else
+ * "". A refresh that stops or keeps refusing shows nowhere else on the page.
+ */
+export function staleWarning(generatedAt: string, now: number): string {
+  const days = Math.floor((now - Date.parse(generatedAt)) / 86_400_000);
+  return days > STALE_AFTER_DAYS
+    ? `This list has not been refreshed for ${days} days and may be out of date.`
+    : "";
+}
+
 export function countText(count: number, noun = "project"): string {
   return `${count} ${noun}${count === 1 ? "" : "s"}`;
 }

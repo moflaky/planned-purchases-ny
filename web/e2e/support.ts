@@ -31,6 +31,9 @@ export const test = base.extend<{ guard: void }>({
           report(`${event.violatedDirective} ${event.blockedURI}`);
         });
       });
+      // The sample's dates are fixed, so the clock is too: otherwise every test
+      // would start to see the old-data warning a few days after they were set.
+      await page.clock.setFixedTime(SAMPLE.generated_at);
       await use();
       expect(problems).toEqual([]);
     },

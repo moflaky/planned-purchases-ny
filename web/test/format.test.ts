@@ -6,6 +6,7 @@ import {
   formatCostShort,
   formatDate,
   formatPlace,
+  staleWarning,
 } from "../src/logic/format";
 
 describe("cost", () => {
@@ -53,4 +54,14 @@ it("writes whichever half of a place there is", () => {
 it("counts in the singular and plural", () => {
   expect(countText(1)).toBe("1 project");
   expect(countText(0)).toBe("0 projects");
+});
+
+describe("old data", () => {
+  it("is warned about once the file is more than three days old", () => {
+    const built = "2026-03-01T15:17:00Z";
+    const after = (days: number) => staleWarning(built, Date.parse(built) + days * 86_400_000);
+    expect(after(-1)).toBe("");
+    expect(after(3.9)).toBe("");
+    expect(after(4)).toBe("This list has not been refreshed for 4 days and may be out of date.");
+  });
 });

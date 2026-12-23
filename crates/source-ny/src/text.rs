@@ -17,8 +17,27 @@ const GLUED_AFTER: [&str; 3] = ["Department", "Therapy", "Pathology"];
 
 /// Repairs spacing and damaged punctuation. Safe for names as well as prose.
 pub(crate) fn tidy(raw: &str) -> String {
-    let collapsed = raw.split_whitespace().collect::<Vec<_>>().join(" ");
+    let seen: String = raw
+        .chars()
+        .filter(|c| !is_invisible(*c))
+        .map(|c| if c.is_control() { ' ' } else { c })
+        .collect();
+    let collapsed = seen.split_whitespace().collect::<Vec<_>>().join(" ");
     fix_spacing(&repair_question_marks(&collapsed))
+}
+
+/// Characters that show nothing but can reverse the text around them, or make a
+/// name that looks empty pass for text.
+fn is_invisible(c: char) -> bool {
+    matches!(
+        c,
+        '\u{AD}'
+            | '\u{61C}'
+            | '\u{200B}'..='\u{200F}'
+            | '\u{202A}'..='\u{202E}'
+            | '\u{2060}'..='\u{206F}'
+            | '\u{FEFF}'
+    )
 }
 
 /// [`tidy`], plus splitting the glued words that descriptions have.
@@ -181,6 +200,17 @@ mod tests {
             ),
             ("Main  Street , Troy", "Main Street, Troy"),
         ]);
+    }
+
+    #[test]
+    fn characters_nobody_can_see_are_dropped() {
+        check(&[
+            ("Replace \u{202E}IRM\u{202C} unit", "Replace IRM unit"),
+            ("CT\u{0} scan\u{7}ner\u{85}", "CT scan ner"),
+            ("\u{FEFF}\u{200B}", ""),
+        ]);
+        // Letters written right to left are ordinary text.
+        check(&[("Clinic \u{5E9}\u{5DC}", "Clinic \u{5E9}\u{5DC}")]);
     }
 
     #[test]

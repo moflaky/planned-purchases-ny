@@ -15,6 +15,8 @@ export const STATE_SEARCH_URL =
 export interface DetailOptions {
   types: readonly EquipmentType[];
   saved: boolean;
+  /** Why the browser may not keep the lead, or "". */
+  warning: string;
   onToggleSave(): void;
   close: { label: string; run(): void };
 }
@@ -27,14 +29,18 @@ export function detailView(project: Project, options: DetailOptions): Node[] {
   const save = button(options.saved ? "Saved to my leads" : "Save lead", options.onToggleSave, {
     class: "save",
     "aria-pressed": String(options.saved),
+    "data-key": "save",
   });
 
   return [
-    button(options.close.label, options.close.run, { class: "text-button close" }),
+    button(options.close.label, options.close.run, {
+      class: "text-button close",
+      "data-key": "close",
+    }),
     el(
       "div",
       { class: "detail-head" },
-      el("h2", { tabindex: "-1" }, project.facility),
+      el("h2", { tabindex: "-1", "data-key": "heading" }, project.facility),
       el("strong", { class: "detail-cost" }, formatCostFull(project.cost_usd)),
     ),
     el("p", { class: "detail-title" }, project.title),
@@ -49,10 +55,12 @@ export function detailView(project: Project, options: DetailOptions): Node[] {
           href: STATE_SEARCH_URL,
           target: "_blank",
           rel: "noopener noreferrer",
+          "data-key": "site",
         },
         "Search the state’s filing site",
       ),
     ),
+    ...(options.warning ? [el("p", { class: "notice" }, options.warning)] : []),
     el("p", { class: "fine" }, `Enter project number ${project.id} there. It opens in a new tab.`),
     el("p", { class: "detail-description" }, project.description),
     el(

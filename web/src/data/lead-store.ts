@@ -9,35 +9,42 @@ export const STORAGE_KEY = "planned-purchases-ny:leads:v1";
 
 export type StorageProblem = "blocked" | "full" | "damaged";
 
+type Edit = (leads: Lead[]) => Lead[];
+
 export interface LeadStore {
   read(): Lead[];
-  change(edit: (leads: Lead[]) => Lead[]): void;
+  change(edit: Edit): void;
+  /** False while a change exists only in this page's memory. */
+  kept(): boolean;
   problem(): StorageProblem | null;
 }
 
 export function createLeadStore(getStorage: () => Storage): LeadStore {
-  let memory: Lead[] = [];
+  /** The list as storage last gave it. */
+  let stored: Lead[] = [];
+  // Edits storage has not taken. They are applied again to whatever it holds
+  // now, so writing them later does not undo what another tab saved meanwhile.
+  let pending: Edit[] = [];
   let problem: StorageProblem | null = null;
-  // Set after a failed write: storage is now behind, so memory is the truth.
-  let unsaved = false;
+
+  const current = () => pending.reduce((leads, edit) => edit(leads), stored);
 
   function read(): Lead[] {
-    if (unsaved) return memory;
     let raw: string | null;
     try {
       // Merely touching `localStorage` throws when the browser blocks it.
       raw = getStorage().getItem(STORAGE_KEY);
     } catch {
       problem = "blocked";
-      return memory;
+      return current();
     }
     const parsed = parseLeads(raw);
     if (parsed.damaged) {
       problem = "damaged";
       keepCopy(raw!);
     }
-    memory = parsed.leads;
-    return memory;
+    stored = parsed.leads;
+    return current();
   }
 
   /** The next save overwrites the damaged value, so set it aside first. */
@@ -51,21 +58,22 @@ export function createLeadStore(getStorage: () => Storage): LeadStore {
 
   return {
     read,
-    // Reading again before each edit keeps a second open tab's saves.
     change(edit) {
-      memory = edit(read());
+      pending.push(edit);
+      const next = read();
       try {
-        getStorage().setItem(STORAGE_KEY, serializeLeads(memory));
-        unsaved = false;
+        getStorage().setItem(STORAGE_KEY, serializeLeads(next));
+        stored = next;
+        pending = [];
         if (problem !== "damaged") problem = null;
       } catch (error) {
-        unsaved = true;
         problem =
           error instanceof DOMException && error.name === "QuotaExceededError"
             ? "full"
             : "blocked";
       }
     },
+    kept: () => pending.length === 0,
     problem: () => problem,
   };
 }

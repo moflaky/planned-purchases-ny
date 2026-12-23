@@ -43,6 +43,10 @@ describe("leads", () => {
     expect(addLead(saved, project)).toEqual(saved);
   });
 
+  it("can be added back with the status it had", () => {
+    expect(addLead([], project, "meeting")[0]!.status).toBe("meeting");
+  });
+
   it("changes status and counts them", () => {
     expect(summarize(setStatus(saved, project.id, "meeting"))).toBe(
       "0 to call, 0 contacted, 1 meeting",
@@ -117,6 +121,25 @@ describe("the lead store", () => {
     expect(store.problem()).toBe("damaged");
     expect(storage.getItem(`${STORAGE_KEY}:damaged`)).toBe("{oops");
     expect(store.read()).toEqual(saved);
+  });
+
+  it("does not overwrite another tab's saves after its own write failed", () => {
+    const storage = fakeStorage();
+    const first = storeOn(storage);
+    const second = storeOn(storage);
+    storage.full = true;
+    first.change((leads) => addLead(leads, project));
+    expect(first.kept()).toBe(false);
+
+    storage.full = false;
+    second.change((leads) => addLead(leads, makeProject(2)));
+    first.change((leads) => addLead(leads, makeProject(3)));
+    expect(first.kept()).toBe(true);
+    expect(parseLeads(storage.getItem(STORAGE_KEY)).leads.map((lead) => lead.id)).toEqual([
+      "800002",
+      "800001",
+      "800003",
+    ]);
   });
 
   it("does not lose what another tab saved", () => {

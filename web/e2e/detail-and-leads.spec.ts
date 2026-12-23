@@ -142,7 +142,7 @@ test.describe("P6 save a lead", () => {
     await save(page, "900001");
     await openLeads(page);
     await expect(lead(page, "900001")).toBeVisible();
-    await expect(page.locator("#storage-notice")).toContainText("blocking storage");
+    await expect(page.locator("#leads-screen .page-warning")).toContainText("blocking storage");
   });
 
   test("P6 works, and says so, when storage is full", async ({ page }) => {
@@ -155,7 +155,7 @@ test.describe("P6 save a lead", () => {
     await save(page, "900001");
     await openLeads(page);
     await expect(lead(page, "900001")).toBeVisible();
-    await expect(page.locator("#storage-notice")).toContainText("storage is full");
+    await expect(page.locator("#leads-screen .page-warning")).toContainText("storage is full");
   });
 
   test("P6 starts over, and says so, when the stored value is junk", async ({ page }) => {
@@ -164,7 +164,7 @@ test.describe("P6 save a lead", () => {
     await page.reload();
     await expect(page.locator("#content")).toBeVisible();
     await openLeads(page);
-    await expect(page.locator("#storage-notice")).toContainText("could not be read");
+    await expect(page.locator("#leads-screen .page-warning")).toContainText("could not be read");
     await expect(page.locator("#no-leads")).toBeVisible();
     expect(await page.evaluate((key) => localStorage.getItem(`${key}:damaged`), KEY)).toBe("{oops");
   });

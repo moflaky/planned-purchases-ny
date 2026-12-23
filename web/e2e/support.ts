@@ -38,6 +38,22 @@ export const test = base.extend<{ guard: void }>({
   ],
 });
 
+/** Lets a test fill the page's storage later, with `setStorageFull`. */
+export async function fillableStorage(page: Page) {
+  await page.addInitScript(() => {
+    const write = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if ((window as { storageFull?: boolean }).storageFull) {
+        throw new DOMException("full", "QuotaExceededError");
+      }
+      write.call(this, key, value);
+    };
+  });
+}
+
+export const setStorageFull = (page: Page, full: boolean) =>
+  page.evaluate((value) => Object.assign(window, { storageFull: value }), full);
+
 /** Makes /projects.json answer with this data from now on. */
 export async function serve(page: Page, data: unknown) {
   await page.unroute("**/projects.json");

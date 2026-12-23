@@ -42,6 +42,7 @@
                 <button id="clear-all" type="button" class="text-button" hidden>Clear all filters</button>
               </div>
               <div id="empty" class="empty" hidden></div>
+              <p class="notice page-warning wide-only" hidden></p>
               <p class="fine honest">
                 Cost is the whole project, not just the equipment.
                 <span id="refreshed"></span>
@@ -71,6 +72,7 @@
       </main>
 
       <nav class="bottom-bar narrow-only" aria-label="Saved leads">
+        <p class="notice page-warning" hidden></p>
         <a id="leads-link-bottom" class="primary" href="#leads">Open my leads</a>
       </nav>
     </div>
@@ -84,7 +86,7 @@
         </div>
       </header>
       <main class="leads-main leads-width">
-        <p id="storage-notice" class="notice" role="alert" hidden></p>
+        <p class="notice page-warning" role="alert" hidden></p>
         <ul id="lead-list" class="lead-list"></ul>
         <p id="no-leads" class="empty" hidden>No saved leads yet. Press Save on a project to keep it here.</p>
       </main>
@@ -97,7 +99,10 @@
       </footer>
     </div>
 
-    <dialog id="detail-dialog" class="detail detail-dialog" aria-label="Project detail"></dialog>
+    <dialog id="detail-dialog" class="detail-dialog" aria-label="Project detail">
+      <div id="detail-body" class="detail"></div>
+      <p id="announce-dialog" class="visually-hidden" aria-live="polite"></p>
+    </dialog>
     <p id="announce" class="visually-hidden" aria-live="polite"></p>
 
     <script type="module" src="/src/main.ts"></script>

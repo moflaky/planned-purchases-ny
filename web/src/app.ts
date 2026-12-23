@@ -16,21 +16,18 @@ import {
   sortProjects,
 } from "./logic/filters";
 import { countText, formatDate } from "./logic/format";
-import {
-  addLead,
-  listingOf,
-  refreshDetails,
-  removeLead,
-  setStatus,
-  STATUS_LABELS,
-} from "./logic/leads";
+import { listingOf } from "./logic/leads";
 import { COUNTIES } from "./map/ny-counties";
 import { createCountyMap } from "./ui/county-map";
-import { detailView } from "./ui/detail-view";
+import { createAnnouncer } from "./ui/announce";
 import { button, byId, el, setText } from "./ui/dom";
 import { stageChoiceLabel, stageFilters, type Toggle, typeFilters } from "./ui/filter-bar";
 import { createLeadsScreen } from "./ui/leads-screen";
 import { createProjectList } from "./ui/project-list";
+import { keepingFocus } from "./ui/focus";
+import { showWarning, storageWarning } from "./ui/storage-warning";
+import { createDetail } from "./detail";
+import { createSavedLeads } from "./saved-leads";
 
 /** Where the map and detail move beside the list. Matches styles/wide.css. */
 const WIDE = "(min-width: 1000px)";
@@ -47,41 +44,38 @@ export function startApp() {
     failure: null as LoadFailure | null,
     filters: { ...NO_FILTERS } as Filters,
     order: "newest" as SortOrder,
-    /** The project being read, if the visitor chose one. */
-    selectedId: null as string | null,
     mapOpen: false,
   };
 
   const areaOf = areaFinder(COUNTIES.map((c) => c.name));
-  const store = createLeadStore(() => window.localStorage);
   const wide = window.matchMedia(WIDE);
   const dialog = byId<HTMLDialogElement>("detail-dialog");
-  const panel = byId("detail-panel");
   let types: Toggle<string | null> | null = null;
+
+  const announce = createAnnouncer(() => byId(dialog.open ? "announce-dialog" : "announce"));
+  const saved = createSavedLeads(
+    createLeadStore(() => window.localStorage),
+    announce,
+    () => render(),
+  );
 
   const stages = stageFilters(byId("stage-filters"), (stage) =>
     setFilters({ stage: state.filters.stage === stage ? null : stage }),
   );
   const list = createProjectList(byId("project-list"), {
-    onOpen: openDetail,
+    onOpen: (id) => detail.open(id),
     onToggleSave: toggleSave,
   });
   const map = createCountyMap(byId("map"), areaOf, (area) =>
     setFilters({ area: state.filters.area === area ? null : area }),
   );
   const leadsScreen = createLeadsScreen({
-    onStatus(id, status) {
-      store.change((leads) => setStatus(leads, id, status));
-      announce(`Status set to ${STATUS_LABELS[status]}.`);
-      render();
-    },
+    onStatus: (id, status) => saved.setStatus(id, status),
     onRemove(id) {
-      store.change((leads) => removeLead(leads, id));
-      announce("Removed from My leads.");
-      render();
+      saved.remove(id);
       byId("leads-title").focus();
     },
-    onOpen: openDetail,
+    onOpen: (id) => detail.open(id),
   });
 
   const onLeads = () => location.hash === "#leads";
@@ -90,10 +84,6 @@ export function startApp() {
 
   function visibleProjects(data: ProjectsFile): Project[] {
     return sortProjects(filterProjects(data.projects, state.filters, areaOf), state.order);
-  }
-
-  function announce(text: string) {
-    setText(byId("announce"), text);
   }
 
   /** "MRI, Under construction, in Erie County", or "" with no filters. */
@@ -122,71 +112,27 @@ export function startApp() {
 
   function toggleSave(id: string) {
     const project = projectById(id);
-    if (!project) return;
-    const saved = store.read().some((lead) => lead.id === id);
-    store.change((leads) => (saved ? removeLead(leads, id) : addLead(leads, project)));
-    announce(saved ? "Removed from My leads." : "Saved to My leads.");
-    render();
+    if (project) saved.toggle(project);
   }
 
   // ---- Detail -------------------------------------------------------------
 
-  /** Where focus was asked from, to give it back on close. */
-  let openedFrom: string | null = null;
-
-  function openDetail(id: string) {
-    openedFrom = id;
-    state.selectedId = id;
-    render();
-    if (wide.matches && !onLeads()) {
-      panel.querySelector("h2")?.focus();
-    } else {
-      renderDialog();
-      dialog.showModal();
-      dialog.scrollTop = 0;
-      dialog.querySelector("h2")?.focus();
-    }
-  }
-
-  function returnFocus() {
-    if (!openedFrom) return;
-    const target = onLeads()
-      ? leadsScreen.detailsButton(openedFrom)
-      : list.openButton(openedFrom);
-    target?.focus();
-  }
-
-  function detailFor(project: Project, close: { label: string; run(): void }) {
-    return detailView(project, {
+  const detail = createDetail({
+    project: projectById,
+    view: (project) => ({
       types: state.data!.equipment_types,
-      saved: store.read().some((lead) => lead.id === project.id),
-      onToggleSave: () => {
-        const host = dialog.open ? dialog : panel;
-        toggleSave(project.id);
-        // The panel is redrawn by `render`; the dialog is not.
-        if (dialog.open) renderDialog();
-        host.querySelector<HTMLElement>(".save")?.focus();
-      },
-      close,
-    });
-  }
-
-  function renderDialog() {
-    const project = projectById(state.selectedId);
-    if (project) {
-      dialog.replaceChildren(...detailFor(project, { label: "Close", run: () => dialog.close() }));
-    }
-  }
-
-  dialog.addEventListener("close", () => {
-    // On a phone nothing stays selected once the dialog is gone.
-    if (!wide.matches) state.selectedId = null;
-    render();
-    returnFocus();
-  });
-
-  panel.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") returnFocus();
+      saved: saved.has(project.id),
+      warning: storageWarning(saved.problem()),
+      onToggleSave: () => saved.toggle(project),
+    }),
+    docked: () => wide.matches && !onLeads(),
+    wide: () => wide.matches,
+    redraw: () => render(),
+    returnTo(id) {
+      if (!onLeads()) return () => list.openButton(id)?.focus();
+      const index = leadsScreen.position(id);
+      return () => leadsScreen.focusLead(id, index, "details");
+    },
   });
 
   // ---- Drawing ------------------------------------------------------------
@@ -202,7 +148,7 @@ export function startApp() {
     const clearAll = button("Clear all filters", () => {
       setFilters(NO_FILTERS);
       byId("results").focus();
-    }, { class: "secondary" });
+    }, { class: "secondary", "data-key": "all" });
     const choices = filtersToClear(data.projects, state.filters, areaOf).map((choice) =>
       button(
         `Clear the ${names[choice.filter]} filter to see ${countText(choice.count)}`,
@@ -210,7 +156,7 @@ export function startApp() {
           setFilters({ [choice.filter]: null });
           byId("results").focus();
         },
-        { class: "secondary" },
+        { class: "secondary", "data-key": choice.filter },
       ),
     );
     empty.replaceChildren(
@@ -252,28 +198,18 @@ export function startApp() {
 
     // On a computer the panel shows the chosen project, or else the first.
     const reading = wide.matches
-      ? (projects.find((p) => p.id === state.selectedId) ?? projects[0] ?? null)
+      ? (projects.find((p) => p.id === detail.selected()) ?? projects[0] ?? null)
       : null;
 
     list.render(projects, { savedIds, selectedId: reading?.id ?? null });
-    renderEmpty(data, projects.length);
+    keepingFocus(byId("empty"), () => renderEmpty(data, projects.length));
     map.render({
       byArea: counts.byArea,
       chosen: area,
       highlighted: reading ? areaOf(reading.county) : null,
     });
 
-    if (reading) {
-      panel.replaceChildren(
-        ...detailFor(reading, { label: "Back to the list", run: () => {
-          openedFrom = reading.id;
-          returnFocus();
-        } }),
-      );
-    } else {
-      panel.replaceChildren();
-    }
-    panel.hidden = !reading;
+    detail.drawPanel(reading);
   }
 
   function renderLoadState() {
@@ -286,7 +222,7 @@ export function startApp() {
   }
 
   function render() {
-    const leads = store.read();
+    const leads = saved.list();
     const data = state.data;
     renderLoadState();
 
@@ -299,9 +235,12 @@ export function startApp() {
     }
     setText(byId("refreshed"), refreshed);
     setText(byId("leads-refreshed"), refreshed);
-    const saved = leads.length ? ` (${leads.length})` : "";
-    setText(byId("leads-link-bottom"), `Open my leads${saved}`);
-    setText(byId("leads-link-top"), `My leads${saved}`);
+    const count = leads.length ? ` (${leads.length})` : "";
+    setText(byId("leads-link-bottom"), `Open my leads${count}`);
+    setText(byId("leads-link-top"), `My leads${count}`);
+    for (const node of document.querySelectorAll<HTMLElement>(".page-warning")) {
+      showWarning(node, saved.problem());
+    }
 
     let listing = null;
     if (data) {
@@ -309,8 +248,9 @@ export function startApp() {
       const closed = new Set(data.closed_ids);
       listing = (id: string) => listingOf(id, open, closed);
     }
-    leadsScreen.render({ leads, listingOf: listing, problem: store.problem() });
+    leadsScreen.render({ leads, listingOf: listing });
     if (data) renderProjects(data, new Set(leads.map((lead) => lead.id)));
+    detail.refreshDialog();
   }
 
   // ---- Screens, layout and loading ----------------------------------------
@@ -323,7 +263,7 @@ export function startApp() {
 
   function showScreen(moveFocus: boolean) {
     const leads = onLeads();
-    if (dialog.open) dialog.close();
+    detail.dismiss();
     byId("leads-screen").hidden = !leads;
     byId("projects-screen").hidden = leads;
     document.title = leads ? "My leads, Planned Purchases NY" : "Planned Purchases NY";
@@ -344,11 +284,7 @@ export function startApp() {
         setFilters({ type }),
       );
       list.reset();
-      const stored = store.read();
-      const fresh = refreshDetails(stored, result.data.projects);
-      if (JSON.stringify(fresh) !== JSON.stringify(stored)) {
-        store.change((leads) => refreshDetails(leads, result.data.projects));
-      }
+      saved.refresh(result.data.projects);
     } else {
       state.failure = result.reason;
     }

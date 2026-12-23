@@ -37,12 +37,13 @@ export function detailsOf(project: Project): SavedDetails {
   return { title, facility, city, county, cost_usd, received_on, stage_label };
 }
 
-export function addLead(leads: readonly Lead[], project: Project): Lead[] {
+export function addLead(
+  leads: readonly Lead[],
+  project: Project,
+  status: LeadStatus = "to-call",
+): Lead[] {
   if (leads.some((lead) => lead.id === project.id)) return [...leads];
-  return [
-    ...leads,
-    { id: project.id, status: "to-call", details: detailsOf(project) },
-  ];
+  return [...leads, { id: project.id, status, details: detailsOf(project) }];
 }
 
 export function removeLead(leads: readonly Lead[], id: string): Lead[] {

@@ -10,14 +10,12 @@ import {
   STATUS_LABELS,
   summarize,
 } from "../logic/leads";
-import type { StorageProblem } from "../data/lead-store";
 import { button, byId, el, setText } from "./dom";
 
 export interface LeadsView {
   leads: readonly Lead[];
   /** Null while the data has not loaded, so nothing can be said either way. */
   listingOf: ((id: string) => Listing) | null;
-  problem: StorageProblem | null;
 }
 
 export interface LeadHandlers {
@@ -25,14 +23,6 @@ export interface LeadHandlers {
   onRemove(id: string): void;
   onOpen(id: string): void;
 }
-
-const PROBLEMS: Record<StorageProblem, string> = {
-  blocked:
-    "This browser is blocking storage, so your leads will be lost when you close the page.",
-  full: "This device’s storage is full. Your latest changes will be lost when you close the page.",
-  damaged:
-    "Some saved leads could not be read and were left out. The rest are shown.",
-};
 
 export function createLeadsScreen(handlers: LeadHandlers) {
   const list = byId("lead-list");
@@ -75,7 +65,7 @@ export function createLeadsScreen(handlers: LeadHandlers) {
       steps.append(
         button(STATUS_LABELS[status], () => handlers.onStatus(lead.id, status), {
           "aria-pressed": String(lead.status === status),
-          "data-status": status,
+          "data-key": status,
         }),
       );
     }
@@ -85,7 +75,7 @@ export function createLeadsScreen(handlers: LeadHandlers) {
       actions.append(
         button("Details", () => handlers.onOpen(lead.id), {
           class: "text-button",
-          "data-action": "details",
+          "data-key": "details",
           "aria-label": `Details: ${d.facility}, project ${lead.id}`,
         }),
       );
@@ -93,6 +83,7 @@ export function createLeadsScreen(handlers: LeadHandlers) {
     actions.append(
       button("Remove", () => handlers.onRemove(lead.id), {
         class: "text-button",
+        "data-key": "remove",
         "aria-label": `Remove: ${d.facility}, project ${lead.id}`,
       }),
     );
@@ -100,34 +91,40 @@ export function createLeadsScreen(handlers: LeadHandlers) {
     return item;
   }
 
+  const position = (id: string) => [...rows.keys()].indexOf(id);
+  const control = (id: string, key: string) =>
+    rows.get(id)?.querySelector<HTMLElement>(`[data-key="${key}"]`);
+
+  /**
+   * Focuses a control of one lead. If that lead has gone, the one now standing
+   * where it was (`index`) takes its place, and with none left, the heading.
+   */
+  function focusLead(id: string, index: number, key: string) {
+    const ids = [...rows.keys()];
+    const at = rows.has(id) ? id : ids[Math.min(index, ids.length - 1)];
+    const target = at === undefined ? null : (control(at, key) ?? control(at, "remove"));
+    (target ?? byId("leads-title")).focus();
+  }
+
   return {
+    position,
+    focusLead,
+
     render(view: LeadsView) {
       setText(byId("leads-summary"), view.leads.length ? summarize(view.leads) : countText(0, "lead"));
-      const notice = byId("storage-notice");
-      setText(notice, view.problem ? PROBLEMS[view.problem] : "");
-      notice.hidden = !view.problem;
       byId("no-leads").hidden = view.leads.length > 0;
 
       // Rows are rebuilt, so note which control had focus and give it back.
       const focused = document.activeElement;
-      const focusedRow = focused?.closest<HTMLElement>("#lead-list > li")?.dataset.id;
-      const focusedControl = focused?.getAttribute("data-status") ?? focused?.getAttribute("data-action");
+      const id = focused?.closest<HTMLElement>("#lead-list > li")?.dataset.id;
+      const key = focused?.getAttribute("data-key");
+      const index = id === undefined ? -1 : position(id);
 
       rows.clear();
       for (const lead of view.leads) rows.set(lead.id, row(lead, view));
       list.replaceChildren(...rows.values());
 
-      if (focusedRow && focusedControl) {
-        rows
-          .get(focusedRow)
-          ?.querySelector<HTMLElement>(`[data-status="${focusedControl}"], [data-action="${focusedControl}"]`)
-          ?.focus();
-      }
-    },
-
-    /** A lead's Details button, for giving focus back after the dialog. */
-    detailsButton(id: string): HTMLElement | null {
-      return rows.get(id)?.querySelector<HTMLElement>('[data-action="details"]') ?? null;
+      if (id !== undefined && key) focusLead(id, index, key);
     },
   };
 }

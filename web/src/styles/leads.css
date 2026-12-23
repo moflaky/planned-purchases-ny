@@ -41,16 +41,6 @@
   padding: 24px 0;
 }
 
-.notice {
-  margin-top: 12px;
-  padding: 10px 12px;
-  border: 1.5px solid var(--ink);
-  border-radius: 4px;
-  background: #f3e0c8;
-  font-size: 15px;
-  font-weight: 700;
-}
-
 .lead {
   padding: 13px 0;
   border-bottom: 1px solid var(--line);

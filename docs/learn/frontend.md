@@ -18,9 +18,11 @@ does that for you.
 
 One direction: an event changes the state, then `render()` redraws from it.
 
-1. [app.ts](../../web/src/app.ts) holds all of it in one `state` object: the data
-   file, the filters, the sort order and the chosen project. Saved leads come
-   from the lead store.
+1. [app.ts](../../web/src/app.ts) holds the data file, the filters and the sort
+   order in one `state` object. The chosen project belongs to
+   [detail.ts](../../web/src/detail.ts), and saved leads to
+   [saved-leads.ts](../../web/src/saved-leads.ts), which writes through the lead
+   store.
 2. Rules are pure functions in [web/src/logic](../../web/src/logic): filter, sort,
    count, date and cost text, lead status, pin positions. They never touch the
    page, so [the unit tests](../../web/test) run without a browser.

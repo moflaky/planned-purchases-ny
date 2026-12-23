@@ -125,3 +125,16 @@
 .bottom-bar .primary {
   display: flex;
 }
+.bottom-bar .notice {
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+/* The bar is taller with a warning in it. */
+@media (max-width: 999.98px) {
+  html:has(.bottom-bar .notice:not([hidden])) {
+    scroll-padding-bottom: 210px;
+  }
+}
+.toolbar .notice {
+  margin: 0;
+}

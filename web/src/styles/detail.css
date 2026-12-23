@@ -58,6 +58,8 @@
 
 /* Full screen on a phone; wide.css turns it into a card. */
 .detail-dialog {
+  background: var(--white);
+  color: var(--ink);
   width: 100%;
   max-width: 100%;
   height: 100%;

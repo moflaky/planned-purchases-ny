@@ -14,6 +14,7 @@
   a.wide-only {
     display: inline-flex !important;
   }
+  p.wide-only:not([hidden]),
   section.wide-only:not([hidden]) {
     display: block !important;
   }

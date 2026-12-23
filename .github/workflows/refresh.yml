@@ -106,6 +106,15 @@ jobs:
         with:
           name: site
           path: web/dist
+      # "Re-run failed jobs" on an old run would publish that day's files again.
+      - name: Refuse to replace newer data
+        run: |
+          built() { jq -r .generated_at "$1"; }
+          if curl -fsS --max-time 20 "${SITE_URL%/}/projects.json" -o "$RUNNER_TEMP/before.json" &&
+            [[ "$(built "$RUNNER_TEMP/before.json")" > "$(built web/dist/projects.json)" ]]; then
+            echo "::error::The live site is newer than this run. Start a new refresh instead"
+            exit 1
+          fi
       # No install scripts: nothing from a package may run before the step that
       # holds the token. Wrangler does not need them to upload files.
       - run: npm ci --ignore-scripts
@@ -119,17 +128,19 @@ jobs:
           : "${CLOUDFLARE_API_TOKEN:?is not set in the production environment}"
           : "${CLOUDFLARE_ACCOUNT_ID:?is not set in the production environment}"
           npm run deploy
-      - name: Check the live file is the one just built
+      - name: Check the live file is the one just built, with its headers
         run: |
           for attempt in {1..30}; do
-            if curl -fsS --max-time 20 "${SITE_URL%/}/projects.json" -o "$RUNNER_TEMP/live.json" &&
-              cmp "$RUNNER_TEMP/live.json" web/dist/projects.json; then
-              echo "The live file matches."
+            if curl -fsS --max-time 20 "${SITE_URL%/}/projects.json" \
+                -D "$RUNNER_TEMP/headers" -o "$RUNNER_TEMP/live.json" &&
+              cmp "$RUNNER_TEMP/live.json" web/dist/projects.json &&
+              grep -i '^content-security-policy: ' "$RUNNER_TEMP/headers"; then
+              echo "The live file and its headers match."
               exit 0
             fi
             sleep 10
           done
-          echo "::error::The live projects.json is not the one just deployed"
+          echo "::error::The live projects.json or its headers are not the ones just deployed"
           exit 1
 
   # GitHub turns scheduled workflows off after 60 days without repository

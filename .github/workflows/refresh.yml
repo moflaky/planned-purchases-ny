@@ -1,0 +1,146 @@
+# The daily refresh: fetch, sort, check, build the page, deploy.
+# Notes: docs/learn/daily-refresh.md
+#
+# Needs the repository variable SITE_URL (the site's address), and in the
+# environment "production" the secrets CLOUDFLARE_API_TOKEN and
+# CLOUDFLARE_ACCOUNT_ID.
+name: refresh
+
+on:
+  schedule:
+    # The state updates its data daily; on the day we looked it was at 13:11 UTC,
+    # so two hours later. Not on the hour, when GitHub's scheduler is busiest and
+    # late or dropped runs are most likely. 11:17 in New York, 10:17 in winter.
+    - cron: "17 15 * * *"
+  workflow_dispatch:
+    inputs:
+      first_run:
+        description: "Publish although the site has no projects.json yet"
+        type: boolean
+        default: false
+      allow_drop:
+        description: "Publish although listed projects fell by more than 20%"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# One refresh at a time. A run that is already deploying is never cancelled.
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  # Everything that handles state data or runs a build. No secrets here.
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - name: Check the site address is set
+        run: |
+          [[ "$SITE_URL" == https://* ]] || {
+            echo "::error::Set the repository variable SITE_URL to the site's https address"
+            exit 1
+          }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      # Any refusal exits non-zero, which skips every later step and the deploy.
+      - name: Fetch, sort and check
+        env:
+          FIRST_RUN: ${{ inputs.first_run }}
+          ALLOW_DROP: ${{ inputs.allow_drop }}
+        run: |
+          options=()
+          if [[ "$FIRST_RUN" == true ]]; then options+=(--first-run); fi
+          if [[ "$ALLOW_DROP" == true ]]; then options+=(--allow-drop); fi
+          cargo run --release --locked -p pp-pipeline -- \
+            --last-good "${SITE_URL%/}/projects.json" \
+            --out "$RUNNER_TEMP/projects.json" \
+            --report "$RUNNER_TEMP/report.md" \
+            "${options[@]}"
+      - name: Put the report in the job summary
+        if: always()
+        run: |
+          if [[ -f "$RUNNER_TEMP/report.md" ]]; then
+            cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: web/.nvmrc
+      - name: Build the page and add the data
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+          cp "$RUNNER_TEMP/projects.json" dist/projects.json
+          npm run check:data -- dist/projects.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: web/dist
+          if-no-files-found: error
+          retention-days: 7
+
+  # Publishes exactly what "build" made. The secrets reach one step only.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: infra/.nvmrc
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: web/dist
+      # No install scripts: nothing from a package may run before the step that
+      # holds the token. Wrangler does not need them to upload files.
+      - run: npm ci --ignore-scripts
+        working-directory: infra
+      - name: Deploy
+        working-directory: infra
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          : "${CLOUDFLARE_API_TOKEN:?is not set in the production environment}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?is not set in the production environment}"
+          npm run deploy
+      - name: Check the live file is the one just built
+        run: |
+          for attempt in {1..30}; do
+            if curl -fsS --max-time 20 "${SITE_URL%/}/projects.json" -o "$RUNNER_TEMP/live.json" &&
+              cmp "$RUNNER_TEMP/live.json" web/dist/projects.json; then
+              echo "The live file matches."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::The live projects.json is not the one just deployed"
+          exit 1
+
+  # GitHub turns scheduled workflows off after 60 days without repository
+  # activity. Enabling an enabled workflow is meant to restart that count. It
+  # needs no commit, and it runs whether or not the refresh succeeded.
+  keep-enabled:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - run: gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/refresh.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,1432 @@
+{
+  "set": "holdout",
+  "origin": "AI-labeled; the owner accepted this method",
+  "state": "final",
+  "match": "exact",
+  "retrieved_on": "2026-12-22",
+  "filings": [
+    {
+      "id": "231089",
+      "group": "sample",
+      "received_on": "2023-02-17",
+      "facility": "Strong Memorial Hospital",
+      "status": "Project Complete",
+      "cost": "743000.0",
+      "description": "Install a new X-ray machine and perform requisite renovations",
+      "label": []
+    },
+    {
+      "id": "242285",
+      "group": "sample",
+      "received_on": "2024-12-04",
+      "facility": "New York-Presbyterian Hospital - Columbia Presbyterian Center",
+      "status": "Project Complete",
+      "cost": "89261.0",
+      "description": "Convert 11 Physical Medicine & Rehabilitation beds to Medical/Surgical beds",
+      "label": []
+    },
+    {
+      "id": "231087",
+      "group": "sample",
+      "received_on": "2023-02-16",
+      "facility": "Samaritan Hospital",
+      "status": "Partial Completion",
+      "cost": "0.0",
+      "description": "Decertify Ambulatory Surgery - Multi-Specialty, Chemical Dependence - Rehabilitation O/P, Chemical Dependence - Withdrawal O/P, Clinic Part Time Services, and 20 Chemical Dependence - Rehabilitation beds (Companion to CON # 231086)",
+      "label": []
+    },
+    {
+      "id": "231346",
+      "group": "sample",
+      "received_on": "2023-06-20",
+      "facility": "New York-Presbyterian Hospital - New York Weill Cornell Center",
+      "status": "Project Complete",
+      "cost": "2160000.0",
+      "description": "Perform renovations at the New York-Presbyterian David H. Koch Center to convert two procedure rooms into two operating rooms",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "242320",
+      "group": "sample",
+      "received_on": "2024-12-23",
+      "facility": "Long Island Jewish Medical Center",
+      "status": "Project Complete",
+      "cost": "1076714.0",
+      "description": "Install a HDR radiation enclosure at the Long Island Jewish Center for Advanced Medicine extension clinic and perform requisite renovations",
+      "label": [
+        "cancer-treatment"
+      ]
+    },
+    {
+      "id": "232014",
+      "group": "sample",
+      "received_on": "2023-07-12",
+      "facility": "Glen Cove Hospital",
+      "status": "Project Complete",
+      "cost": "5087676.0",
+      "description": "Perform renovations to create a new MRI Imaging suite",
+      "label": [
+        "mri"
+      ]
+    },
+    {
+      "id": "241157",
+      "group": "sample",
+      "received_on": "2024-04-05",
+      "facility": "NewYork-Presbyterian Brooklyn Methodist Hospital",
+      "status": "Project Complete",
+      "cost": "12787008",
+      "description": "Decertify 13 Psychiatric beds and perform renovations to restore the inpatient behavioral health unit from its temporary COVID-19 use.",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "242048",
+      "group": "sample",
+      "received_on": "2024-07-24",
+      "facility": "NewYork-Presbyterian Brooklyn Methodist Hospital",
+      "status": "Project Complete",
+      "cost": "6989079.0",
+      "description": "Perform renovations to consolidate an electrophysiology (EP) lab and a cardiac catheterization laboratory into a larger cardiac catheterization lab",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "242190",
+      "group": "sample",
+      "received_on": "2024-10-08",
+      "facility": "NYU Langone Hospital-Brooklyn",
+      "status": "Project Complete",
+      "cost": "2743000.0",
+      "description": "Renovations to convert seven (7) medical surgical rooms to private Coronary Care beds.",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "232241",
+      "group": "sample",
+      "received_on": "2023-12-28",
+      "facility": "Wells Nursing Home Inc",
+      "status": "Project Complete",
+      "cost": "0.0",
+      "description": "Establish WRNC Operating LLC as the new operator of Wells Rehabilitation and Nursing Center, a 100-bed Residential Health Care Facility currently operated by Wells Nursing Home, Inc. at 201 West Madison Avenue, Johnstown",
+      "label": []
+    },
+    {
+      "id": "232239",
+      "group": "sample",
+      "received_on": "2023-12-27",
+      "facility": "Our Lady of Peace Nursing Care Residence",
+      "status": "Project Complete",
+      "cost": "0.0",
+      "description": "Establish OLP SNF OPCO LLC as the new operator of a 250-bed Residential Health Care Facility currently operated by Our Lady of Peace, Inc at 5285 Lewiston Road, Lewiston",
+      "label": []
+    },
+    {
+      "id": "242293",
+      "group": "sample",
+      "received_on": "2024-12-06",
+      "facility": "Mount Sinai Hospital",
+      "status": "Under Construction",
+      "cost": "31219874",
+      "description": "Relocate the Electrophysiology Suite from the 5th floor of the Guggenheim Building to the 6th floor of the Guggenheim Building on the main hospital campus at One Gustave L Levy Place, New York, and add one additional Electrophysiology Lab",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "242187",
+      "group": "sample",
+      "received_on": "2024-10-07",
+      "facility": "UPMC Chautauqua at WCA",
+      "status": "Under Construction",
+      "cost": "2255000.0",
+      "description": "Perform renovation of MRI Suite",
+      "label": [
+        "mri"
+      ]
+    },
+    {
+      "id": "231328",
+      "group": "sample",
+      "received_on": "2023-06-16",
+      "facility": "HSS Long Island ASC, LLC",
+      "status": "Under Construction",
+      "cost": "30805493",
+      "description": "Establish and construct a single-specialty ambulatory surgery center for orthopedic surgery at 90 Merrick Avenue, East Meadow",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "231106",
+      "group": "sample",
+      "received_on": "2023-03-06",
+      "facility": "Strong Memorial Hospital",
+      "status": "Project Complete",
+      "cost": "997800.0",
+      "description": "Perform renovations at the Outpatient Extension Clinic - Lattimore to expand the Gyn-Oncology space",
+      "label": []
+    },
+    {
+      "id": "241042",
+      "group": "sample",
+      "received_on": "2024-01-31",
+      "facility": "St. James Hospital",
+      "status": "Project Complete",
+      "cost": "40264.0",
+      "description": "Convert 2 Medical/Surgical beds to Intensive Care beds and certify a 4-bed Swing Bed Program with no change in total bed count",
+      "label": []
+    },
+    {
+      "id": "232025",
+      "group": "sample",
+      "received_on": "2023-07-24",
+      "facility": "The New Jewish Home, Sarah Neuman",
+      "status": "Project Complete",
+      "cost": "0.0",
+      "description": "Establish Palmer Avenue SNF Operations LLC as the new operator of The New Jewish Home, Sarah Neuman, a 301-bed Residential Health Care Facility currently operated by Jewish Home Lifecare, Sarah Neuman Center at 845 Palmer Avenue, Mamaroneck",
+      "label": []
+    },
+    {
+      "id": "231303",
+      "group": "sample",
+      "received_on": "2023-06-13",
+      "facility": "Elmhurst Hospital Center",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "12884769",
+      "description": "Perform renovations to expand the gastroenterology surgical suite",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "242071",
+      "group": "sample",
+      "received_on": "2024-08-05",
+      "facility": "NYU Langone Hospital-Long Island",
+      "status": "Withdrawn",
+      "cost": "3230576.0",
+      "description": "Replace cardiac catheterization electrophysiology equipment and perform requisite renovations",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "241262",
+      "group": "sample",
+      "received_on": "2024-06-09",
+      "facility": "Rosary Hill Home",
+      "status": "Project Complete",
+      "cost": "0.0",
+      "description": "Decertify 12 RHCF beds to turn 3-bedded rooms into 2-bedded, and make space for a Nurse Aide Training Program",
+      "label": []
+    },
+    {
+      "id": "232170",
+      "group": "sample",
+      "received_on": "2023-11-03",
+      "facility": "Long Island Jewish Medical Center",
+      "status": "Project Complete",
+      "cost": "6508180.0",
+      "description": "Perform renovations to convert an existing cardiac catheterization lab to a combination cardiac catheterization/electrophysiology (EP) lab",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "242278",
+      "group": "sample",
+      "received_on": "2024-11-27",
+      "facility": "Oswego Hospital",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "14127871",
+      "description": "Perform renovations to reorganize and expand the Emergency Department, expand the Radiology Department and install a CT Scanner, mammography, ultrasound, and bone density equipment, and redesign the hospital entrance -SW3",
+      "label": [
+        "ct-pet"
+      ]
+    },
+    {
+      "id": "232160",
+      "group": "sample",
+      "received_on": "2023-10-27",
+      "facility": "Memorial Hospital for Cancer and Allied Diseases",
+      "status": "Project Complete",
+      "cost": "20642451",
+      "description": "Perform renovations to expand the number of clinical exam and infusion rooms, number of MRI machinges, and the existing pharmacy footprint.",
+      "label": [
+        "mri"
+      ]
+    },
+    {
+      "id": "242146",
+      "group": "sample",
+      "received_on": "2024-09-16",
+      "facility": "Elizabeth Church Manor Nursing Home",
+      "status": "Withdrawn",
+      "cost": "0.0",
+      "description": "Establish Elizabeth NY SNF Operations LLC as the new operator of Elizabeth Church Manor Nursing Home, a 120-bed Residential Health Care Facility currently operated by UMH ECM Corp. at 863 Front Street, Binghamton",
+      "label": []
+    },
+    {
+      "id": "242122",
+      "group": "sample",
+      "received_on": "2024-09-03",
+      "facility": "Westchester Medical Center",
+      "status": "Withdrawn",
+      "cost": "5558554.0",
+      "description": "Install a new ZAP-X Linear Accelerator and perform requisite renovations",
+      "label": [
+        "cancer-treatment"
+      ]
+    },
+    {
+      "id": "231324",
+      "group": "sample",
+      "received_on": "2023-06-16",
+      "facility": "Northern Westchester Hospital",
+      "status": "Under Construction",
+      "cost": "51090716",
+      "description": "Decertify 3 maternity beds and perform renovations to expand and update the maternity unit",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "231174",
+      "group": "sample",
+      "received_on": "2023-04-12",
+      "facility": "Mary Imogene Bassett Hospital",
+      "status": "Under Construction",
+      "cost": "1307621.0",
+      "description": "Replace an MRI machine and perform requisite renovations",
+      "label": [
+        "mri"
+      ]
+    },
+    {
+      "id": "231049",
+      "group": "sample",
+      "received_on": "2023-02-01",
+      "facility": "Montefiore Nyack",
+      "status": "Project Complete",
+      "cost": "19247914",
+      "description": "Certify a new dual single-specialty ambulatory surgery extension clinic for Orthopedics and Pain Management at 3 Centerock Road, West Nyack",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "231008",
+      "group": "sample",
+      "received_on": "2023-01-09",
+      "facility": "Mount Sinai Morningside",
+      "status": "Project Complete",
+      "cost": "2800000.0",
+      "description": "Install an additional CT Scanner and perform requisite renovations",
+      "label": [
+        "ct-pet"
+      ]
+    },
+    {
+      "id": "231213",
+      "group": "sample",
+      "received_on": "2023-05-03",
+      "facility": "Silvercrest",
+      "status": "Told To Contact Area Office",
+      "cost": "0.0",
+      "description": "Establish Silvercrest Acquisition I, LLC as the new operator of Silvercrest, a 320-bed Residential Health Care Facility currently operated by Silvercrest at 144-45 87th Avenue, Jamaica",
+      "label": []
+    },
+    {
+      "id": "232052",
+      "group": "sample",
+      "received_on": "2023-08-09",
+      "facility": "Central Queens Rehabilitation and Nursing Center",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish Midway Operations LLC as the new operator of Central Queens Rehabilitation and Nursing Center, a 200-bed Residential Health Care Facility currently operated by Midway Nursing Home Inc at 69-95 Queens Midtown Expressway, Maspeth",
+      "label": []
+    },
+    {
+      "id": "241200",
+      "group": "sample",
+      "received_on": "2024-05-01",
+      "facility": "Westchester Artificial Kidney Center-DCI",
+      "status": "Under Construction",
+      "cost": "617000.0",
+      "description": "Perform renovations to upgrade the reverse osmosis room and equipment, and create an individual care room",
+      "label": []
+    },
+    {
+      "id": "232051",
+      "group": "sample",
+      "received_on": "2023-08-09",
+      "facility": "Richmond University Medical Center",
+      "status": "Project Complete",
+      "cost": "683000.0",
+      "description": "Temporarily relocate 10 neonatal beds from the third floor to the first floor during construction",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "231084",
+      "group": "sample",
+      "received_on": "2023-02-16",
+      "facility": "Queens Hospital Center",
+      "status": "Project Complete",
+      "cost": "2300000.0",
+      "description": "Perform renovations to expand an interventional radiology suite",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "232003",
+      "group": "sample",
+      "received_on": "2023-07-06",
+      "facility": "St. James Hospital",
+      "status": "Established in Error",
+      "cost": "25595.0",
+      "description": "Certify Swing Bed Program for four Medical/Surgical beds",
+      "label": []
+    },
+    {
+      "id": "241112",
+      "group": "sample",
+      "received_on": "2024-03-01",
+      "facility": "BronxCare Hospital Center",
+      "status": "Under Construction",
+      "cost": "9672980.0",
+      "description": "Certify 36 Medical / Surgical Beds",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "232184",
+      "group": "sample",
+      "received_on": "2023-11-15",
+      "facility": "NYU Langone Hospital-Brooklyn",
+      "status": "Project Complete",
+      "cost": "5946800.0",
+      "description": "Replace Siemens CT Simulator with a Pet CT simulator at the NYU Langone Perlmutter Cancer Center - Sunset Park extension clinic and perform requisite renovations",
+      "label": [
+        "ct-pet"
+      ]
+    },
+    {
+      "id": "242056",
+      "group": "sample",
+      "received_on": "2024-07-29",
+      "facility": "NYU Langone Hospitals",
+      "status": "Under Construction",
+      "cost": "28330167",
+      "description": "Perform renovations to expand a Pediatric Intensive Care Unit and convert 12 Physical Medicine and Rehabilitation beds to Pediatric ICU beds",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "242109",
+      "group": "sample",
+      "received_on": "2024-08-27",
+      "facility": "Surgical Specialty Center of Westchester",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "85000.0",
+      "description": "Perform renovations to create a gastroenterology equipment reprocessing and cleaning room",
+      "label": []
+    },
+    {
+      "id": "242029",
+      "group": "sample",
+      "received_on": "2024-07-16",
+      "facility": "Syosset Hospital",
+      "status": "Project Complete",
+      "cost": "500.0",
+      "description": "Transfer all 20 Psychiatric beds via intra-network transfer to Long Island Jewish Medical Center, Huntington Hospital, John T Mather Memorial Hospital, and South Oaks Hospital (companion to LRA 242024, 242026, and 242027)",
+      "label": []
+    },
+    {
+      "id": "242262",
+      "group": "sample",
+      "received_on": "2024-11-20",
+      "facility": "Mount Sinai South Nassau",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "6991000.0",
+      "description": "Add a new cardiac electrophysiology (EP) laboratory to the existing interventional cardiology suite",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "241070",
+      "group": "sample",
+      "received_on": "2024-02-13",
+      "facility": "Albany Regional Eye Surgery Center",
+      "status": "Project Complete",
+      "cost": "4404650.0",
+      "description": "Perform renovations to expand existing single specialty (Ophthalmology) Free Standing Ambulatory Surgery Center",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "231250",
+      "group": "sample",
+      "received_on": "2023-05-19",
+      "facility": "Beechwood Homes",
+      "status": "Project Complete",
+      "cost": "0.0",
+      "description": "Decertify 52 RHCF Beds",
+      "label": []
+    },
+    {
+      "id": "231044",
+      "group": "sample",
+      "received_on": "2023-01-31",
+      "facility": "Sullivan County Adult Care Center",
+      "status": "Withdrawn",
+      "cost": "0.0",
+      "description": "Establish Sunset SNF Operations LLC as the new operator of Sullivan County Adult Care Center, a 146-bed Residential Health Care Facility currently operated by The County of Sullivan at 256 Sunset Lake Road, Liberty",
+      "label": []
+    },
+    {
+      "id": "231380",
+      "group": "sample",
+      "received_on": "2023-06-21",
+      "facility": "Mohawk Valley Surgery Center",
+      "status": "Partial Completion",
+      "cost": "15115379",
+      "description": "Establish and construct a multi-specialty ambulatory surgery center at 601 State Street, Utica",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "231109",
+      "group": "sample",
+      "received_on": "2023-03-08",
+      "facility": "UPMC Chautauqua at WCA",
+      "status": "Project Complete",
+      "cost": "8937000.0",
+      "description": "Perform renovations to upgrade the cardiac catheterization laboratory",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "231082",
+      "group": "sample",
+      "received_on": "2023-02-15",
+      "facility": "Metropolitan Hospital Center",
+      "status": "Under Construction",
+      "cost": "9316265.0",
+      "description": "Perform renovations to upgrade and relocate the medical oncology center within the hospital",
+      "label": []
+    },
+    {
+      "id": "231377",
+      "group": "sample",
+      "received_on": "2023-06-21",
+      "facility": "Montefiore Medical Center - Henry & Lucy Moses Div",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "961010.0",
+      "description": "Perform renovations to reorganize the Lung Transplant and Cardiothoracic Surgery outpatient space in the Greene Medical Arts Pavilion on the hospital campus",
+      "label": []
+    },
+    {
+      "id": "241018",
+      "group": "sample",
+      "received_on": "2024-01-15",
+      "facility": "Kirkhaven",
+      "status": "Told To Contact Area Office",
+      "cost": "0.0",
+      "description": "Establish Kirkhaven SNF OPCO LLC as the new operator of Kirkhaven, a 147-bed Residential Health Care Facility currently operated by Genesee Valley Presbyterian Nursing Center at 254 Alexander Street, Rochester",
+      "label": []
+    },
+    {
+      "id": "242091",
+      "group": "sample",
+      "received_on": "2024-08-19",
+      "facility": "New York-Presbyterian/Lower Manhattan Hospital",
+      "status": "Project Complete",
+      "cost": "6929847.6",
+      "description": "Perform renovations to create a new single-bedded maternity unit with no change in beds",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "231079",
+      "group": "sample",
+      "received_on": "2023-02-14",
+      "facility": "Good Samaritan Hospital Medical Center",
+      "status": "Project Complete",
+      "cost": "1228400.0",
+      "description": "Install a temporary modular cardiac catheterization lab trailer and perform requisite renovations",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "231240",
+      "group": "sample",
+      "received_on": "2023-05-16",
+      "facility": "Lenox Hill Hospital",
+      "status": "Project Superceded",
+      "cost": "87417007",
+      "description": "Certify a new oncology extension clinic at 1345 Third Avenue, New York",
+      "label": []
+    },
+    {
+      "id": "231354",
+      "group": "sample",
+      "received_on": "2023-06-20",
+      "facility": "Weill Cornell Imaging at New York Presbyterian",
+      "status": "Project Complete",
+      "cost": "1159787.0",
+      "description": "Certify a new Mobile Computed Tomography extension clinic to be parked at 520 East 70th Street, New York",
+      "label": [
+        "ct-pet"
+      ]
+    },
+    {
+      "id": "241053",
+      "group": "sample",
+      "received_on": "2024-02-02",
+      "facility": "Auburn Community Hospital",
+      "status": "Project Complete",
+      "cost": "9209000.0",
+      "description": "Perform renovations to add two new operating rooms and one hybrid operating room - SW III",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "232108",
+      "group": "sample",
+      "received_on": "2023-09-25",
+      "facility": "Strong Memorial Hospital",
+      "status": "Project Complete",
+      "cost": "474421.0",
+      "description": "Perform renovations to add new exam rooms and relocate the staff lounge at the Outpatient Oncology Clinic - Dansville extension clinic.",
+      "label": []
+    },
+    {
+      "id": "241299",
+      "group": "sample",
+      "received_on": "2024-06-27",
+      "facility": "Clifton-Fine Hospital",
+      "status": "Project Complete",
+      "cost": "0.0",
+      "description": "Decertify all 20 beds to change designation from a Critical Access Hospital to a Rural Emergency Hospital and add Occupational Therapy O/P services",
+      "label": []
+    },
+    {
+      "id": "231352",
+      "group": "sample",
+      "received_on": "2023-06-20",
+      "facility": "Samaritan Hospital",
+      "status": "Withdrawn",
+      "cost": "0.0",
+      "description": "Decertify all 15 Maternity beds and close the maternity unit",
+      "label": []
+    },
+    {
+      "id": "241238",
+      "group": "sample",
+      "received_on": "2024-05-22",
+      "facility": "University Hospital SUNY Health Science Center",
+      "status": "Project Complete",
+      "cost": "1371050.0",
+      "description": "Perform renovations to expand an existing operating room",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "231219",
+      "group": "sample",
+      "received_on": "2023-05-05",
+      "facility": "Columbia Memorial Hospital",
+      "status": "Project Complete",
+      "cost": "588882.0",
+      "description": "Install mammography, ultrasound, and bone density equipment, and perform renovations to create an outpatient Center for Breast Health on the hospital campus",
+      "label": []
+    },
+    {
+      "id": "231325",
+      "group": "sample",
+      "received_on": "2023-06-16",
+      "facility": "NYU Langone Hospitals",
+      "status": "Under Construction",
+      "cost": "21645388",
+      "description": "Certify a new hospital extension clinic at 210 Crossways Park Drive, Woodbury, and perform renovations to create an Ambulatory Radiation Oncology facility",
+      "label": [
+        "cancer-treatment"
+      ]
+    },
+    {
+      "id": "231184",
+      "group": "sample",
+      "received_on": "2023-04-18",
+      "facility": "Northern Westchester Hospital",
+      "status": "Project Complete",
+      "cost": "1444961.0",
+      "description": "Install new sonogram and mammography equipment at Northern Westchester Hospital at Yorktown Imaging and perform renovations to expand the extension clinic",
+      "label": []
+    },
+    {
+      "id": "242299",
+      "group": "sample",
+      "received_on": "2024-12-10",
+      "facility": "Rochester General Hospital",
+      "status": "Project Complete",
+      "cost": "5232925.0",
+      "description": "Certify a 3rd linear accelerator and perform requisite renovations",
+      "label": [
+        "cancer-treatment"
+      ]
+    },
+    {
+      "id": "231390",
+      "group": "sample",
+      "received_on": "2023-06-21",
+      "facility": "United Health Services Hospitals Inc. - Wilson Medical Center",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "894667.0",
+      "description": "Perform renovations to create a preparation and recovery area for interventional radiology",
+      "label": []
+    },
+    {
+      "id": "231309",
+      "group": "sample",
+      "received_on": "2023-06-14",
+      "facility": "Utica Avenue Dialysis Clinic",
+      "status": "Project Complete",
+      "cost": "792000.0",
+      "description": "Perform renovations to update space and relocate the equipment repair room at the Haven Dialysis extension clinic.",
+      "label": []
+    },
+    {
+      "id": "232011",
+      "group": "sample",
+      "received_on": "2023-07-11",
+      "facility": "CitiMed Surgery Center",
+      "status": "Project Complete",
+      "cost": "1130280.0",
+      "description": "Perform renovations to add two additional operating rooms.",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "231107",
+      "group": "sample",
+      "received_on": "2023-03-07",
+      "facility": "NYU Langone Health-Cobble Hill",
+      "status": "Project Complete",
+      "cost": "500.0",
+      "description": "Certify Lithotripsy O/P services",
+      "label": []
+    },
+    {
+      "id": "241165",
+      "group": "sample",
+      "received_on": "2024-04-12",
+      "facility": "Waterview Nursing Care Center",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish Waterview OPCO LLC as the new operator of Waterview Nursing Care Center, a 200-bed Residential Health Care Facility currently operated by Waterview Nursing Care Center Inc at 119-15 27th Avenue, Flushing",
+      "label": []
+    },
+    {
+      "id": "242247",
+      "group": "sample",
+      "received_on": "2024-11-12",
+      "facility": "South Shore University Hospital",
+      "status": "Partial Completion",
+      "cost": "529822618",
+      "description": "Construct a new 6-story inpatient building and certify 60 net new medical/surgical beds and 30 ICU beds. The building will house 60 med/surgical rooms, 30 ICU beds, 6 ORs, 2 endoscopy rooms, and 41 PACU bays (amends and supersedes CON 201151)",
+      "label": [
+        "procedure-rooms",
+        "beds"
+      ]
+    },
+    {
+      "id": "242261",
+      "group": "sample",
+      "received_on": "2024-11-20",
+      "facility": "Mount Sinai South Nassau",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "10678835",
+      "description": "Add a new cardiac catheterization laboratory to the existing cardiac catheterization suite",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "242005",
+      "group": "sample",
+      "received_on": "2024-07-02",
+      "facility": "O'Connor Hospital",
+      "status": "Project Complete",
+      "cost": "250000.0",
+      "description": "Install a temporary mobile CT trailer",
+      "label": [
+        "ct-pet"
+      ]
+    },
+    {
+      "id": "231006",
+      "group": "sample",
+      "received_on": "2023-01-09",
+      "facility": "White Plains Hospital Center",
+      "status": "Project Complete",
+      "cost": "13400000",
+      "description": "Perform renovations to upgrade three ambulatory surgery operating rooms to two surgical/roboticoperating rooms and an electrophysiology lab",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "242030",
+      "group": "sample",
+      "received_on": "2024-07-17",
+      "facility": "Mount Sinai West",
+      "status": "Project Complete",
+      "cost": "137697.0",
+      "description": "Convert two AIDS beds to two psychiatric beds and perform requisite renovations",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "242088",
+      "group": "sample",
+      "received_on": "2024-08-15",
+      "facility": "BronxCare Hospital Center",
+      "status": "Under Construction",
+      "cost": "8042752.0",
+      "description": "Certify 20 Psychiatric beds, decertify all 66 Chemical Dependence beds (30 Rehabilitation, 36 Detoxification), and perform renovations to create a new psychiatric unit",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "241195",
+      "group": "sample",
+      "received_on": "2024-04-30",
+      "facility": "Arnot Ogden Medical Center",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "865128.0",
+      "description": "Perform renovations to replace and upgrade Cardiac Catheterization Room",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "231152",
+      "group": "sample",
+      "received_on": "2023-03-30",
+      "facility": "NYU Langone Hospital-Brooklyn",
+      "status": "Project Complete",
+      "cost": "502076.25",
+      "description": "Perform renovations at the NYU Langone Perlmutter Cancer Center - Sunset Park extension clinic to construct new exam and phlebotomy rooms.",
+      "label": []
+    },
+    {
+      "id": "231035",
+      "group": "sample",
+      "received_on": "2023-01-27",
+      "facility": "Schulman and Schachne Institute for Nursing And Rehabilitation",
+      "status": "Project Complete",
+      "cost": "2000.0",
+      "description": "Convert 40 AIDS beds to RHCF beds",
+      "label": []
+    },
+    {
+      "id": "232208",
+      "group": "sample",
+      "received_on": "2023-12-01",
+      "facility": "Memorial Hospital for Cancer and Allied Diseases",
+      "status": "Project Complete",
+      "cost": "19360180",
+      "description": "Construct an annex at the Memorial Sloan Kettering Nassau extension clinic to increase the number of infusion rooms and MRI machines, and expand the pharmacy",
+      "label": [
+        "mri"
+      ]
+    },
+    {
+      "id": "231101",
+      "group": "sample",
+      "received_on": "2023-03-01",
+      "facility": "Metropolitan Hospital Center",
+      "status": "Withdrawn",
+      "cost": "129000.0",
+      "description": "Install a new robotic surgical system and perform requisite renovations",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "231311",
+      "group": "sample",
+      "received_on": "2023-06-15",
+      "facility": "Samaritan Medical Center",
+      "status": "Project Complete",
+      "cost": "1000000.0",
+      "description": "Certify 5 Psychiatric beds and perform requisite renovations",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "231323",
+      "group": "sample",
+      "received_on": "2023-06-16",
+      "facility": "St. Mary's Hospital for Children",
+      "status": "Under Construction",
+      "cost": "23202700",
+      "description": "Certify 18 new Pediatric beds and construct an addition to house a new pediatric unit.",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "232022",
+      "group": "sample",
+      "received_on": "2023-07-20",
+      "facility": "Hudson Surgery Center, LLC",
+      "status": "Project Complete",
+      "cost": "134000.0",
+      "description": "Perform renovations to modify the electrical system and access points to/from a procedure room",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "242324",
+      "group": "sample",
+      "received_on": "2024-12-23",
+      "facility": "Long Island Jewish Medical Center",
+      "status": "Under Construction",
+      "cost": "18902999",
+      "description": "Certify 11 Bone Marrow Transplant beds and perform renovations to create a new Bone Marrow Transplant Unit",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "231002",
+      "group": "sample",
+      "received_on": "2023-01-05",
+      "facility": "Sands Point Center for Health and Rehabilitation",
+      "status": "Project Complete",
+      "cost": "0.0",
+      "description": "Establish JCH Operations, LLC as the new operator of Sands Point Center for Rehab & Nursing, a 180-bed Residential Health Care Facility currently operated by AGMA, Inc. at 1440 Port Washington Boulevard, Port Washington",
+      "label": []
+    },
+    {
+      "id": "231224",
+      "group": "sample",
+      "received_on": "2023-05-08",
+      "facility": "Strong Memorial Hospital",
+      "status": "Project Complete",
+      "cost": "1128400.0",
+      "description": "Install a PET/CT trailer at Outpatient Extension Clinic",
+      "label": [
+        "ct-pet"
+      ]
+    },
+    {
+      "id": "231254",
+      "group": "sample",
+      "received_on": "2023-05-23",
+      "facility": "Rome Memorial Hospital, Inc",
+      "status": "Project Complete",
+      "cost": "36349278",
+      "description": "Perform renovations to update and expand surgical space - SW 3",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "241255",
+      "group": "sample",
+      "received_on": "2024-06-04",
+      "facility": "Mary Imogene Bassett Hospital",
+      "status": "Project Complete",
+      "cost": "2270637.56",
+      "description": "Replace an existing Cath Lab (A) and perform requisite renovations",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "232145",
+      "group": "sample",
+      "received_on": "2023-10-19",
+      "facility": "NYU Langone Hospital-Brooklyn",
+      "status": "Project Complete",
+      "cost": "1852311.0",
+      "description": "Perform renovations to reconfigure radiation therapy program space",
+      "label": [
+        "cancer-treatment"
+      ]
+    },
+    {
+      "id": "242003",
+      "group": "sample",
+      "received_on": "2024-07-01",
+      "facility": "Ambulatory Surgery Center of Manhattan",
+      "status": "Withdrawn",
+      "cost": "8335290.0",
+      "description": "Establish and construct a multi-specialty ambulatory surgery center at 456 West 55th Street, New York",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "241023",
+      "group": "sample",
+      "received_on": "2024-01-19",
+      "facility": "Hebrew Home for the Aged at Riverdale",
+      "status": "Project Complete",
+      "cost": "5774947.0",
+      "description": "Decertify 19 beds and perform renovations and upgrades to the second floors of the Resnick Pavilion, Stolz Pavilion and Link building - SW 2",
+      "label": []
+    },
+    {
+      "id": "232182",
+      "group": "sample",
+      "received_on": "2023-11-14",
+      "facility": "White Plains Hospital Center",
+      "status": "Under Construction",
+      "cost": "747928910",
+      "description": "Certify 24 Intensive Care beds and 120 Medical/Surgical beds and perform renovations to create a 10-story addition",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "232024",
+      "group": "sample",
+      "received_on": "2023-07-24",
+      "facility": "Auburn Community Hospital",
+      "status": "Project Complete",
+      "cost": "4964870.0",
+      "description": "Install a new PET Scanner and perform requisite renovations",
+      "label": [
+        "ct-pet"
+      ]
+    },
+    {
+      "id": "231122",
+      "group": "sample",
+      "received_on": "2023-03-16",
+      "facility": "Memorial Hospital for Cancer and Allied Diseases",
+      "status": "Project Complete",
+      "cost": "13500000",
+      "description": "Install a new Total Body PET/CT scanner and perform requisite renovations",
+      "label": [
+        "ct-pet"
+      ]
+    },
+    {
+      "id": "242095",
+      "group": "sample",
+      "received_on": "2024-08-20",
+      "facility": "Saints Joachim & Anne Nursing and Rehabilitation Center",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish Surf Acquisition I LLC d/b/a Boardwalk Nursing & Rehab Ctr as the new operator of Saints Joachim & Anne Nursing & Rehab Ctr, a 200-bed Residential Health Care Facility currently operated by SS Joachim & Anne Residence at 2720 Surf Ave, Bkln",
+      "label": []
+    },
+    {
+      "id": "241194",
+      "group": "sample",
+      "received_on": "2024-04-29",
+      "facility": "Memorial Hospital for Cancer and Allied Diseases",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "4851000.0",
+      "description": "Install a new CT scanner and perform requisite renovations, and perform renovations to modernize an ultrasound room and create an exam room",
+      "label": [
+        "ct-pet"
+      ]
+    },
+    {
+      "id": "241088",
+      "group": "sample",
+      "received_on": "2024-02-20",
+      "facility": "Good Samaritan Hospital Medical Center",
+      "status": "Project Complete",
+      "cost": "500.0",
+      "description": "Transfer 14 Maternity beds and 7 Neonatal Intermediate Care beds from St. Catherine of Siena Hospital (companion to LRA 241086 & 241140)",
+      "label": []
+    },
+    {
+      "id": "242177",
+      "group": "sample",
+      "received_on": "2024-10-02",
+      "facility": "The University of Vermont Health Network - Champlain Valley Physicians Hospital",
+      "status": "Project Complete",
+      "cost": "6418458.2",
+      "description": "Perform renovations to create a new patient care unit with no change in total bed count",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "232194",
+      "group": "sample",
+      "received_on": "2023-11-19",
+      "facility": "Oneida Health Rehabilitation and Extended Care",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish Oneida Acquisition I, LLC as the new operator of Oneida Health Rehabilitation and Extended Care, a 160-bed Residential Health Care Facility currently operated by Oneida Health Systems, Inc at 323 Genesee Street, Oneida",
+      "label": []
+    },
+    {
+      "id": "241294",
+      "group": "sample",
+      "received_on": "2024-06-24",
+      "facility": "Mount Sinai Hospital",
+      "status": "Project Complete",
+      "cost": "17523944",
+      "description": "Decertify 6 medical/surgical beds, convert 3 medical/surgical beds to maternity beds, and renovate the maternity units on the 4th and 5th floors of the Klingenstein Pavilion (amends and supercedes LRA 212276)",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "242009",
+      "group": "sample",
+      "received_on": "2024-07-08",
+      "facility": "Nicholas H. Noyes Memorial Hospital",
+      "status": "Project Complete",
+      "cost": "3056331.0",
+      "description": "Install a new CT Scanner and perform requisite renovations",
+      "label": [
+        "ct-pet"
+      ]
+    },
+    {
+      "id": "231171",
+      "group": "sample",
+      "received_on": "2023-04-11",
+      "facility": "The University of Vermont Health Network - Alice Hyde Medical Center",
+      "status": "Project Complete",
+      "cost": "2000.0",
+      "description": "Decertify 39 Medical/Surgical beds and all 6 Intensive Care beds, decertify Acute Renal Dialysis, certify a Swing Bed Program, and convert the hospital to a Primary Care Hospital - Critical Access Hospital",
+      "label": []
+    },
+    {
+      "id": "241083",
+      "group": "unscored",
+      "received_on": "2024-02-16",
+      "facility": "New Surfside Nursing Home, LLC d/b/a Premier Nursing and Rehab Center of Far Rockaway",
+      "status": "Project Complete",
+      "cost": "0.0",
+      "description": "Transfer 50% ownership interest from one withdrawing member to an existing member and two new members",
+      "label": []
+    },
+    {
+      "id": "231014",
+      "group": "unscored",
+      "received_on": "2023-01-16",
+      "facility": "Saratoga Hospital",
+      "status": "Project Complete",
+      "cost": "267132.0",
+      "description": "Perform renovations to create a retail pharmacy inside the hospital",
+      "label": []
+    },
+    {
+      "id": "231179",
+      "group": "unscored",
+      "received_on": "2023-04-14",
+      "facility": "The Chautauqua Center",
+      "status": "Project Complete",
+      "cost": "370000.0",
+      "description": "Certify a new extension clinic at 10988 Bennett State Road, Forestville - HRSA funded, SW 3, Safety Net",
+      "label": []
+    },
+    {
+      "id": "242123",
+      "group": "unscored",
+      "received_on": "2024-09-03",
+      "facility": "Long Island Center for Digestive Health, LLC",
+      "status": "Project Complete",
+      "cost": null,
+      "description": "Transfer 2.7% ownership interest from one withdrawing member to be held by the Center for future syndication, and transfer 97% ownership interest from 2 withdrawing members of a member LLC to 3 existing members of that member LLC",
+      "label": []
+    },
+    {
+      "id": "232226",
+      "group": "unscored",
+      "received_on": "2023-12-18",
+      "facility": "Mero Home Care LLC",
+      "status": "Under Review",
+      "cost": null,
+      "description": "Establish a new Licensed Home Care Services Agency at 204 Fox Run, Rochester",
+      "label": []
+    },
+    {
+      "id": "242145",
+      "group": "unscored",
+      "received_on": "2024-09-13",
+      "facility": "Astir Home Health Care LLC",
+      "status": "Under Review",
+      "cost": null,
+      "description": "Establish a new Licensed Home Care Services Agency at 1578 Williamsbridge Road, Bronx",
+      "label": []
+    },
+    {
+      "id": "241111",
+      "group": "unscored",
+      "received_on": "2024-03-01",
+      "facility": "Wayne Co Public Health Nursing Service",
+      "status": "Project Complete",
+      "cost": "248734.0",
+      "description": "Certify a new mobile extension clinic to be parked at 1519 Nye Road, Lyons ? Safety Net",
+      "label": []
+    },
+    {
+      "id": "242175",
+      "group": "unscored",
+      "received_on": "2024-09-30",
+      "facility": "Specialty Surgery Center of Central New York",
+      "status": "Project Complete",
+      "cost": null,
+      "description": "Transfer .01% ownership interest from one withdrawing member to one existing member",
+      "label": []
+    },
+    {
+      "id": "242234",
+      "group": "unscored",
+      "received_on": "2024-11-04",
+      "facility": "Saratoga Hospital",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "50000.0",
+      "description": "Relocate an outpatient Neurology practice from 6 Care Lane, Saratoga Springs, NY to 510 Geyser Road, Milton, NY",
+      "label": []
+    },
+    {
+      "id": "231155",
+      "group": "unscored",
+      "received_on": "2023-04-03",
+      "facility": "Devorah Care LLC",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish a new Licensed Home Care Services Agency at 92 South Central Park Avenue, Hartsdale",
+      "label": []
+    },
+    {
+      "id": "242328",
+      "group": "unscored",
+      "received_on": "2024-12-27",
+      "facility": "Rockland County Health Department",
+      "status": "Told To Contact Area Office",
+      "cost": "198403.0",
+      "description": "Certify a new mobile van extension clinic to provide Medical Services - Primary Care services",
+      "label": []
+    },
+    {
+      "id": "232057",
+      "group": "unscored",
+      "received_on": "2023-08-17",
+      "facility": "Stony Brook University Hospital",
+      "status": "Project Complete",
+      "cost": "137265.99",
+      "description": "Temporarily relocate Dialysis Unit to a different floor during construction and perform requisite renovations",
+      "label": []
+    },
+    {
+      "id": "231120",
+      "group": "unscored",
+      "received_on": "2023-03-15",
+      "facility": "Health Quest Home Care, Inc. (Licensed)",
+      "status": "Project Complete",
+      "cost": null,
+      "description": "Transfer ownership interest above the parent level",
+      "label": []
+    },
+    {
+      "id": "241181",
+      "group": "unscored",
+      "received_on": "2024-04-19",
+      "facility": "Crouse Hospital",
+      "status": "Project Complete",
+      "cost": "1010000.0",
+      "description": "Perform renovations to enlarge the Emergency Department entrance and waiting room",
+      "label": []
+    },
+    {
+      "id": "242119",
+      "group": "unscored",
+      "received_on": "2024-08-30",
+      "facility": "Westchester PACE Program, LLC",
+      "status": "Under Review",
+      "cost": "250000.0",
+      "description": "Establish and construct a diagnostic and treatment center at One Wartburg Place, Mount Vernon to solely serve the PACE program operated by Westchester PACE Program, LLC",
+      "label": []
+    },
+    {
+      "id": "242134",
+      "group": "unscored",
+      "received_on": "2024-09-10",
+      "facility": "Sunrise Manor Center for Nursing and Rehabilitation",
+      "status": "Project Complete",
+      "cost": null,
+      "description": "Transfer 75.5% ownership interest from five withdrawing shareholders to one remaining shareholder",
+      "label": []
+    },
+    {
+      "id": "231065",
+      "group": "unscored",
+      "received_on": "2023-02-09",
+      "facility": "Bronx SC, LLC d/b/a Empire State Ambulatory Surgery Center",
+      "status": "Project Complete",
+      "cost": null,
+      "description": "Transfer 2.4999% ownership interest from one deceased member to three existing members and 0.4975% membership interest from the existing members to one new PLLC member",
+      "label": []
+    },
+    {
+      "id": "242052",
+      "group": "unscored",
+      "received_on": "2024-07-26",
+      "facility": "Westchester Institute for Human Development, Inc.",
+      "status": "Under Construction",
+      "cost": "7174748.0",
+      "description": "Relocate the Westchester Institute for Human Development, Inc. from 325 Cedarwood Hall, Valhalla to 80 Grasslands Road, Elmsford and decertify Therapy - Physical O/P",
+      "label": []
+    },
+    {
+      "id": "231051",
+      "group": "unscored",
+      "received_on": "2023-02-01",
+      "facility": "Northern Dutchess Hospital",
+      "status": "Project Complete",
+      "cost": "271000.0",
+      "description": "Certify Renal Dialysis - Acute and perform renovations to create an inpatient dialysis suite",
+      "label": []
+    },
+    {
+      "id": "232245",
+      "group": "unscored",
+      "received_on": "2023-12-31",
+      "facility": "Be Well Primary Health Care Center, LLC",
+      "status": "Project Complete",
+      "cost": "1749210.0",
+      "description": "Certify a new extension clinic at 604 Pacific Street, Brooklyn",
+      "label": []
+    },
+    {
+      "id": "242023",
+      "group": "unscored",
+      "received_on": "2024-07-16",
+      "facility": "South Brooklyn Health",
+      "status": "Project Complete",
+      "cost": "1694000.0",
+      "description": "Perform renovations to expand existing outpatient infusion suite - CRFP",
+      "label": []
+    },
+    {
+      "id": "232155",
+      "group": "unscored",
+      "received_on": "2023-10-26",
+      "facility": "Sky View Rehabilitation and Health Care Center, LLC",
+      "status": "Project Complete",
+      "cost": null,
+      "description": "Transfer 10% ownership interest from one withdrawing member to two new members",
+      "label": []
+    },
+    {
+      "id": "231194",
+      "group": "unscored",
+      "received_on": "2023-04-24",
+      "facility": "Great South Bay Endoscopy Center, LLC",
+      "status": "Project Complete",
+      "cost": null,
+      "description": "Transfer 8.14% ownership interest from four existing members to one existing member and transfer 26% ownership interest from one withdrawing member of a member LLC to an existing member and three new members of the member LLC",
+      "label": []
+    },
+    {
+      "id": "242199",
+      "group": "unscored",
+      "received_on": "2024-10-14",
+      "facility": "L'Refuah Medical & Rehabilitation Center",
+      "status": "Partial Completion",
+      "cost": "107214.0",
+      "description": "Certify an extension clinic at 5115 15th Avenue, Brooklyn - FQHC - Safety Net",
+      "label": []
+    },
+    {
+      "id": "241127",
+      "group": "unscored",
+      "received_on": "2024-03-11",
+      "facility": "Limas Home Care LLC",
+      "status": "Under Review",
+      "cost": null,
+      "description": "Establish a new licensed home care services agency at 2225 Benson Avenue, Suite 3G, Brooklyn NY",
+      "label": []
+    },
+    {
+      "id": "242137",
+      "group": "unscored",
+      "received_on": "2024-09-11",
+      "facility": "Mzl Home Care Agency, Llc",
+      "status": "Project Complete",
+      "cost": null,
+      "description": "Transfer 14% ownership interest from two existing members to four new member LLCs",
+      "label": []
+    },
+    {
+      "id": "231338",
+      "group": "unscored",
+      "received_on": "2023-06-19",
+      "facility": "Warrensburg Health Center",
+      "status": "Project Complete",
+      "cost": "444725.0",
+      "description": "Certify a new extension clinic at 203 Old Military Road, Lake Placid - Safety Net",
+      "label": []
+    },
+    {
+      "id": "231175",
+      "group": "unscored",
+      "received_on": "2023-04-12",
+      "facility": "Willcare, Inc. d/b/a Willcare",
+      "status": "Under Review",
+      "cost": null,
+      "description": "Change of ownership of Willcare, Inc., due to the merger of UnitedHealth Group Incorporated (\"UHG\"), Lightning Merger Sub Inc. (\"Merger Sub\"), a direct, wholly owned subsidiary of UHG and LHC Group, Inc. (\"LHC\"), leaving LHC the surviving company.",
+      "label": []
+    },
+    {
+      "id": "242326",
+      "group": "unscored",
+      "received_on": "2024-12-26",
+      "facility": "South Shore Surgery Center",
+      "status": "Project Complete",
+      "cost": null,
+      "description": "Transfer 1.8713% ownership interest from one withdrawing member to one new member",
+      "label": []
+    },
+    {
+      "id": "242082",
+      "group": "unscored",
+      "received_on": "2024-08-08",
+      "facility": "Precision SC, LLC d/b/a PrecisionCare Surgery Center",
+      "status": "Project Complete",
+      "cost": null,
+      "description": "Transfer 50% ownership interest from one withdrawing member of a member LLC to two new members of the member LLC",
+      "label": []
+    }
+  ]
+}

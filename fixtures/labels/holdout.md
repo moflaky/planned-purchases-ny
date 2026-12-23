@@ -1,8 +1,25 @@
 # Held-out filings
 
-The sorting rules are judged on filings their author has not read. Those filings and their labels are not in the repo until the rules are frozen.
+The sorting rules were judged on filings their author had not read: [holdout.json](holdout.json). They and their labels stayed out of the repo until the rules were frozen and scored.
 
-**Whoever writes the rules must not redraw them.** The seed, word list and method below are enough to work out which filings were chosen. Do not do that, do not run the word list over 2023 or 2024 filings to read the matches, and do not ask for the held-out files.
+**They are now a regression set, not a hidden test.** Anyone changing the rules can read them, so a later score on them says nothing about filings the rules have never seen. Measuring that again needs a fresh draw.
+
+## Score
+
+Text only (without the state's application type), rules at commit `e841792`:
+
+| Set | Result |
+| --- | --- |
+| Sample of 100 | precision 93.7% (59 of 63), recall 96.7% (59 of 61) |
+| Unscored check of 30 (no equipment word) | all 30 correctly left out |
+
+To score the current rules on them:
+
+```sh
+cargo run -p pp-pipeline --example score -- fixtures/labels/holdout.json
+```
+
+The daily job does not use this file, so it never blocks a deploy.
 
 ## How they were drawn
 
@@ -54,6 +71,6 @@ AI made these labels. No person checked the held-out labels. The owner accepted 
 
 ## Proof that the labels came first
 
-SHA-256 of the final labeled file, recorded before the rules are written:
+SHA-256 of the final labeled file, recorded before the rules were written. `holdout.json` has the same hash:
 
 `6fdea1189d3da002711845097f88e646cf34c80f3a9408b5dacf015a2999142c`

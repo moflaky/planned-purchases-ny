@@ -5,7 +5,7 @@ Cloudflare Workers static assets: no Worker script and no server code.
 | Tool | Owns | Files |
 |---|---|---|
 | Terraform | The Worker `planned-purchases-ny` and its settings | `terraform/` |
-| Wrangler | The files the Worker serves (versions and deployments) | `wrangler.jsonc`, `placeholder/` |
+| Wrangler | The files the Worker serves (versions and deployments) | `wrangler.jsonc` |
 
 The notes on why are in [../docs/learn/terraform.md](../docs/learn/terraform.md).
 
@@ -39,15 +39,25 @@ Read the plan before you type `yes`. It should only ever mention
 
 ## Deploy the files
 
-Needs Node 22.19 or newer. From `infra/`:
+The daily refresh does this: [../.github/workflows/refresh.yml](../.github/workflows/refresh.yml).
+Start one by hand instead of deploying from a computer:
 
 ```powershell
-npm ci
-npm run deploy
+gh workflow run refresh.yml --ref main
 ```
 
-Wrangler uses your `wrangler login`, or `CLOUDFLARE_API_TOKEN` and
-`CLOUDFLARE_ACCOUNT_ID` if they are set.
+It needs, once:
+
+- the repository variable `SITE_URL`, the site's `https://` address
+- in the GitHub environment `production`, the secrets `CLOUDFLARE_API_TOKEN` and
+  `CLOUDFLARE_ACCOUNT_ID`
+
+The first publish adds `-f first_run=true`, because the site has no
+`projects.json` to compare with yet. If the number of listed projects really has
+fallen by more than 20%, add `-f allow_drop=true` once.
+
+Wrangler uploads whatever is in `web/dist`, so a deploy by hand must put
+`projects.json` there first, or the site loses its data.
 
 ## Caching
 

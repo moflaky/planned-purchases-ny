@@ -6,9 +6,11 @@ use std::fs;
 use std::path::Path;
 
 use pp_core::{Date, Decision, Filing, RuleSet, Source};
-use pp_source_ny::{Http, HttpError, NewYork};
+use pp_source_ny::NewYork;
 use serde::Deserialize;
-use serde_json::{Map, Value, json};
+use serde_json::{Map, Value};
+
+use crate::replay::Replay;
 
 /// One filing with the answer the rules should give.
 #[derive(Debug, Clone)]
@@ -126,38 +128,15 @@ fn label(value: &Value) -> Result<Option<BTreeSet<String>>, String> {
     }
 }
 
-/// Answers the source's requests from rows held in memory, so that a labeled
-/// description is read, cleaned and typed exactly as a live one is.
-struct Replay {
-    rows: Vec<Value>,
-}
-
-impl Http for Replay {
-    fn get(&self, url: &str, query: &[(&str, &str)]) -> Result<String, HttpError> {
-        let asked = |name| query.iter().find(|(k, _)| *k == name).map(|(_, v)| *v);
-        let number = |name| asked(name).and_then(|v| v.parse().ok()).unwrap_or(0);
-        let reply = if url.contains("/api/views/") {
-            json!({ "rowsUpdatedAt": 0 })
-        } else if asked("$select").is_some_and(|s| s.starts_with("count(")) {
-            json!([{ "count": self.rows.len().to_string() }])
-        } else {
-            let page = self
-                .rows
-                .iter()
-                .skip(number("$offset"))
-                .take(number("$limit"));
-            Value::Array(page.cloned().collect())
-        };
-        Ok(reply.to_string())
-    }
-}
-
 fn through_the_source(rows: Vec<Value>) -> Result<BTreeMap<String, Filing>, String> {
     // The replay ignores the date, so any will do.
     let since = Date::try_from("1974-01-01".to_string()).map_err(|e| format!("{e:?}"))?;
-    let batch = NewYork::with_http(Replay { rows })
-        .fetch(since)
-        .map_err(|e| e.to_string())?;
+    let batch = NewYork::with_http(Replay {
+        rows,
+        ..Replay::default()
+    })
+    .fetch(since)
+    .map_err(|e| e.to_string())?;
     if let Some(left) = batch.left_out.first() {
         return Err(format!("{} cannot be read: {:?}", left.id, left.reason));
     }

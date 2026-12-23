@@ -15,7 +15,7 @@ import {
   type SortOrder,
   sortProjects,
 } from "./logic/filters";
-import { countText, formatDate } from "./logic/format";
+import { countText, formatDate, staleWarning } from "./logic/format";
 import { listingOf } from "./logic/leads";
 import { COUNTIES } from "./map/ny-counties";
 import { createCountyMap } from "./ui/county-map";
@@ -235,6 +235,11 @@ export function startApp() {
     }
     setText(byId("refreshed"), refreshed);
     setText(byId("leads-refreshed"), refreshed);
+    const stale = data ? staleWarning(data.generated_at, Date.now()) : "";
+    for (const node of document.querySelectorAll<HTMLElement>(".stale-warning")) {
+      setText(node, stale);
+      node.hidden = !stale;
+    }
     const count = leads.length ? ` (${leads.length})` : "";
     setText(byId("leads-link-bottom"), `Open my leads${count}`);
     setText(byId("leads-link-top"), `My leads${count}`);

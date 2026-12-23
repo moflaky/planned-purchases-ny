@@ -7,7 +7,7 @@ Real New York filings with the answer the sorting rules should give. A frozen sn
 | `a.json` | 52 | spec | from spec | Must be included, with this type among its types |
 | `b.json` | 23 | spec | from spec | Must be excluded |
 | `c.json` | 54 | AI-labeled | final | Filings the draft rules skipped |
-| [holdout.md](holdout.md) | 100 + 30 | AI-labeled | final, not committed yet | The held-out test, kept unseen |
+| `holdout.json` ([notes](holdout.md)) | 100 + 30 | AI-labeled | final | Was the hidden test; now a regression set |
 
 ## Who made the labels
 

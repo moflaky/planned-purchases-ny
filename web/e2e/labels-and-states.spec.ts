@@ -49,6 +49,22 @@ test.describe("P7 honest labels", () => {
   });
 });
 
+test.describe("old data", () => {
+  test("says so with the results and on the leads screen", async ({ page }) => {
+    await open(page);
+    const warning = page.locator(".stale-warning:visible");
+    await expect(warning).toHaveCount(0);
+    await page.clock.setFixedTime("2026-12-30T11:00:00Z");
+    await page.reload();
+    await expect(warning).toHaveText(
+      "This list has not been refreshed for 8 days and may be out of date.",
+    );
+    await expect(warning).toBeInViewport();
+    await openLeads(page);
+    await expect(warning).toContainText("not been refreshed for 8 days");
+  });
+});
+
 test.describe("P8 empty states", () => {
   test("P8 says which filter to clear and clears it", async ({ page }) => {
     await open(page);

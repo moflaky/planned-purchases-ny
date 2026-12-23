@@ -59,3 +59,44 @@ jobs:
           name: playwright-results
           path: web/test-results
           retention-days: 7
+
+  # The daily refresh on made-up filings, up to but not including the upload.
+  # No secrets, and no request to the state or the live site.
+  refresh-dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      # A first run, then a second one compared with what the first wrote.
+      - name: Run the pipeline twice
+        run: |
+          run() {
+            cargo run --locked -p pp-pipeline -- --replay fixtures/replay/filings.json \
+              --last-good "$RUNNER_TEMP/projects.json" --out "$RUNNER_TEMP/projects.json" "$@"
+          }
+          run --first-run
+          run
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: web/.nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Build the page and check the data with the page's own code
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+          cp "$RUNNER_TEMP/projects.json" dist/projects.json
+          npm run check:data -- dist/projects.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: infra/.nvmrc
+      - name: Dry-run the deploy
+        working-directory: infra
+        run: |
+          npm ci --ignore-scripts
+          npm run deploy -- --dry-run

@@ -1,0 +1,59 @@
+{
+  "rows_updated_at": 1767000000,
+  "rows": [
+    {
+      "con_project_number": "900101",
+      "facility_name": "Example Hospital (made up)",
+      "application_received_date": "2025-03-01T00:00:00.000",
+      "project_status": "Under Review",
+      "project_status_date": "2025-04-01T00:00:00.000",
+      "project_description": "Add one MRI unit to the imaging department.",
+      "project_site_city": "Albany",
+      "project_site_county_name": "Albany",
+      "project_cost": "2500000"
+    },
+    {
+      "con_project_number": "900102",
+      "facility_name": "Example Hospital (made up)",
+      "application_received_date": "2025-03-01T00:00:00.000",
+      "project_status": "Under Construction",
+      "project_status_date": "2025-04-01T00:00:00.000",
+      "project_description": "Certify 12 additional medical/surgical beds.",
+      "project_site_city": "Buffalo",
+      "project_site_county_name": "Erie"
+    },
+    {
+      "con_project_number": "900103",
+      "facility_name": "Example Hospital (made up)",
+      "application_received_date": "2025-03-01T00:00:00.000",
+      "project_status": "Contingent Approval Letter Sent",
+      "project_status_date": "2025-04-01T00:00:00.000",
+      "project_description": "Replace one CT scanner.",
+      "project_cost": "900000.00"
+    },
+    {
+      "con_project_number": "900104",
+      "facility_name": "Example Hospital (made up)",
+      "application_received_date": "2025-03-01T00:00:00.000",
+      "project_status": "Project Complete",
+      "project_status_date": "2025-04-01T00:00:00.000",
+      "project_description": "Add one MRI unit."
+    },
+    {
+      "con_project_number": "900105",
+      "facility_name": "Example Hospital (made up)",
+      "application_received_date": "2025-03-01T00:00:00.000",
+      "project_status": "Under Review",
+      "project_status_date": "2025-04-01T00:00:00.000",
+      "project_description": "Repave the parking lot."
+    },
+    {
+      "con_project_number": "900106",
+      "facility_name": "Example Hospital (made up)",
+      "application_received_date": "2025-03-01T00:00:00.000",
+      "project_status": "Under Review",
+      "project_status_date": "2025-04-01T00:00:00.000",
+      "project_description": ""
+    }
+  ]
+}

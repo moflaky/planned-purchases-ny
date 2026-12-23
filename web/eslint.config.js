@@ -6,8 +6,8 @@ export default tseslint.config(
   js.configs.recommended,
   tseslint.configs.recommended,
   {
-    // Node scripts run by hand, outside the page.
+    // Node scripts, outside the page.
     files: ["scripts/**/*.mjs"],
-    languageOptions: { globals: { console: "readonly", URL: "readonly" } },
+    languageOptions: { globals: { console: "readonly", URL: "readonly", process: "readonly" } },
   },
 );

@@ -25,7 +25,7 @@ export function formatCostFull(cost: number | null): string {
 }
 
 /**
- * "2026-11-06" or "2026-11-06T06:30:00Z" as "Nov 6, 2026".
+ * "2026-11-06" as "Nov 6, 2026".
  * It reads the digits and never builds a `Date`, so the visitor's time zone
  * cannot move the day.
  */
@@ -34,6 +34,33 @@ export function formatDate(isoText: string): string {
   const month = MONTHS[Number(isoText.slice(5, 7)) - 1];
   const day = Number(isoText.slice(8, 10));
   return `${month} ${day}, ${year}`;
+}
+
+const NEW_YORK_DAY = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York",
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+});
+
+/**
+ * The day in New York at a moment such as "2026-12-23T03:30:00Z": Dec 22, 2026.
+ * The same for every visitor, wherever they are.
+ */
+export function formatDayInNewYork(timestamp: string): string {
+  return NEW_YORK_DAY.format(new Date(timestamp));
+}
+
+/**
+ * A title ending in "…" is only the start of the state's sentence. This gives
+ * that sentence from the same point on, for a place that can show more of it.
+ * Any other title gives null.
+ */
+export function wholeSentence(title: string, description: string): string | null {
+  if (!title.endsWith("…")) return null;
+  const start = title.slice(0, -1);
+  const at = description.toLowerCase().indexOf(start.toLowerCase());
+  return at < 0 ? null : start + description.slice(at + start.length);
 }
 
 /** "Rochester, Monroe County", or whichever half the filing has. */

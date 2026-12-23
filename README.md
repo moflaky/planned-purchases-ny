@@ -116,4 +116,7 @@ cd web && npm run typecheck && npm run lint && npm test && npm run test:e2e
 - What the equipment costs: the state gives the cost of the whole project.
 - Projects at several sites: the state lists one site per filing.
 - A test with a real screen reader on a real phone.
-- A licence. None has been chosen, so the code can be read but not reused. The font has [its own](web/public/licences/overpass-OFL.txt).
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The font has [its own](web/public/licences/overpass-OFL.txt), and the filings belong to New York State, whose [terms](https://data.ny.gov/download/77gx-ii52/application/pdf) allow reuse.

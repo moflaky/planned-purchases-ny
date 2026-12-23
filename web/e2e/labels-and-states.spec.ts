@@ -49,6 +49,22 @@ test.describe("P7 honest labels", () => {
   });
 });
 
+test("shows more of a cut-off title in the list, and not twice in the detail", async ({ page }) => {
+  const [first, ...rest] = SAMPLE.projects;
+  const description = `Perform renovations to expand the lab, move the lounge, ${"and add a room ".repeat(12)}`.trim();
+  const title = "Expand the lab, move…";
+  await open(page, { ...SAMPLE, projects: [{ ...first!, title, description }, ...rest] });
+  const shown = page.locator(`[data-id="${first!.id}"] .row-title`);
+  await expect(shown).toContainText("Expand the lab, move the lounge, and add a room");
+  const lines = await shown.evaluate(
+    (node) => node.clientHeight / parseFloat(getComputedStyle(node).lineHeight),
+  );
+  expect(Math.round(lines)).toBe(3);
+  const detail = await openDetail(page, first!.id);
+  await expect(detail).toContainText(description);
+  await expect(detail).not.toContainText(title);
+});
+
 test.describe("old data", () => {
   test("says so with the results and on the leads screen", async ({ page }) => {
     await open(page);

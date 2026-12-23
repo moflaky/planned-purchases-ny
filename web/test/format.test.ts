@@ -5,8 +5,10 @@ import {
   formatCostFull,
   formatCostShort,
   formatDate,
+  formatDayInNewYork,
   formatPlace,
   staleWarning,
+  wholeSentence,
 } from "../src/logic/format";
 
 describe("cost", () => {
@@ -38,9 +40,26 @@ describe("dates", () => {
     expect(formatDate("2026-12-31")).toBe("Dec 31, 2026");
   });
 
-  it("takes the date part of a timestamp without converting it", () => {
-    expect(formatDate("2026-12-22T00:05:00Z")).toBe("Dec 22, 2026");
-    expect(formatDate("2026-12-22T23:55:00Z")).toBe("Dec 22, 2026");
+  it("gives the day in New York, in winter and summer time", () => {
+    expect(formatDayInNewYork("2026-12-23T03:30:00Z")).toBe("Dec 22, 2026");
+    expect(formatDayInNewYork("2026-12-23T05:00:00Z")).toBe("Dec 23, 2026");
+    expect(formatDayInNewYork("2026-07-02T03:59:00Z")).toBe("Jul 1, 2026");
+    expect(formatDayInNewYork("2026-07-02T04:00:00Z")).toBe("Jul 2, 2026");
+  });
+});
+
+describe("a title that is a cut-off sentence", () => {
+  const description = "Perform renovations to expand the lab, move the lounge, and add a room";
+
+  it("continues from the point where the title starts", () => {
+    expect(wholeSentence("Expand the lab, move…", description)).toBe(
+      "Expand the lab, move the lounge, and add a room",
+    );
+  });
+
+  it("leaves other titles alone", () => {
+    expect(wholeSentence("New lab", description)).toBeNull();
+    expect(wholeSentence("Something else…", description)).toBeNull();
   });
 });
 

@@ -78,6 +78,16 @@
   font-weight: 700;
   line-height: 1.25;
 }
+/* The state's own sentence, for a project without a short title. */
+.row-title.sentence {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 600;
+}
 .row-who {
   grid-area: who;
   font-size: 15px;

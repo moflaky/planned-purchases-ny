@@ -13,8 +13,16 @@ The notes on why are in [../docs/learn/terraform.md](../docs/learn/terraform.md)
 
 Needs Terraform 1.17 and two environment variables:
 
-- `TF_VAR_cloudflare_api_token`: an account API token limited to Workers
+- `TF_VAR_cloudflare_api_token`: an account API token with only the Workers
+  product, role Admin (creating a Worker needs it)
 - `TF_VAR_cloudflare_account_id`: the account id that `wrangler whoami` shows
+
+A terminal that was already open when you saved them will not see them. Load one
+with:
+
+```powershell
+$env:TF_VAR_cloudflare_api_token = [Environment]::GetEnvironmentVariable('TF_VAR_cloudflare_api_token', 'User')
+```
 
 The state file lives in `.local/` in the main checkout (git-ignored), so removing
 a Git worktree does not delete it. In PowerShell, from `infra/terraform`:
@@ -40,6 +48,18 @@ npm run deploy
 
 Wrangler uses your `wrangler login`, or `CLOUDFLARE_API_TOKEN` and
 `CLOUDFLARE_ACCOUNT_ID` if they are set.
+
+## Caching
+
+Measured on the `workers.dev` address:
+
+| File | `ETag` | Unchanged file on a return visit |
+|---|---|---|
+| `.json`, `.css` | yes (weak `W/` when compressed) | `304`, no body |
+| `.html` | no | `200`, downloaded again |
+
+All send `Cache-Control: public, max-age=0, must-revalidate`. A `_headers` file
+that adds `no-transform` restores the HTML `ETag`, but we have not added one.
 
 ## One rule
 

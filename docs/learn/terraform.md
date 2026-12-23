@@ -84,6 +84,35 @@ Windows and Linux, and CI refuses to change it (`-lockfile=readonly`). It is not
 the same thing as state locking.
 **Trade-off:** upgrades become a deliberate step (`terraform init -upgrade`).
 
+## What happened when we ran it
+
+- **Plan:** `1 to add, 0 to change, 0 to destroy`, the one resource being
+  `cloudflare_worker.site`. The plan was saved to a file, read, applied and
+  deleted.
+- **Drift:** none. `terraform plan -detailed-exitcode` exited 0 after the first
+  deploy, after a deploy with changed text, and after many more deploys. The two
+  tools shared one Worker without undoing each other. This was tested with the
+  shared settings written equal in both files.
+- **State:** one resource, with the Worker's id, name, timestamps and settings,
+  and the account id. The API token was not in it, because provider credentials
+  are not saved to state. The account id is why the file stays out of Git.
+- **Read-only lookups:** a `data` block reads something without managing it. We
+  used one, in a throwaway folder, to check that the account's other Worker had
+  the same settings before and after.
+
+### Caching, in interview words
+
+"Static files are served with `max-age=0, must-revalidate` and an `ETag`, so a
+returning browser asks whether its copy is current and gets an empty `304` if it
+is. I tested a data file of about 320 KB: it was compressed to about 1 KB (it was
+repetitive test data) and still returned `304`. HTML was the exception: on our
+`workers.dev` address it arrived with no `ETag`, so it is downloaded again each
+visit. Adding `no-transform` to `Cache-Control` brought the `ETag` back, which
+suggests something on the way out was entitled to rewrite the HTML."
+
+We left HTML as it is: the page is tiny, and the data file, which is the big one,
+already revalidates.
+
 ## Why Terraform and Wrangler are split
 
 The Worker changes almost never. Its files change daily. Terraform is good at

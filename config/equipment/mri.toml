@@ -11,7 +11,8 @@ terms = ["MRI", "magnetic resonance", "MR scanner"]
 hints = ["magnet"]
 
 # The first title whose wording the filing has is used. Replacements come
-# first, so that one is never called new.
+# first, so that one is never called new; `unless` keeps a filing that
+# replaces anything from being called new.
 [[titles]]
 title = "Replacement MRI scanner"
 when = [
@@ -19,8 +20,14 @@ when = [
     "replac* .. MRI machine",
     "replac* .. MRI scanner",
     "replac* .. MRI unit",
-    "MRI scanner ... to replace",
-    "MRI machine ... to replace",
+    "MRI to replace",
+    "MRI scanner to replace",
+    "MRI machine to replace",
+    "MRI unit to replace",
+    "MRI replacing",
+    "MRI scanner replacing",
+    "MRI machine replacing",
+    "MRI unit replacing",
     "replacement .. MRI",
 ]
 
@@ -31,11 +38,14 @@ when = ["mobile MRI"]
 [[titles]]
 title = "Additional MRI scanner"
 when = ["additional .. MRI", "second .. MRI"]
+unless = ["replac*"]
 
 [[titles]]
 title = "New MRI scanner"
 when = ["new .. MRI machine", "new .. MRI scanner", "new .. MRI unit", "install .. new MRI"]
+unless = ["replac*"]
 
 [[titles]]
 title = "MRI installation"
 when = ["install .. MRI"]
+unless = ["replac*"]

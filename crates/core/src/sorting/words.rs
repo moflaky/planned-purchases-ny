@@ -20,7 +20,8 @@ pub(crate) struct Word {
 }
 
 /// Letters and digits make words; everything else only separates them.
-pub(crate) fn words(text: &str) -> Vec<Word> {
+/// `glued` lists words that may follow two capitals with no space.
+pub(crate) fn words(text: &str, glued: &[String]) -> Vec<Word> {
     let mut words = Vec::new();
     let mut run = String::new();
     let mut before = Break::None;
@@ -30,7 +31,7 @@ pub(crate) fn words(text: &str) -> Vec<Word> {
             run.push(c);
             continue;
         }
-        push_run(&mut words, &mut run, &mut before);
+        push_run(&mut words, &mut run, &mut before, glued);
         let ends_sentence = c == '.' && chars.peek().is_none_or(|next| next.is_whitespace());
         if c == ';' || ends_sentence {
             before = Break::Stop;
@@ -38,12 +39,12 @@ pub(crate) fn words(text: &str) -> Vec<Word> {
             before = Break::Comma;
         }
     }
-    push_run(&mut words, &mut run, &mut before);
+    push_run(&mut words, &mut run, &mut before, glued);
     words
 }
 
-fn push_run(words: &mut Vec<Word>, run: &mut String, before: &mut Break) {
-    for text in unglue(run) {
+fn push_run(words: &mut Vec<Word>, run: &mut String, before: &mut Break, glued: &[String]) {
+    for text in unglue(run, glued) {
         words.push(Word {
             lower: text.to_lowercase(),
             text,
@@ -55,8 +56,9 @@ fn push_run(words: &mut Vec<Word>, run: &mut String, before: &mut Break) {
 
 /// The state glues words together. A capital after a small letter starts a new
 /// word (`andRadiology`), and so does small text after a run of capitals
-/// (`MRIsuite`). A plural such as `ORs` is one word.
-fn unglue(run: &str) -> Vec<String> {
+/// (`MRIsuite`). After only two capitals it may as well be a slip of the shift
+/// key (`ORthopedic`), so there the rest must be a word in `glued`.
+fn unglue(run: &str, glued: &[String]) -> Vec<String> {
     let chars: Vec<char> = run.chars().collect();
     let mut parts = Vec::new();
     let mut start = 0;
@@ -65,7 +67,8 @@ fn unglue(run: &str) -> Vec<String> {
         let after_capitals = i - start >= 2
             && chars[start..i].iter().all(|c| c.is_uppercase())
             && chars[i..].len() >= 3
-            && chars[i..].iter().all(|c| c.is_lowercase());
+            && chars[i..].iter().all(|c| c.is_lowercase())
+            && (i - start > 2 || is_listed(&chars[i..], glued));
         if after_small || after_capitals {
             parts.push(chars[start..i].iter().collect());
             start = i;
@@ -77,12 +80,21 @@ fn unglue(run: &str) -> Vec<String> {
     parts
 }
 
+/// Whether `rest` is one of the listed words or its plural.
+fn is_listed(rest: &[char], glued: &[String]) -> bool {
+    let rest: String = rest.iter().collect();
+    glued
+        .iter()
+        .any(|word| rest == *word || rest.strip_suffix('s') == Some(word))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
     fn texts(input: &str) -> Vec<String> {
-        words(input).into_iter().map(|w| w.text).collect()
+        let glued = ["box".to_string()];
+        words(input, &glued).into_iter().map(|w| w.text).collect()
     }
 
     #[test]
@@ -100,11 +112,13 @@ mod tests {
             ["a", "MRI", "suite", "and", "Radiology"]
         );
         assert_eq!(texts("ORs ICUs MRIs"), ["ORs", "ICUs", "MRIs"]);
+        assert_eq!(texts("ABboxes ABbox"), ["ABboxes", "AB", "box"]);
+        assert_eq!(texts("ORthopedic"), ["ORthopedic"]);
     }
 
     #[test]
     fn breaks_are_remembered() {
-        let breaks: Vec<Break> = words("One, two. Three; St.John four")
+        let breaks: Vec<Break> = words("One, two. Three; St.John four", &[])
             .into_iter()
             .map(|w| w.before)
             .collect();

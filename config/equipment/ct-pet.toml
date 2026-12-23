@@ -5,7 +5,7 @@ id = "ct-pet"
 label = "CT and PET"
 order = 1
 
-terms = ["CT", "CAT scan", "CAT scanner", "PET", "computed tomography"]
+terms = ["CT", "cat scan", "cat scanner", "PET", "computed tomography"]
 
 # "CT surgery" is cardiothoracic surgery, not a scanner.
 passing = ["CT surgery", "CT surgical", "CT ICU"]
@@ -14,20 +14,29 @@ passing = ["CT surgery", "CT surgical", "CT ICU"]
 hints = ["scanner", "tomography", "imaging", "radiology"]
 
 # The first title whose wording the filing has is used. Replacements come
-# first, so that one is never called new.
+# first, so that one is never called new; `unless` keeps a filing that
+# replaces anything from being called new.
 [[titles]]
 title = "Replacement PET/CT scanner"
 when = [
     "replac* .. PET CT scanner",
     "replac* .. PET CT unit",
     "replac* .. PET CT machine",
-    "PET CT scanner ... to replace",
+    "PET CT scanner to replace",
+    "PET CT unit to replace",
+    "PET CT scanner replacing",
     "replacement PET CT",
 ]
 
 [[titles]]
 title = "New PET/CT scanner"
-when = ["new .. PET CT scanner", "new .. PET CT unit", "new .. PET CT machine", "install .. new PET CT"]
+when = [
+    "new .. PET CT scanner",
+    "new .. PET CT unit",
+    "new .. PET CT machine",
+    "install .. new PET CT",
+]
+unless = ["replac*"]
 
 [[titles]]
 title = "Replacement CT scanner"
@@ -36,14 +45,20 @@ when = [
     "replac* .. CT unit",
     "replac* .. CT machine",
     "replac* .. CT simulator",
-    "CT scanner ... to replace",
-    "CT ... to replace ... scanner",
+    "CT scanner to replace",
+    "CT unit to replace",
+    "CT machine to replace",
+    "CT to replace",
+    "CT scanner replacing",
+    "CT unit replacing",
+    "CT machine replacing",
     "replacement .. CT",
 ]
 
 [[titles]]
 title = "Additional CT scanner"
 when = ["additional .. CT scanner", "additional .. CT", "second .. CT scanner"]
+unless = ["replac*"]
 
 [[titles]]
 title = "Mobile CT scanner"
@@ -52,7 +67,9 @@ when = ["mobile CT"]
 [[titles]]
 title = "New CT scanner"
 when = ["new .. CT scanner", "new .. CT machine", "new .. CT unit", "install .. new CT"]
+unless = ["replac*"]
 
 [[titles]]
 title = "CT scanner installation"
 when = ["install .. CT scanner", "install .. CT"]
+unless = ["replac*"]

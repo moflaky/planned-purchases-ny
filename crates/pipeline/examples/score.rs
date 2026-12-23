@@ -83,6 +83,10 @@ fn print(group: &str, matching: Match, s: &Score) {
         Match::Exact => "exact types",
     };
     println!("  {how} {}/{}, review {}", s.right_types, s.total, s.review);
+    println!(
+        "  labeled not included but sent to review {}",
+        s.left_out_in_review
+    );
 }
 
 fn describe(decision: &Decision) -> String {

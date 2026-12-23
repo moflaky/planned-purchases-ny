@@ -18,7 +18,7 @@ What belongs on the site is decided in [the guide](../../fixtures/labels/guide.m
 | `adding` | Also count as doing something, except when beds only move on paper. |
 | `paper_moves` | Wording for a move on paper. |
 | `without_action` | A term with no action: `"review"` (the default) or `"not relevant"`. |
-| `[[titles]]` | A `title` and the wording (`when`) that allows it. The first that fits is used. A title must never claim what the filing does not say. |
+| `[[titles]]` | A `title`, the wording (`when`) that allows it and, if needed, wording anywhere in the filing that rules it out (`unless`). The first that fits is used. A title must never claim what the filing does not say. |
 
 ## Writing a phrase
 
@@ -30,10 +30,12 @@ What belongs on the site is decided in [the guide](../../fixtures/labels/guide.m
 | `Scanner` | Any capitals: `scanner`, `SCANNER`. |
 | `renovat*` | Any word that starts so: renovate, renovation. |
 | `bi-plane` | `bi-plane`, `Bi Plane`. Not `biplane`, which needs its own entry. |
-| `new .. MRI` | Only small words or numbers between: `new 3 T MRI` needs `T` in `small_words`. |
+| `new .. MRI` | Only small words or numbers between, at most 12: `new 3 T MRI` needs `T` in `small_words`. |
 | `certify ... beds` | A few words of any kind between. |
 
 A phrase never reaches across a comma or the end of a sentence.
+
+A title's wording counts only if the text ends there, or a word of `name_ends` in `shared.toml` comes next. So `new operating room` is not read out of `new operating room lights`. With no title that fits, the filing's own opening words are used, less any of the `title_openings`.
 
 A mistake in a file (a misspelled key, a stray character, two types with one id) stops the run with an error that names the file.
 

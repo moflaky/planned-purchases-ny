@@ -29,22 +29,30 @@ terms = [
 # May mean radiation treatment, without saying so. These go to review.
 hints = ["accelerator", "radiation", "simulator", "cancer"]
 
+# The first title whose wording the filing has is used. Replacements come
+# first, so that one is never called new; `unless` keeps a filing that
+# replaces anything from being called new.
 [[titles]]
 title = "Replacement linear accelerator"
 when = [
     "replac* .. linear accelerator",
     "replac* .. LINAC",
-    "linear accelerator ... to replace",
+    "linear accelerator to replace",
+    "LINAC to replace",
+    "linear accelerator replacing",
+    "LINAC replacing",
     "replacement linear accelerator",
 ]
 
 [[titles]]
 title = "New linear accelerator"
 when = ["new .. linear accelerator", "new .. LINAC"]
+unless = ["replac*"]
 
 [[titles]]
 title = "Linear accelerator installation"
 when = ["install .. linear accelerator", "install .. LINAC"]
+unless = ["replac*"]
 
 [[titles]]
 title = "Radiation therapy certification"

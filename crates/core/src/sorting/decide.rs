@@ -55,6 +55,8 @@ pub enum Doubt {
     UncertainType,
     /// A large building project that names no type.
     BigProject,
+    /// Something of a type is removed, and something unnamed takes its place.
+    MayReplace,
     UnnamedEquipment,
 }
 
@@ -103,6 +105,7 @@ impl fmt::Display for Doubt {
             Self::NoAction => "a type is named with no action",
             Self::UncertainType => "may be one of the types",
             Self::BigProject => "large project that names no type",
+            Self::MayReplace => "may replace what it removes",
             Self::UnnamedEquipment => "equipment of an unstated kind",
         })
     }
@@ -113,22 +116,36 @@ enum Found {
     Listed(Vec<Rule>),
     /// Named, but nothing is being done to it.
     Idle(Rule),
+    /// Named only by a word that may not mean it.
+    Unsure(Rule),
     /// Named only in passing, or only in words that were set aside.
     Passing(Rule),
     SetAside(Rule),
     Absent,
 }
 
+/// What a filing takes out or leaves alone, and what follows from that.
+struct Changes {
+    /// Words that name nothing planned.
+    set_aside: Vec<bool>,
+    /// The same, except that what is removed and then put back is readable.
+    readable: Vec<bool>,
+    /// The filing says that nothing is being built.
+    no_building: bool,
+    /// Set when a removed type may be replaced by something unnamed.
+    replaced: Option<Rule>,
+}
+
 impl RuleSet {
     pub fn sort(&self, filing: &Filing) -> Decision {
         let shared = &self.shared;
-        let words = words(&filing.description);
-        let mut set_aside = vec![false; words.len()];
+        let words = words(&filing.description, &shared.glued_words);
+        let nothing_aside = vec![false; words.len()];
+        let whole = self.searched(&words, &nothing_aside);
 
         // A new operator is not a purchase, whatever else the filing says.
-        let everything = self.searched(&words, &set_aside);
         if let Some(rule) = first(
-            &everything,
+            &whole,
             &shared.file,
             "ownership_change",
             &shared.ownership_change,
@@ -143,22 +160,17 @@ impl RuleSet {
             return review(Doubt::BlankDescription, Rule::None);
         }
 
-        // What is removed or left unchanged is read by no rule after this.
-        let removed = self.spans(&words, &shared.removals, Break::Stop);
-        let unchanged = self.spans(&words, &shared.no_change, Break::Comma);
-        for span in removed.into_iter().chain(unchanged) {
-            set_aside[span].fill(true);
-        }
-        let nothing_aside = vec![false; words.len()];
-        let whole = self.searched(&words, &nothing_aside);
-        let kept = self.searched(&words, &set_aside);
+        let changes = self.changes(&whole);
+        let kept = self.searched(&words, &changes.readable);
+        let all_capitals = !filing.description.chars().any(char::is_lowercase);
 
         let mut types = Vec::new();
         let mut rules = Vec::new();
         let mut listed_kinds = Vec::new();
-        let (mut idle, mut skipped, mut passing, mut aside) = (None, None, None, None);
+        let (mut idle, mut unsure, mut skipped, mut passing, mut aside) =
+            (None, None, None, None, None);
         for kind in &self.types {
-            match self.look_for(kind, &kept, &whole) {
+            match self.look_for(kind, &kept, &whole, changes.no_building, all_capitals) {
                 Found::Listed(found) => {
                     types.push(kind.id.clone());
                     listed_kinds.push(kind);
@@ -168,13 +180,16 @@ impl RuleSet {
                     WithoutAction::Review => idle = idle.or(Some(rule)),
                     WithoutAction::NotRelevant => skipped = skipped.or(Some(rule)),
                 },
+                Found::Unsure(rule) => unsure = unsure.or(Some(rule)),
                 Found::Passing(rule) => passing = passing.or(Some(rule)),
                 Found::SetAside(rule) => aside = aside.or(Some(rule)),
                 Found::Absent => {}
             }
         }
         if !types.is_empty() {
-            let title = title(&listed_kinds, &kept, &filing.description);
+            // A title claims nothing from words that describe a removal.
+            let planned = self.searched(&words, &changes.set_aside);
+            let title = title(&listed_kinds, shared, &planned, &whole, &filing.description);
             return Decision::Listed {
                 types,
                 title,
@@ -186,16 +201,20 @@ impl RuleSet {
         if let Some(rule) = idle {
             return review(Doubt::NoAction, rule);
         }
-        let hint = self
-            .types
-            .iter()
-            .find_map(|kind| first(&kept, &kind.file, "hints", &kind.hints));
+        let hint = unsure.or_else(|| {
+            self.types
+                .iter()
+                .find_map(|kind| first(&kept, &kind.file, "hints", &kind.hints))
+        });
         if let Some(rule) = hint {
             return review(Doubt::UncertainType, rule);
         }
         let shared_rule = |list, phrases| first(&kept, &shared.file, list, phrases);
         if let Some(rule) = shared_rule("big_projects", &shared.big_projects) {
             return review(Doubt::BigProject, rule);
+        }
+        if let Some(rule) = changes.replaced {
+            return review(Doubt::MayReplace, rule);
         }
         if let Some(rule) = skipped {
             return not_relevant(Exclusion::NoRealChange, rule);
@@ -227,48 +246,158 @@ impl RuleSet {
         }
     }
 
-    /// The stretches that start with one of `openers` and run until an action
-    /// begins or punctuation of at least `end` is met.
-    fn spans(&self, words: &[Word], openers: &[Phrase], end: Break) -> Vec<Range<usize>> {
-        let nothing_aside = vec![false; words.len()];
-        let text = self.searched(words, &nothing_aside);
+    fn changes(&self, whole: &Searched) -> Changes {
+        let shared = &self.shared;
+        let length = whole.words.len();
+
+        let harmless = ranges(whole, &shared.not_removals);
+        let removed: Vec<Range<usize>> = ranges(whole, &shared.removals)
+            .into_iter()
+            .filter(|found| !harmless.iter().any(|h| overlaps(h, found)))
+            .map(|found| self.until_action(whole, found, Break::Stop))
+            .collect();
+        let no_building = ranges(whole, &shared.no_building);
+        let unchanged: Vec<Range<usize>> = ranges(whole, &shared.no_change)
+            .into_iter()
+            .chain(no_building.iter().cloned())
+            .map(|found| self.until_action(whole, found, Break::Comma))
+            .collect();
+
+        let mut set_aside = vec![false; length];
+        for span in removed.iter().chain(&unchanged) {
+            set_aside[span.clone()].fill(true);
+        }
+
+        // "Remove the old one and install a new one": what was removed counts.
+        // The words that point back may sit inside the removal, when no known
+        // action ends it.
+        let planned = self.searched(whole.words, &set_aside);
+        let said = ranges(whole, &shared.refers_back)
+            .into_iter()
+            .map(|found| found.start);
+        let back_reference = said.chain(self.bare_action(&planned)).min();
+        let mut readable = vec![false; length];
+        for span in &unchanged {
+            readable[span.clone()].fill(true);
+        }
+        for span in &removed {
+            if back_reference.is_none_or(|at| at < span.start) {
+                readable[span.clone()].fill(true);
+            }
+        }
+
+        Changes {
+            no_building: !no_building.is_empty(),
+            replaced: self.replaced(whole, &planned, &removed),
+            set_aside,
+            readable,
+        }
+    }
+
+    /// The sign that something of a type is removed and something takes its
+    /// place: an action that brings a thing in, or "new" inside the removal.
+    fn replaced(
+        &self,
+        whole: &Searched,
+        planned: &Searched,
+        removed: &[Range<usize>],
+    ) -> Option<Rule> {
+        let shared = &self.shared;
+        let named_in = |span: &&Range<usize>| {
+            self.types.iter().any(|kind| {
+                let mut terms = kind.terms.iter().chain(&kind.hints);
+                terms.any(|term| term.find(whole).any(|found| overlaps(&found, span)))
+            })
+        };
+        let lost: Vec<&Range<usize>> = removed.iter().filter(named_in).collect();
+        let from = lost.iter().map(|span| span.start).min()?;
+        let brought = |p: &&Phrase| p.find(planned).any(|found| found.start > from);
+        let called_new = |p: &&Phrase| {
+            p.find(whole)
+                .any(|found| lost.iter().any(|span| span.contains(&found.start)))
+        };
+        let (list, phrase) = match shared.replacing.iter().find(brought) {
+            Some(phrase) => ("replacing", phrase),
+            None => ("also_counts", shared.also_counts.iter().find(called_new)?),
+        };
+        Some(Rule::Phrase {
+            file: shared.file.clone(),
+            list,
+            phrase: phrase.written.clone(),
+        })
+    }
+
+    /// Where an action first has only "new" for an object, as in "install new",
+    /// and so points back at something named before.
+    fn bare_action(&self, text: &Searched) -> Option<usize> {
+        let shared = &self.shared;
+        ranges(text, &shared.actions)
+            .into_iter()
+            .filter(|action| {
+                let mut at = action.end;
+                let mut new = false;
+                while let Some(word) = text.words.get(at) {
+                    // "and" starts the next thing the filing says.
+                    if word.before != Break::None || word.lower == "and" {
+                        break;
+                    }
+                    if !text.is_small(at) {
+                        return false;
+                    }
+                    new |= shared
+                        .also_counts
+                        .iter()
+                        .any(|p| p.match_at(text, at).is_some());
+                    at += 1;
+                }
+                new
+            })
+            .map(|action| action.start)
+            .min()
+    }
+
+    /// The stretch from `opened` to where the next action begins, or to
+    /// punctuation of at least `end`.
+    fn until_action(&self, text: &Searched, opened: Range<usize>, end: Break) -> Range<usize> {
+        let starts =
+            |phrases: &[Phrase], at| phrases.iter().any(|p| p.match_at(text, at).is_some());
         let ends_here = |at: usize| {
-            let punctuation = match words[at].before {
+            let punctuation = match text.words[at].before {
                 Break::Stop => true,
                 Break::Comma => end == Break::Comma,
                 Break::None => false,
             };
-            punctuation
-                || self
-                    .shared
-                    .actions
-                    .iter()
-                    .any(|a| a.match_at(&text, at).is_some())
+            // Some action words more often name what is being removed.
+            punctuation || (starts(&self.shared.actions, at) && !starts(&self.shared.removable, at))
         };
-        openers
-            .iter()
-            .flat_map(|opener| opener.find(&text))
-            .map(|opened| {
-                let until = (opened.end..words.len()).find(|&at| ends_here(at));
-                opened.start..until.unwrap_or(words.len())
-            })
-            .collect()
+        let until = (opened.end..text.words.len()).find(|&at| ends_here(at));
+        opened.start..until.unwrap_or(text.words.len())
     }
 
-    fn look_for(&self, kind: &Kind, kept: &Searched, whole: &Searched) -> Found {
+    fn look_for(
+        &self,
+        kind: &Kind,
+        kept: &Searched,
+        whole: &Searched,
+        no_building: bool,
+        all_capitals: bool,
+    ) -> Found {
         let shared = &self.shared;
         let rule = |list, phrase: &Phrase| Rule::Phrase {
             file: kind.file.clone(),
             list,
             phrase: phrase.written.clone(),
         };
-        let ranges = |phrases: &[Phrase]| -> Vec<Range<usize>> {
-            phrases.iter().flat_map(|p| p.find(kept)).collect()
+        let passing = ranges(kept, &kind.passing);
+        let keep = ranges(kept, &kind.keep);
+        let lead_ins = ranges(kept, &shared.passing_before);
+        let support_leads = ranges(kept, &shared.in_support_of);
+        let supports_at = |at| {
+            shared
+                .support_space
+                .iter()
+                .any(|p| p.match_at(kept, at).is_some())
         };
-        let passing = ranges(&kind.passing);
-        let keep = ranges(&kind.keep);
-        let lead_ins = ranges(&shared.passing_before);
-        let overlaps = |a: &Range<usize>, b: &Range<usize>| a.start < b.end && b.start < a.end;
         let counts = |mention: &Range<usize>| {
             if keep.iter().any(|k| overlaps(k, mention)) {
                 return true;
@@ -278,31 +407,44 @@ impl RuleSet {
                 .words
                 .get(mention.end)
                 .is_some_and(|next| next.before == Break::None)
-                && shared
-                    .support_space
-                    .iter()
-                    .any(|p| p.match_at(kept, mention.end).is_some());
+                && supports_at(mention.end);
             // "next to the existing ..." with only small words in between.
-            let led_in = lead_ins.iter().any(|lead| {
-                lead.end <= mention.start
-                    && (lead.end..mention.start)
-                        .all(|i| shared.small_words.contains(&kept.words[i].lower))
+            let led_in = |lead: &Range<usize>| {
+                lead.end <= mention.start && (lead.end..mention.start).all(|i| kept.is_small(i))
+            };
+            // "a recovery area to support ...": what is built is the area.
+            let for_support_space = support_leads.iter().any(|lead| {
+                let sentence = (0..lead.start)
+                    .rev()
+                    .find(|&i| kept.words[i].before == Break::Stop)
+                    .unwrap_or(0);
+                led_in(lead) && (sentence..lead.start).any(supports_at)
             });
-            !supported && !led_in && !passing.iter().any(|p| overlaps(p, mention))
+            !supported
+                && !for_support_space
+                && !lead_ins.iter().any(led_in)
+                && !passing.iter().any(|p| overlaps(p, mention))
         };
 
-        let mut named = None;
+        let mut named = Vec::new();
         let mut in_passing = None;
         for term in &kind.terms {
             for mention in term.find(kept) {
                 if counts(&mention) {
-                    named = named.or(Some(term));
+                    named.push((term, mention));
                 } else {
                     in_passing = in_passing.or(Some(term));
                 }
             }
         }
-        let Some(term) = named else {
+        // In capitals throughout, an everyday word cannot be told from a term.
+        let unclear = |term: &Phrase| all_capitals && shared.everyday_words.contains(&term.written);
+        let doubtful = named.iter().map(|&(term, _)| term).find(|t| unclear(t));
+        named.retain(|(term, _)| !unclear(term));
+        let Some(&(term, _)) = named.first() else {
+            if let Some(term) = doubtful {
+                return Found::Unsure(rule("terms", term));
+            }
             if let Some(term) = in_passing {
                 return Found::Passing(rule("terms", term));
             }
@@ -314,22 +456,50 @@ impl RuleSet {
             .paper_moves
             .iter()
             .any(|p| p.find(kept).next().is_some());
-        let own =
-            (!kind.actions.is_empty()).then(|| first(kept, &kind.file, "actions", &kind.actions));
-        let action = own.unwrap_or_else(|| {
-            first(kept, &shared.file, "actions", &shared.actions)
-                .or_else(|| first(kept, &shared.file, "also_counts", &shared.also_counts))
-        });
-        let action = action.or_else(|| {
-            (!on_paper)
-                .then(|| first(kept, &kind.file, "adding", &kind.adding))
-                .flatten()
+        let mut lists = Vec::new();
+        if kind.actions.is_empty() {
+            lists.push((&shared.file, "actions", &shared.actions));
+            lists.push((&shared.file, "also_counts", &shared.also_counts));
+        } else {
+            lists.push((&kind.file, "actions", &kind.actions));
+        }
+        if !on_paper {
+            lists.push((&kind.file, "adding", &kind.adding));
+        }
+        // With nothing being built, only what an action is directly about
+        // counts: not what a new licence or specialty is for.
+        let about_it = |action: Range<usize>| {
+            !no_building
+                || named.iter().any(|(_, mention)| {
+                    let (from, to) = (
+                        action.start.min(mention.start),
+                        action.start.max(mention.start),
+                    );
+                    (from + 1..=to).all(|i| kept.words[i].before == Break::None)
+                })
+        };
+        let action = lists.into_iter().find_map(|(file, list, phrases)| {
+            let phrase = phrases.iter().find(|p| p.find(kept).any(about_it))?;
+            Some(Rule::Phrase {
+                file: file.clone(),
+                list,
+                phrase: phrase.written.clone(),
+            })
         });
         match action {
             Some(action) => Found::Listed(vec![rule("terms", term), action]),
             None => Found::Idle(rule("terms", term)),
         }
     }
+}
+
+/// Every match of every phrase in a list.
+fn ranges(text: &Searched, phrases: &[Phrase]) -> Vec<Range<usize>> {
+    phrases.iter().flat_map(|p| p.find(text)).collect()
+}
+
+fn overlaps(a: &Range<usize>, b: &Range<usize>) -> bool {
+    a.start < b.end && b.start < a.end
 }
 
 /// The first phrase of a list that matches, as the rule to report.

@@ -7,6 +7,8 @@ use super::words::{Break, Word, words};
 
 /// The most words `...` stands for.
 const ANY_WORDS_LIMIT: usize = 8;
+/// The most words `..` stands for. A limit keeps a strange filing cheap.
+const SMALL_WORDS_LIMIT: usize = 12;
 
 #[derive(Debug)]
 pub(crate) struct Phrase {
@@ -38,6 +40,14 @@ pub(crate) struct Searched<'a> {
     pub words: &'a [Word],
     pub set_aside: &'a [bool],
     pub small_words: &'a [String],
+}
+
+impl Searched<'_> {
+    /// Whether word `at` is one that `..` may stand for.
+    pub fn is_small(&self, at: usize) -> bool {
+        let word = &self.words[at].lower;
+        word.starts_with(|c: char| c.is_ascii_digit()) || self.small_words.contains(word)
+    }
 }
 
 impl Phrase {
@@ -86,7 +96,7 @@ fn parse_token(token: &str, parts: &mut Vec<Part>) -> Result<(), String> {
     if body.contains(['*', '.']) {
         return Err("`*` goes at the end of a word, and dots only as `..` or `...`".into());
     }
-    let pieces = words(body);
+    let pieces = words(body, &[]);
     if pieces.is_empty() {
         return Err("there is no word in it".into());
     }
@@ -114,7 +124,8 @@ impl Pattern {
         if self.prefix {
             return found.starts_with(&self.text);
         }
-        found == &self.text || (last && found.strip_suffix('s') == Some(&self.text))
+        // `S` for a plural in a description written all in capitals.
+        found == &self.text || (last && found.strip_suffix(['s', 'S']) == Some(&self.text))
     }
 }
 
@@ -136,27 +147,34 @@ fn match_parts(parts: &[Part], text: &Searched, start: usize, at: usize) -> Opti
                 None
             }
         }
-        Part::SmallWords => match_parts(rest, text, start, at).or_else(|| {
-            let word = text.words.get(at)?;
-            let small = word.lower.chars().all(|c| c.is_ascii_digit())
-                || text.small_words.contains(&word.lower);
-            (usable && small).then(|| match_parts(parts, text, start, at + 1))?
-        }),
-        Part::AnyWords => {
-            let mut next = at;
-            loop {
-                if let Some(end) = match_parts(rest, text, start, next) {
-                    return Some(end);
-                }
-                let free = next < text.words.len()
-                    && !text.set_aside[next]
-                    && text.words[next].before == Break::None;
-                if !free || next - at >= ANY_WORDS_LIMIT {
-                    return None;
-                }
-                next += 1;
-            }
+        Part::SmallWords => match_gap(rest, text, start, at, SMALL_WORDS_LIMIT, true),
+        Part::AnyWords => match_gap(rest, text, start, at, ANY_WORDS_LIMIT, false),
+    }
+}
+
+/// Tries `rest` after ever more words. A loop, so that the depth of the calls
+/// depends on the phrase and never on the filing.
+fn match_gap(
+    rest: &[Part],
+    text: &Searched,
+    start: usize,
+    at: usize,
+    limit: usize,
+    small_only: bool,
+) -> Option<usize> {
+    let mut next = at;
+    loop {
+        if let Some(end) = match_parts(rest, text, start, next) {
+            return Some(end);
         }
+        let free = next < text.words.len()
+            && !text.set_aside[next]
+            && text.words[next].before == Break::None
+            && (!small_only || text.is_small(next));
+        if !free || next - at >= limit {
+            return None;
+        }
+        next += 1;
     }
 }
 
@@ -166,7 +184,7 @@ mod tests {
 
     fn matches(phrase: &str, text: &str) -> bool {
         let phrase = Phrase::parse(phrase).unwrap();
-        let words = words(text);
+        let words = words(text, &[]);
         let small = ["a", "an", "new", "existing"].map(String::from);
         let searched = Searched {
             words: &words,
@@ -202,6 +220,12 @@ mod tests {
         assert!(!matches("replace .. box", "replace flooring near box"));
         assert!(matches("replace ... box", "replace flooring near box"));
         assert!(!matches("replace ... box", "replace flooring, near box"));
+    }
+
+    #[test]
+    fn a_long_run_of_small_words_is_no_problem() {
+        let long = format!("{}box", "new ".repeat(100_000));
+        assert!(matches("new .. box", &long));
     }
 
     #[test]

@@ -24,6 +24,18 @@ fn every_fixture_is_sorted_as_labeled() {
             let wrong: Vec<_> = score.wrong.iter().map(|w| (&w.id, &w.got)).collect();
             assert!(wrong.is_empty(), "{name}, {types:?}: {wrong:#?}");
             assert_eq!(score.right_types, total);
+            // Review also leaves a filing unlisted, but B is the set the rules
+            // must be sure about.
+            if name == "b" {
+                for case in &set.cases {
+                    let got = rules.sort(&case.filing);
+                    assert!(
+                        matches!(got, Decision::NotRelevant { .. }),
+                        "{}, {types:?}: {got:?}",
+                        case.filing.id
+                    );
+                }
+            }
         }
     }
 }

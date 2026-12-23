@@ -14,15 +14,25 @@ use crate::EquipmentType;
 pub struct SharedSpec {
     pub ownership_change: Vec<String>,
     pub removals: Vec<String>,
+    pub not_removals: Vec<String>,
+    pub removable: Vec<String>,
+    pub refers_back: Vec<String>,
+    pub replacing: Vec<String>,
     pub no_change: Vec<String>,
+    pub no_building: Vec<String>,
     pub actions: Vec<String>,
     pub also_counts: Vec<String>,
     pub small_words: Vec<String>,
+    pub everyday_words: Vec<String>,
+    pub glued_words: Vec<String>,
     pub support_space: Vec<String>,
+    pub in_support_of: Vec<String>,
     pub passing_before: Vec<String>,
     pub other_kinds: Vec<String>,
     pub equipment_words: Vec<String>,
     pub big_projects: Vec<String>,
+    pub title_openings: Vec<String>,
+    pub name_ends: Vec<String>,
 }
 
 /// One equipment type's file.
@@ -69,6 +79,9 @@ pub enum WithoutAction {
 pub struct TitleSpec {
     pub title: String,
     pub when: Vec<String>,
+    /// Wording anywhere in the filing that rules this title out.
+    #[serde(default)]
+    pub unless: Vec<String>,
 }
 
 /// A mistake in a config file.
@@ -98,15 +111,25 @@ pub(super) struct Shared {
     pub file: String,
     pub ownership_change: Vec<Phrase>,
     pub removals: Vec<Phrase>,
+    pub not_removals: Vec<Phrase>,
+    pub removable: Vec<Phrase>,
+    pub refers_back: Vec<Phrase>,
+    pub replacing: Vec<Phrase>,
     pub no_change: Vec<Phrase>,
+    pub no_building: Vec<Phrase>,
     pub actions: Vec<Phrase>,
     pub also_counts: Vec<Phrase>,
     pub small_words: Vec<String>,
+    pub everyday_words: Vec<String>,
+    pub glued_words: Vec<String>,
     pub support_space: Vec<Phrase>,
+    pub in_support_of: Vec<Phrase>,
     pub passing_before: Vec<Phrase>,
     pub other_kinds: Vec<Phrase>,
     pub equipment_words: Vec<Phrase>,
     pub big_projects: Vec<Phrase>,
+    pub title_openings: Vec<String>,
+    pub name_ends: Vec<String>,
 }
 
 #[derive(Debug)]
@@ -122,7 +145,14 @@ pub(super) struct Kind {
     pub adding: Vec<Phrase>,
     pub paper_moves: Vec<Phrase>,
     pub without_action: WithoutAction,
-    pub titles: Vec<(String, Vec<Phrase>)>,
+    pub titles: Vec<Title>,
+}
+
+#[derive(Debug)]
+pub(super) struct Title {
+    pub title: String,
+    pub when: Vec<Phrase>,
+    pub unless: Vec<Phrase>,
 }
 
 impl RuleSet {
@@ -192,19 +222,63 @@ fn phrases(file: &str, list: &str, written: &[String]) -> Result<Vec<Phrase>, Co
 }
 
 fn compile_shared((file, spec): (String, SharedSpec)) -> Result<Shared, ConfigError> {
-    let list = |name: &str, written: &[String]| phrases(&file, name, written);
+    let wrong = |problem: String| ConfigError {
+        file: file.clone(),
+        problem,
+    };
+    // Every shared list is in use, so an empty one is a rule gone missing.
+    let filled = |name: &str, written: &[String]| {
+        if written.iter().all(|entry| !entry.trim().is_empty()) && !written.is_empty() {
+            Ok(())
+        } else {
+            Err(wrong(format!("{name} is empty or has a blank entry")))
+        }
+    };
+    let list = |name: &str, written: &[String]| {
+        filled(name, written)?;
+        phrases(&file, name, written)
+    };
+    // These are compared with one word at a time.
+    let single = |name: &str, written: &[String]| {
+        filled(name, written)?;
+        match written
+            .iter()
+            .find(|w| !w.chars().all(char::is_alphanumeric))
+        {
+            Some(bad) => Err(wrong(format!(
+                "in {name}, {bad:?} is not one word, so it can never match"
+            ))),
+            None => Ok(()),
+        }
+    };
+    let lowercase = |name: &str, written: &[String]| {
+        single(name, written)?;
+        Ok(written.iter().map(|w| w.to_lowercase()).collect())
+    };
+    single("everyday_words", &spec.everyday_words)?;
+    filled("title_openings", &spec.title_openings)?;
     Ok(Shared {
         ownership_change: list("ownership_change", &spec.ownership_change)?,
         removals: list("removals", &spec.removals)?,
+        not_removals: list("not_removals", &spec.not_removals)?,
+        removable: list("removable", &spec.removable)?,
+        refers_back: list("refers_back", &spec.refers_back)?,
+        replacing: list("replacing", &spec.replacing)?,
         no_change: list("no_change", &spec.no_change)?,
+        no_building: list("no_building", &spec.no_building)?,
         actions: list("actions", &spec.actions)?,
         also_counts: list("also_counts", &spec.also_counts)?,
-        small_words: spec.small_words.iter().map(|w| w.to_lowercase()).collect(),
+        small_words: lowercase("small_words", &spec.small_words)?,
+        glued_words: lowercase("glued_words", &spec.glued_words)?,
+        name_ends: lowercase("name_ends", &spec.name_ends)?,
         support_space: list("support_space", &spec.support_space)?,
+        in_support_of: list("in_support_of", &spec.in_support_of)?,
         passing_before: list("passing_before", &spec.passing_before)?,
         other_kinds: list("other_kinds", &spec.other_kinds)?,
         equipment_words: list("equipment_words", &spec.equipment_words)?,
         big_projects: list("big_projects", &spec.big_projects)?,
+        everyday_words: spec.everyday_words,
+        title_openings: spec.title_openings,
         file,
     })
 }
@@ -237,7 +311,11 @@ fn compile_type((file, spec): (String, TypeSpec)) -> Result<Kind, ConfigError> {
         if title.title.trim().is_empty() || title.when.is_empty() {
             return Err(wrong("every [[titles]] entry needs a title and a when"));
         }
-        titles.push((title.title.clone(), list("titles", &title.when)?));
+        titles.push(Title {
+            title: title.title.clone(),
+            when: list("titles", &title.when)?,
+            unless: list("titles", &title.unless)?,
+        });
     }
     Ok(Kind {
         terms: list("terms", &spec.terms)?,

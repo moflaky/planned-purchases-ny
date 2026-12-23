@@ -190,6 +190,8 @@ pub struct Score {
     pub right_types: usize,
     /// Not listed, but left for a person.
     pub review: usize,
+    /// Of those labeled as not included, how many went to review.
+    pub left_out_in_review: usize,
     pub wrong: Vec<Wrong>,
 }
 
@@ -232,7 +234,9 @@ pub fn score<'a>(
             Decision::Listed { types, .. } => types.iter().cloned().collect(),
             _ => BTreeSet::new(),
         };
-        score.review += usize::from(matches!(got, Decision::Review { .. }));
+        let in_review = matches!(got, Decision::Review { .. });
+        score.review += usize::from(in_review);
+        score.left_out_in_review += usize::from(in_review && expected.is_empty());
         match (!expected.is_empty(), !types.is_empty()) {
             (true, true) => score.true_positives += 1,
             (false, true) => score.false_positives += 1,

@@ -126,9 +126,30 @@ fn a_file_that_would_be_skipped_is_an_error() {
 
 #[test]
 fn the_shared_file_is_checked_too() {
-    let scratch = Scratch::new("shared");
-    scratch.write("shared.toml", "removals = []");
-    assert!(scratch.error().contains("shared.toml"));
+    let shared = fs::read_to_string(repo("config/shared.toml")).unwrap();
+    for (name, from, to, expected) in [
+        ("phrase", "\"decertify\",", "\"de|certify\",", "|"),
+        ("unmatchable", "\"net\",", "\"net new\",", "net new"),
+        (
+            "empty",
+            "not_removals = [\"close to\", \"close proximity\"]",
+            "not_removals = []",
+            "not_removals is empty",
+        ),
+        (
+            "blank",
+            "everyday_words = [\"OR\", \"PET\"]",
+            "everyday_words = [\"\"]",
+            "everyday_words is empty",
+        ),
+    ] {
+        assert!(shared.contains(from), "{from}");
+        let scratch = Scratch::new(&format!("shared-{name}"));
+        scratch.write("shared.toml", &shared.replacen(from, to, 1));
+        let error = scratch.error();
+        assert!(error.contains("shared.toml"), "{error}");
+        assert!(error.contains(expected), "{expected}: {error}");
+    }
 }
 
 /// The rules say which words matter; the code must not.

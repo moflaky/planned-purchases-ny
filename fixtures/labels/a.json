@@ -1,0 +1,581 @@
+{
+  "set": "a",
+  "origin": "spec",
+  "state": "from spec",
+  "match": "includes",
+  "retrieved_on": "2026-12-22",
+  "filings": [
+    {
+      "id": "262172",
+      "received_on": "2026-11-06",
+      "facility": "Highland Hospital",
+      "status": "Under Review",
+      "cost": "5899581.0",
+      "description": "Install a new CT scanner and perform requisite renovations",
+      "label": [
+        "ct-pet"
+      ]
+    },
+    {
+      "id": "262109",
+      "received_on": "2026-09-14",
+      "facility": "Mount Sinai Hospital",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "12275630",
+      "description": "Replace an existing CT scanner and perform renovations to relocate it on the hospital campus",
+      "label": [
+        "ct-pet"
+      ]
+    },
+    {
+      "id": "252222",
+      "received_on": "2025-12-15",
+      "facility": "St. Joseph's Hospital Health Center",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "3482982.0",
+      "description": "Install an additional CT Scanner and perform requisite renovations",
+      "label": [
+        "ct-pet"
+      ]
+    },
+    {
+      "id": "252109",
+      "received_on": "2025-09-11",
+      "facility": "Rochester General Hospital",
+      "status": "Under Construction",
+      "cost": "4183160.0",
+      "description": "Install a new CT scanner to replace a current scanner and perform requisite renovations",
+      "label": [
+        "ct-pet"
+      ]
+    },
+    {
+      "id": "251262",
+      "received_on": "2025-05-28",
+      "facility": "North Shore University Hospital",
+      "status": "Under Construction",
+      "cost": "3618607.82",
+      "description": "Perform renovations to create a new PET/CT Suite and install a new PET/CT Scanner at the Northwell Health Reichert Family Imaging at Huntington extension clinic",
+      "label": [
+        "ct-pet"
+      ]
+    },
+    {
+      "id": "251220",
+      "received_on": "2025-05-12",
+      "facility": "Memorial Hosp of Wm F & Gertrude F Jones A/K/A Jones Memorial Hosp",
+      "status": "Under Construction",
+      "cost": "553713.25",
+      "description": "Install a new CT machine and perform requisite renovations",
+      "label": [
+        "ct-pet"
+      ]
+    },
+    {
+      "id": "251138",
+      "received_on": "2025-03-21",
+      "facility": "NYU Langone Hospitals",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "5117300.0",
+      "description": "Install an additional CT Scanner in the ED and perform requisite renovations",
+      "label": [
+        "ct-pet"
+      ]
+    },
+    {
+      "id": "251058",
+      "received_on": "2025-02-05",
+      "facility": "Cobleskill Regional Hospital",
+      "status": "Under Construction",
+      "cost": "1005704.0",
+      "description": "Install a new CT scanner and perform renovations to create a new CT room, convert an existing CT room into an IV startup room, and create an UPS room on the ground floor",
+      "label": [
+        "ct-pet"
+      ]
+    },
+    {
+      "id": "251020",
+      "received_on": "2025-01-15",
+      "facility": "Strong Memorial Hospital",
+      "status": "Under Construction",
+      "cost": "13380010",
+      "description": "Perform renovations to the cardiac catheterization laboratory to install PET/CT and Nuclear Cameras as well as a cardiac catheterization recovery area",
+      "label": [
+        "ct-pet"
+      ]
+    },
+    {
+      "id": "261130",
+      "received_on": "2026-04-02",
+      "facility": "United Health Services Hospitals Inc. - Wilson Medical Center",
+      "status": "Under Construction",
+      "cost": "875431.0",
+      "description": "Perform renovations to convert an existing private practice PET/CT scan suite to Article 28",
+      "label": [
+        "ct-pet"
+      ]
+    },
+    {
+      "id": "262137",
+      "received_on": "2026-10-12",
+      "facility": "Erie County Medical Center",
+      "status": "Under Review",
+      "cost": "4210604.62",
+      "description": "Install a new MRI machine and perform renovations to an existing space to create an MRI suite - SNTP",
+      "label": [
+        "mri"
+      ]
+    },
+    {
+      "id": "262117",
+      "received_on": "2026-09-24",
+      "facility": "Mary Imogene Bassett Hospital",
+      "status": "Under Review",
+      "cost": "46895.0",
+      "description": "Perform requisite renovations to install a mobile MRI trailer at Bassett Healthcare Network - Hamilton Madison Health Center",
+      "label": [
+        "mri"
+      ]
+    },
+    {
+      "id": "261180",
+      "received_on": "2026-04-24",
+      "facility": "Strong Memorial Hospital",
+      "status": "Under Construction",
+      "cost": "4936855.0",
+      "description": "Install a new MRI machine at the Strong Eastside Orthopedics & Rehab Clinic extension clinic and perform renovations to an existing space to create a MRI suite and ultrasound room",
+      "label": [
+        "mri"
+      ]
+    },
+    {
+      "id": "252166",
+      "received_on": "2025-10-24",
+      "facility": "Hillside Polymedic Diagnostic and Treatment Center",
+      "status": "Contingent Approval Letter Sent",
+      "cost": "92641109",
+      "description": "Convert to a Multi-Specialty Ambulatory Surgery Center, certify CT Scanner, Magnetic Resonance Imaging, and Medical Services - Other Medical Specialties and construct a six (6) story replacement building",
+      "label": [
+        "mri"
+      ]
+    },
+    {
+      "id": "252011",
+      "received_on": "2025-07-08",
+      "facility": "Strong Memorial Hospital",
+      "status": "Under Construction",
+      "cost": "1627778.0",
+      "description": "Install an MRI machine at the Musculoskeletal Bldg extension clinic and perform requisite renovations",
+      "label": [
+        "mri"
+      ]
+    },
+    {
+      "id": "251232",
+      "received_on": "2025-05-15",
+      "facility": "F.F. Thompson Hospital",
+      "status": "Under Construction",
+      "cost": "4275052.0",
+      "description": "Install a new MRI scanner to replace an old one and perform renovations to convert existing non-clinical space into a new MRI room",
+      "label": [
+        "mri"
+      ]
+    },
+    {
+      "id": "262116",
+      "received_on": "2026-09-23",
+      "facility": "NewYork-Presbyterian Brooklyn Methodist Hospital",
+      "status": "Under Review",
+      "cost": "17729497.5",
+      "description": "Install new Bi-Plane equipment and perform renovations to create an interventional radiology procedure suite",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "262035",
+      "received_on": "2026-07-29",
+      "facility": "Maimonides Medical Center",
+      "status": "Under Review",
+      "cost": "17802410.84",
+      "description": "Install a Bi-Plane Imaging System, perform renovations to the existing Pre-Op holding area to create a new Hybrid Operating Room, and fit-out existing shell space to create a new Pre-Op holding area with 14 Pre-Op  - SNTP",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "261018",
+      "received_on": "2026-01-14",
+      "facility": "Auburn Community Hospital",
+      "status": "Under Review",
+      "cost": "1316503.0",
+      "description": "Certify Cardiac Catheterization - Electrophysiology (EP) and install new ultrasound equipment for EP procedures",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "252203",
+      "received_on": "2025-11-25",
+      "facility": "North Shore University Hospital",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "4086546.0",
+      "description": "Perform renovations to convert an Electrophysiology Lab into a new Catheterization Lab, with new major floor and ceiling imaging equipment and new room finishes.",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "252128",
+      "received_on": "2025-09-23",
+      "facility": "Strong Memorial Hospital",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "7729950.0",
+      "description": "Perform renovations to create two (2) interventional radiology procedure rooms at the Outpatient Extension Clinic at 10 Miracle Mile Drive, Rochester",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "251258",
+      "received_on": "2025-05-28",
+      "facility": "North Shore University Hospital",
+      "status": "Under Construction",
+      "cost": "5740493.0",
+      "description": "Perform renovations to replace a procedure room with an additional Cardiac catheterization room, with new imaging equipment",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "251036",
+      "received_on": "2025-01-24",
+      "facility": "University Hospital SUNY Health Science Center",
+      "status": "Under Construction",
+      "cost": "13500847",
+      "description": "Install a new angiograph and ultrasound machine and perform renovations to build an interventional radiology room, an ultrasound room, and a 3 bay patient care area",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "251040",
+      "received_on": "2025-01-28",
+      "facility": "Stony Brook University Hospital",
+      "status": "Under Construction",
+      "cost": "6422674.97",
+      "description": "Install a new angiography machine in an existing cerebrovascular procedure room and perform renovations to upgrade two cerebrovascular procedure rooms",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "252106",
+      "received_on": "2025-09-05",
+      "facility": "NYU Langone Hospital-Long Island",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "4008985.0",
+      "description": "Perform renovations to add a transesophageal echocardiogram (TEE) laboratory within the cardiac catheterization suite and five prep/recovery bays within the radiology reading room",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "261098",
+      "received_on": "2026-03-16",
+      "facility": "South Brooklyn Health",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "5748032.0",
+      "description": "Certify Cardiac Catheterization - Electrophysiology (EP) and perform renovations to relocate and reconfigure requisite space",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "261226",
+      "received_on": "2026-05-15",
+      "facility": "Crouse Hospital",
+      "status": "Contingent Approval Letter Sent",
+      "cost": "11197483",
+      "description": "Perform renovations to the existing cardiac services suite to construct a new cardiac catheterization lab - SNTP",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "262084",
+      "received_on": "2026-09-01",
+      "facility": "NYU Langone Hospital-Brooklyn",
+      "status": "Contingent Approval Letter Sent",
+      "cost": "23200000",
+      "description": "Install a new C-Arm and perform renovations to expand the 2nd floor cardiac catheterization suite",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "262205",
+      "received_on": "2026-11-25",
+      "facility": "Brooklyn Hospital Center - Downtown Campus",
+      "status": "Under Review",
+      "cost": "5456652.0",
+      "description": "Perform renovations to relocate the Cardiac Catheterization/EP Laboratory suite to the 3rd floor and create a second Catheterization/EP Laboratory",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "261249",
+      "received_on": "2026-06-02",
+      "facility": "South Shore University Hospital",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "2532946.0",
+      "description": "Certify Radiology Therapeutic O/P at the Northwell Health Cancer Institute at Riverhead, A Program of South Shore University Hospital extension clinic and perform renovations on the Radiation Oncology Suite",
+      "label": [
+        "cancer-treatment"
+      ]
+    },
+    {
+      "id": "261217",
+      "received_on": "2026-05-08",
+      "facility": "Long Island Jewish Medical Center",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "2261388.0",
+      "description": "Certify Radiology-Therapeutic O/P at the Greenlawn Cancer Center hospital extension clinic and perform renovations to expand into adjacent space",
+      "label": [
+        "cancer-treatment"
+      ]
+    },
+    {
+      "id": "261084",
+      "received_on": "2026-03-02",
+      "facility": "Mary Imogene Bassett Hospital",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "4856636.0",
+      "description": "Perform renovations to expand the Bassett Healthcare at Fox Care Extension Clinic and replace linear accelerator",
+      "label": [
+        "cancer-treatment"
+      ]
+    },
+    {
+      "id": "251243",
+      "received_on": "2025-05-21",
+      "facility": "Jamaica Hospital Medical Center",
+      "status": "Under Construction",
+      "cost": "24506845",
+      "description": "Certify Radiology - Therapeutic Services and construct a radiation treatment space complete with a new CT scanner and Linear Accelerator - SNTP",
+      "label": [
+        "cancer-treatment"
+      ]
+    },
+    {
+      "id": "262078",
+      "received_on": "2026-08-31",
+      "facility": "Kings County Hospital Center",
+      "status": "Under Review",
+      "cost": "36451545",
+      "description": "Certify four (4) Maternity beds and construct an addition to the Labor & Delivery Department",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "262046",
+      "received_on": "2026-08-06",
+      "facility": "St Johns Episcopal Hospital So Shore",
+      "status": "Under Review",
+      "cost": "42181465",
+      "description": "Certify one (1) Coronary Care bed and four (4) Intensive Care beds and perform requisite renovations to construct two new floors to expand the Coronary Care and Intensive Care Units - SW4",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "261175",
+      "received_on": "2026-04-22",
+      "facility": "Douglaston Nursing & Rehabilitation Center",
+      "status": "Under Review",
+      "cost": "177588343",
+      "description": "Establish and construct a 300-bed Residential Health Care Facility at 242-22 61st Street, Douglaston",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "261111",
+      "received_on": "2026-03-24",
+      "facility": "Transitional Living Community at The Center for Discovery",
+      "status": "Contingent Approval Letter Sent",
+      "cost": "51603048",
+      "description": "Establish and construct a new 40 bed Residential Health Care Facility at 195 Lake Louise Marie Road, Rock Hill",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "261087",
+      "received_on": "2026-03-03",
+      "facility": "Mount Sinai Hospital - Mount Sinai Hospital of Queens",
+      "status": "Under Construction",
+      "cost": "27092166",
+      "description": "Certify 13 Intensive Care Unit (ICU) beds and replace 8 ICU beds to construct a new 21-bed Intensive Care Unit",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "252161",
+      "received_on": "2025-10-22",
+      "facility": "Maimonides Medical Center",
+      "status": "Under Review",
+      "cost": "11612631",
+      "description": "Certify 20 Psychiatric beds and perform renovations to create an inpatient psychiatric unit on the 5th floor of the main building",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "252146",
+      "received_on": "2025-10-03",
+      "facility": "Vassar Brothers Medical Center",
+      "status": "Under Construction",
+      "cost": "14438024",
+      "description": "Perform renovations to create a new twenty-nine (29) bed observation unit with dedicated support area within existing unoccupied space",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "252055",
+      "received_on": "2025-07-31",
+      "facility": "Sephardic Community Health Center Inc.",
+      "status": "Under Review",
+      "cost": "128475702",
+      "description": "Establish and Construct a new 240-Bed Residential Health Care Facility at 1455 Coney Island Avenue, Brooklyn",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "252073",
+      "received_on": "2025-08-13",
+      "facility": "Canton-Potsdam Hospital",
+      "status": "Contingent Approval Letter Sent",
+      "cost": "8527500.0",
+      "description": "Certify 2 additional maternity beds and perform renovations to relocate the maternity and women?s health services to shell space within the hospital - SW3",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "251268",
+      "received_on": "2025-05-30",
+      "facility": "Northern Metropolitan Residential Health Care Facility Inc",
+      "status": "Under Review",
+      "cost": "80146555",
+      "description": "Construct a 120-bed replacement facility at 11 College Road, Monsey, with no change to the number of certified beds",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "251094",
+      "received_on": "2025-02-20",
+      "facility": "West Village Rehabilitation and Nursing Center",
+      "status": "Under Review",
+      "cost": "12450995",
+      "description": "Certify 20 RHCF beds and construct an addition to expand the facility and provide additional Physical Therapy space",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "251156",
+      "received_on": "2025-03-31",
+      "facility": "Mount Sinai Hospital",
+      "status": "Under Construction",
+      "cost": "14916516",
+      "description": "Perform renovations to create an inpatient PICU unit and relocate 10 PICU beds",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "251193",
+      "received_on": "2025-04-24",
+      "facility": "Columbia Memorial Hospital",
+      "status": "Under Review",
+      "cost": "5479275.0",
+      "description": "Convert 20 Medical/Surgical beds to Psychiatric beds and perform renovations to create a 12-bed geriatric psychiatry unit on the 2nd floor and expand the adult psychiatry unit on the 5th floor by 8 beds",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "251219",
+      "received_on": "2025-05-09",
+      "facility": "Memorial Hospital for Cancer and Allied Diseases",
+      "status": "Under Construction",
+      "cost": "2298809527",
+      "description": "Construct a new 27 floor building and certify 156 net new medical/surgical beds, 40 intensive care beds, 12 ORs, 54 PACU rooms, a radiology suite, and an interventional radiology suite",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "251235",
+      "received_on": "2025-05-16",
+      "facility": "NYU Langone Hospital - Suffolk",
+      "status": "Under Construction",
+      "cost": "650000000",
+      "description": "Construct a 5-story building on the hospital campus to house 144 Medical/Surgical and ICU beds, with no change to the number of certified beds",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "251281",
+      "received_on": "2025-06-05",
+      "facility": "SBH Health System",
+      "status": "Under Construction",
+      "cost": "27145141",
+      "description": "Certify 23 Psychiatric Beds, Decertify 12 Chemical Dependence - Detoxification Beds, and perform renovations to update 2 existing 24-bed psychiatric units and create a new 24-bed psychiatric unit - SW3 (Companion CON to LRA 251280)",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "252072",
+      "received_on": "2025-08-13",
+      "facility": "NYU Langone Hospital-Brooklyn",
+      "status": "Under Construction",
+      "cost": "14801000",
+      "description": "Perform renovations to convert a Physical Medicine/Rehabilitation unit to a 17-Bed Medical/Surgical Unit, with no change to the number of certified beds (Companion to LRA 251230)",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "252177",
+      "received_on": "2025-11-04",
+      "facility": "Buffalo General Medical Center",
+      "status": "Under Construction",
+      "cost": "223810685",
+      "description": "Certify and construct a new 15-bed hospital division at 412 East Main Street, Fredonia - SW1 - SNTP",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "261103",
+      "received_on": "2026-03-18",
+      "facility": "North Country Nursing & Rehabilitation Center",
+      "status": "Under Review",
+      "cost": "53275.0",
+      "description": "Certify eight (8) additional Residential Health Care Facility beds",
+      "label": [
+        "beds"
+      ]
+    }
+  ]
+}

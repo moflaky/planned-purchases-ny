@@ -1,0 +1,41 @@
+# MRI machines, suites and mobile MRI trailers.
+# How to write a phrase: README.md
+
+id = "mri"
+label = "MRI"
+order = 2
+
+terms = ["MRI", "magnetic resonance", "MR scanner"]
+
+# May mean an MRI, without saying so. These go to review.
+hints = ["magnet"]
+
+# The first title whose wording the filing has is used. Replacements come
+# first, so that one is never called new.
+[[titles]]
+title = "Replacement MRI scanner"
+when = [
+    "replac* .. MRI",
+    "replac* .. MRI machine",
+    "replac* .. MRI scanner",
+    "replac* .. MRI unit",
+    "MRI scanner ... to replace",
+    "MRI machine ... to replace",
+    "replacement .. MRI",
+]
+
+[[titles]]
+title = "Mobile MRI"
+when = ["mobile MRI"]
+
+[[titles]]
+title = "Additional MRI scanner"
+when = ["additional .. MRI", "second .. MRI"]
+
+[[titles]]
+title = "New MRI scanner"
+when = ["new .. MRI machine", "new .. MRI scanner", "new .. MRI unit", "install .. new MRI"]
+
+[[titles]]
+title = "MRI installation"
+when = ["install .. MRI"]

@@ -1,0 +1,51 @@
+# Linear accelerators, radiation therapy and other radiation treatment
+# equipment or suites.
+# How to write a phrase: README.md
+
+id = "cancer-treatment"
+label = "Cancer treatment"
+order = 4
+
+terms = [
+    "linear accelerator",
+    "LINAC",
+    "radiation therapy",
+    "radiation treatment",
+    "radiation oncology",
+    "therapeutic radiology",
+    "radiology therapeutic",
+    "therapeutic radiation",
+    "radiotherapy",
+    "brachytherapy",
+    "radiosurgery",
+    "gamma knife",
+    "cyberknife",
+    "proton therapy",
+    "proton beam",
+    "tomotherapy",
+    "CT simulator",
+]
+
+# May mean radiation treatment, without saying so. These go to review.
+hints = ["accelerator", "radiation", "simulator", "cancer"]
+
+[[titles]]
+title = "Replacement linear accelerator"
+when = [
+    "replac* .. linear accelerator",
+    "replac* .. LINAC",
+    "linear accelerator ... to replace",
+    "replacement linear accelerator",
+]
+
+[[titles]]
+title = "New linear accelerator"
+when = ["new .. linear accelerator", "new .. LINAC"]
+
+[[titles]]
+title = "Linear accelerator installation"
+when = ["install .. linear accelerator", "install .. LINAC"]
+
+[[titles]]
+title = "Radiation therapy certification"
+when = ["certify .. radiology therapeutic", "certify .. therapeutic radiology"]

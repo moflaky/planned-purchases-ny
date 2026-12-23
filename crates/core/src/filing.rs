@@ -17,6 +17,17 @@ pub enum Status {
     Unrecognized(String),
 }
 
+/// What the filing was submitted to the state as, in terms any state could use.
+/// A second signal beside the description: a source that cannot tell leaves
+/// both `false`.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct Application {
+    /// A change of operator or owner.
+    pub ownership_change: bool,
+    /// Submitted under an equipment review. Only a hint: states use it widely.
+    pub filed_as_equipment: bool,
+}
+
 /// A state filing in the shape every source must produce.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Filing {
@@ -29,6 +40,7 @@ pub struct Filing {
     pub cost_usd: Option<NonZeroU64>,
     pub received_on: Date,
     pub status_on: Date,
+    pub application: Application,
     /// Cleaned for display.
     pub description: String,
     /// As the state wrote it, kept so a cleaning mistake can be traced.

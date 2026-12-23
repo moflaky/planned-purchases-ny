@@ -1,0 +1,94 @@
+# Operating rooms, hybrid rooms, surgical suites, ambulatory surgery rooms,
+# catheterization and electrophysiology labs, interventional radiology,
+# angiography, bi-plane and C-arm rooms, endoscopy rooms.
+# How to write a phrase: README.md
+
+id = "procedure-rooms"
+label = "Procedure rooms"
+order = 3
+
+terms = [
+    "operating room",
+    "operating suite",
+    "operating theater",
+    "OR",
+    "hybrid room",
+    "hybrid suite",
+    "surgical suite",
+    "surgery suite",
+    "procedure room",
+    "procedure suite",
+    "ambulatory surgery",
+    "ambulatory surgical",
+    "catheterization",
+    "cath lab",
+    "cath suite",
+    "electrophysiology",
+    "EP",
+    "interventional radiology",
+    "interventional suite",
+    "interventional room",
+    "IR suite",
+    "IR room",
+    "IR lab",
+    "angiography",
+    "angiograph",
+    "angio suite",
+    "angio room",
+    "bi-plane",
+    "biplane",
+    "C-arm",
+    "endoscopy",
+    "endoscopic",
+    "gastrointestinal lab",
+    "GI lab",
+    "cystoscopy",
+    "surgical robot",
+    "robotic surgery",
+    "robotic surgical",
+]
+
+# May mean a procedure room, without saying so. These go to review.
+hints = ["surgery", "surgical services", "surgical department", "surgical center", "lithotrip*", "robot*", "fluoroscop*"]
+
+[[titles]]
+title = "Hybrid operating room"
+when = ["hybrid operating room", "hybrid OR"]
+
+[[titles]]
+title = "New operating rooms"
+when = ["new .. operating rooms", "new ORs", "add .. operating rooms"]
+
+[[titles]]
+title = "New operating room"
+when = ["new .. operating room", "new OR", "add .. operating room"]
+
+[[titles]]
+title = "New cardiac catheterization lab"
+when = [
+    "new .. cardiac catheterization lab",
+    "new .. cardiac catheterization laboratory",
+    "new .. cardiac catheterization room",
+    "additional .. cardiac catheterization room",
+    "construct .. cardiac catheterization lab",
+]
+
+[[titles]]
+title = "Interventional radiology rooms"
+when = ["interventional radiology"]
+
+[[titles]]
+title = "New C-arm"
+when = ["new .. C-arm"]
+
+[[titles]]
+title = "Endoscopy rooms"
+when = ["endoscopy suite", "endoscopy procedure room", "endoscopy room"]
+
+[[titles]]
+title = "Operating room relocation"
+when = ["relocat* .. operating room"]
+
+[[titles]]
+title = "Operating room renovation"
+when = ["renovat* .. operating room", "update .. operating room"]

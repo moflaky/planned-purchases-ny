@@ -1,0 +1,297 @@
+# Hospital, nursing home, psychiatric, newborn and observation beds.
+# How to write a phrase: README.md
+
+id = "beds"
+label = "Beds"
+order = 5
+
+terms = [
+    "bed",
+    "bedded",
+    "bassinet",
+    "patient room",
+    "resident room",
+    "inpatient unit",
+    "care unit",
+    "ICU",
+    "NICU",
+    "PICU",
+    "CCU",
+    "nursing unit",
+    "obstetrical unit",
+    "obstetric unit",
+    "maternity unit",
+    "psychiatric unit",
+    "psychiatry unit",
+    "pediatric unit",
+    "neonatal unit",
+    "observation unit",
+    "rehabilitation unit",
+    "surgical unit",
+    "medical unit",
+    "disease unit",
+    "dementia unit",
+    "behavioral health unit",
+    "inpatient ... unit",
+    "labor and delivery ... unit",
+    "birthing room",
+    "birthing suite",
+]
+
+# A bed count that only says how big the facility is, or a bed that belongs to
+# a recovery area.
+passing = [
+    "bed residential health care",
+    "bed health care facility",
+    "bed RHCF",
+    "bed facility",
+    "bed nursing",
+    "bed skilled nursing",
+    "bed hospital",
+    "bed recovery",
+    "bed prep",
+    "recovery bed",
+    "PACU bed",
+    "anesthesia care unit",
+    "day care unit",
+]
+
+# These count all the same: the facility itself is being built.
+keep = ["construct* .. bed", "build .. bed", "replac* .. bed", "bed replacement", "bed addition"]
+
+# Beds that only change from one use to another do not count, so a filing needs
+# one of these.
+actions = [
+    "construct*",
+    "build",
+    "renovat*",
+    "replac*",
+    "relocat*",
+    "expand*",
+    "expansion",
+    "create",
+    "creates",
+    "creating",
+    "creation",
+    "upgrad*",
+    "moderniz*",
+    "reconfigur*",
+    "reconstruct*",
+    "refurbish*",
+    "realign",
+    "update",
+    "updating",
+    "move",
+    "moving",
+]
+
+# Beds that are added also count.
+adding = ["certify", "certifying", "certification", "add", "adds", "adding", "addition", "additional", "increase"]
+
+# When beds only move on paper, adding them is not enough.
+paper_moves = ["bed transfer", "transfer ... beds", "intra-network", "intranetwork"]
+
+without_action = "not relevant"
+
+[[titles]]
+title = "New nursing home"
+when = [
+    "establish and construct .. bed residential health care facility",
+    "establish and construct .. bed RHCF",
+]
+
+[[titles]]
+title = "Replacement facility"
+when = ["construct .. bed replacement facility"]
+
+# Only when the filing says beds are certified or added. The kinds are listed so
+# that "certify a service and renovate beds" does not read as more beds.
+[[titles]]
+title = "Additional beds"
+# Not when beds only change use, or when the total does not grow.
+unless = [
+    "convert*",
+    "conversion",
+    "decertify",
+    "transfer",
+    "no change",
+    "without change",
+    "without changing",
+    "no increase",
+    "no new",
+    "no additional",
+    "no net",
+    "unchanged",
+    "same number",
+    "reclassif*",
+    "redesignat*",
+    "reduc*",
+]
+when = [
+    "certify .. beds",
+    "certify .. maternity beds",
+    "certify .. psychiatric beds",
+    "certify .. psych beds",
+    "certify .. intensive care beds",
+    "certify .. coronary care beds",
+    "certify .. medical surgical beds",
+    "certify .. pediatric beds",
+    "certify .. observation beds",
+    "certify .. extended observation beds",
+    "certify .. RHCF beds",
+    "certify .. residential health care facility beds",
+    "certify .. neonatal intensive care beds",
+    "certify .. neonatal intermediate care beds",
+    "certify .. physical medicine and rehabilitation beds",
+    "certify .. ventilator beds",
+    "certify .. intensive care unit ICU beds",
+    "certify .. traumatic brain injury TBI beds",
+    "add .. beds",
+    "add .. maternity beds",
+    "add .. psychiatric beds",
+    "add .. psych beds",
+    "add .. intensive care beds",
+    "add .. coronary care beds",
+    "add .. medical surgical beds",
+    "add .. pediatric beds",
+    "add .. observation beds",
+    "add .. extended observation beds",
+    "add .. RHCF beds",
+    "add .. residential health care facility beds",
+    "add .. neonatal intensive care beds",
+    "add .. neonatal intermediate care beds",
+    "add .. physical medicine and rehabilitation beds",
+    "add .. ventilator beds",
+    "add .. intensive care unit ICU beds",
+    "add .. traumatic brain injury TBI beds",
+    "certify .. coronary care bed",
+    "additional .. beds",
+    "additional .. RHCF beds",
+    "additional .. residential health care facility beds",
+]
+
+[[titles]]
+title = "New hospital division"
+when = ["certify and construct a new .. bed hospital division"]
+
+[[titles]]
+title = "Psychiatric unit relocation"
+when = ["relocat* .. psychiatric .. unit"]
+
+[[titles]]
+title = "Psychiatric unit renovation"
+when = [
+    "renovat* .. psychiatric .. unit",
+    "update .. psychiatric .. unit",
+    "upgrade .. psychiatric .. unit",
+    "moderniz* .. psychiatric .. unit",
+    "reconfigur* .. psychiatric .. unit",
+    "renovat* .. psychiatry unit",
+    "update .. psychiatry unit",
+    "upgrade .. psychiatry unit",
+    "moderniz* .. psychiatry unit",
+    "reconfigur* .. psychiatry unit",
+    "renovat* on .. floor inpatient psychiatry unit",
+    "update .. bed psychiatric unit",
+    "renovat* .. bed psychiatric unit",
+]
+
+[[titles]]
+title = "Chemical dependence unit relocation"
+when = ["relocat* .. chemical dependence unit"]
+
+[[titles]]
+title = "Maternity unit relocation"
+when = [
+    "relocat* .. maternity unit",
+    "relocat* .. obstetrical unit",
+    "relocat* .. obstetric unit",
+]
+
+[[titles]]
+title = "Maternity unit renovation"
+when = [
+    "renovat* .. maternity unit",
+    "update .. maternity unit",
+    "upgrade .. maternity unit",
+    "moderniz* .. maternity unit",
+    "reconfigur* .. maternity unit",
+    "renovat* .. obstetrical unit",
+    "update .. obstetrical unit",
+    "upgrade .. obstetrical unit",
+    "moderniz* .. obstetrical unit",
+    "reconfigur* .. obstetrical unit",
+    "renovat* .. obstetric unit",
+    "update .. obstetric unit",
+    "upgrade .. obstetric unit",
+    "moderniz* .. obstetric unit",
+    "reconfigur* .. obstetric unit",
+    "renovat* .. labor and delivery unit",
+    "update .. labor and delivery unit",
+    "upgrade .. labor and delivery unit",
+    "moderniz* .. labor and delivery unit",
+    "reconfigur* .. labor and delivery unit",
+]
+
+[[titles]]
+title = "New observation unit"
+when = [
+    "new .. observation unit",
+    "create .. bay observation unit",
+    "create .. bed observation unit",
+]
+unless = ["replac*"]
+
+[[titles]]
+title = "New pediatric intensive care unit"
+when = ["new .. PICU", "create .. PICU unit"]
+unless = ["replac*"]
+
+[[titles]]
+title = "Intensive care unit renovation"
+when = [
+    "renovat* .. intensive care unit",
+    "update .. intensive care unit",
+    "upgrade .. intensive care unit",
+    "moderniz* .. intensive care unit",
+    "reconfigur* .. intensive care unit",
+    "renovat* .. ICU",
+    "update .. ICU",
+    "upgrade .. ICU",
+    "moderniz* .. ICU",
+    "reconfigur* .. ICU",
+]
+
+[[titles]]
+title = "New birthing rooms"
+when = ["new .. birthing room"]
+unless = ["replac*"]
+
+[[titles]]
+title = "New coronary care rooms"
+when = ["build .. coronary care rooms"]
+unless = ["replac*"]
+
+[[titles]]
+title = "Medical/surgical unit renovation"
+when = [
+    "renovat* .. medical surgical units",
+    "update .. medical surgical units",
+    "upgrade .. medical surgical units",
+    "moderniz* .. medical surgical units",
+    "reconfigur* .. medical surgical units",
+]
+
+[[titles]]
+title = "Patient care unit renovation"
+when = [
+    "renovat* .. patient care unit",
+    "update .. patient care unit",
+    "upgrade .. patient care unit",
+    "moderniz* .. patient care unit",
+    "reconfigur* .. patient care unit",
+]
+
+[[titles]]
+title = "Patient room renovation"
+when = ["renovat* .. patient rooms", "update .. patient rooms", "renovat* .. resident rooms"]

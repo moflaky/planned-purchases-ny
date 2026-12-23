@@ -1,0 +1,201 @@
+# Operating rooms, hybrid rooms, surgical suites, ambulatory surgery rooms,
+# catheterization and electrophysiology labs, interventional radiology,
+# angiography, bi-plane and C-arm rooms, endoscopy rooms.
+# How to write a phrase: README.md
+
+id = "procedure-rooms"
+label = "Procedure rooms"
+order = 3
+
+terms = [
+    "operating room",
+    "operating suite",
+    "operating theater",
+    "OR",
+    "hybrid room",
+    "hybrid suite",
+    "surgical suite",
+    "surgery suite",
+    "procedure room",
+    "procedure suite",
+    "ambulatory surgery",
+    "ambulatory surgical",
+    "catheterization",
+    "cath lab",
+    "cath suite",
+    "electrophysiology",
+    "EP",
+    "interventional radiology",
+    "interventional suite",
+    "interventional room",
+    "IR suite",
+    "IR room",
+    "IR lab",
+    "angiography",
+    "angiograph",
+    "angio suite",
+    "angio room",
+    "bi-plane",
+    "biplane",
+    "C-arm",
+    "endoscopy",
+    "endoscopic",
+    "gastrointestinal lab",
+    "GI lab",
+    "cystoscopy",
+    "surgical robot",
+    "robotic surgery",
+    "robotic surgical",
+]
+
+# May mean a procedure room, without saying so. These go to review.
+hints = ["surgery", "surgical services", "surgical department", "surgical center", "lithotrip*", "robot*", "fluoroscop*"]
+
+# The first title whose wording the filing has is used. Replacements come
+# first, so that one is never called new; `unless` keeps a filing that
+# replaces anything from being called new.
+[[titles]]
+title = "Surgery center relocation"
+when = ["relocat* .. ambulatory surgery center", "relocat* .. ambulatory surgical center"]
+
+[[titles]]
+title = "New surgery center"
+when = [
+    "establish and construct .. ambulatory surgery center",
+    "establish and construct .. ambulatory surgical center",
+    "certify a new .. ambulatory surgery center",
+    "certify a new hospital extension clinic for .. ambulatory surgery",
+    "construct .. new .. ambulatory surgery center",
+]
+unless = ["relocat*"]
+
+[[titles]]
+title = "Multi-specialty surgery center conversion"
+when = ["convert .. ambulatory surgery center to .. multi specialty ambulatory surgery center"]
+
+[[titles]]
+title = "Hybrid operating room"
+when = ["hybrid operating room", "hybrid OR"]
+
+[[titles]]
+title = "New operating rooms"
+when = [
+    "new .. operating rooms",
+    "new ORs",
+    "add .. operating rooms",
+    "into .. operating rooms",
+    "build out .. operating rooms",
+]
+unless = ["replac*"]
+
+[[titles]]
+title = "New operating room"
+when = ["new .. operating room", "new OR", "add .. operating room", "into .. operating room"]
+unless = ["replac*"]
+
+[[titles]]
+title = "Replacement catheterization lab"
+when = [
+    "replac* .. cardiac catheterization lab",
+    "replac* .. catheterization lab",
+    "replac* .. cath lab",
+    "catheterization lab to replace",
+    "cath lab to replace",
+    "catheterization lab replacing",
+    "cath lab replacing",
+]
+
+[[titles]]
+title = "New cardiac catheterization lab"
+when = [
+    "new .. cardiac catheterization lab",
+    "new .. cardiac catheterization laboratory",
+    "new .. cardiac catheterization room",
+    "additional .. cardiac catheterization room",
+    "construct .. cardiac catheterization lab",
+]
+unless = ["replac*"]
+
+[[titles]]
+title = "New catheterization lab"
+when = ["new .. catheterization lab", "new .. catheterization laboratory", "new .. cath lab"]
+unless = ["replac*"]
+
+[[titles]]
+title = "Catheterization lab relocation"
+when = [
+    "relocat* .. cardiac catheterization lab",
+    "relocat* .. cardiac catheterization laboratory",
+    "relocat* .. cardiac catheterization EP laboratory",
+    "relocat* .. catheterization lab",
+    "relocat* .. cath lab",
+]
+
+[[titles]]
+title = "Cardiac electrophysiology certification"
+when = [
+    "certify cardiac catheterization electrophysiology",
+    "certify cardiac catheterization electrophysiology EP",
+]
+
+[[titles]]
+title = "New angiography equipment"
+when = ["new .. angiography machine", "new .. angiograph", "new .. angiography system"]
+unless = ["replac*"]
+
+[[titles]]
+title = "Mobile interventional radiology"
+when = ["mobile interventional radiology"]
+
+[[titles]]
+title = "Interventional radiology rooms"
+when = ["interventional radiology"]
+
+[[titles]]
+title = "New C-arm"
+when = ["new .. C-arm"]
+unless = ["replac*"]
+
+[[titles]]
+title = "New procedure rooms"
+when = [
+    "add .. procedure rooms",
+    "new .. procedure rooms",
+    "add .. gastroenterology procedure rooms",
+    "add .. endoscopy procedure rooms",
+    "into .. procedure rooms",
+    "create .. procedure rooms",
+]
+unless = ["replac*"]
+
+[[titles]]
+title = "New procedure room"
+when = ["add .. procedure room", "new .. procedure room", "into .. procedure room"]
+unless = ["replac*"]
+
+[[titles]]
+title = "Endoscopy rooms"
+when = ["endoscopy suite", "endoscopy procedure room", "endoscopy room"]
+
+[[titles]]
+title = "Procedure room renovation"
+when = [
+    "renovat* .. procedure rooms",
+    "update .. procedure rooms",
+    "upgrade .. procedure rooms",
+    "update .. procedure room",
+    "renovat* .. procedure room",
+]
+
+[[titles]]
+title = "Operating room relocation"
+when = ["relocat* .. operating room"]
+
+[[titles]]
+title = "Operating room renovation"
+when = [
+    "renovat* .. operating room",
+    "update .. operating room",
+    "upgrade .. operating room",
+    "update .. cardiovascular operating room",
+]

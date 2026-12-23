@@ -1,0 +1,235 @@
+# Wording that is not about one equipment type.
+# How to write a phrase: config/equipment/README.md
+# What belongs on the site: fixtures/labels/guide.md
+
+# A change of operator or owner. Never listed, whatever else it says.
+# "Establish and construct" a new facility is not one, so "establish" alone
+# must not be added here.
+ownership_change = [
+    "new operator",
+    "as the operator of",
+    "become operator",
+    "co-operator",
+    "new owner",
+    "sole owner",
+    "sole member",
+    "active parent",
+    "ownership interest",
+    "membership interest",
+    "change of ownership",
+    "change in ownership",
+    "transfer of ownership",
+]
+
+# Taking something out. Everything from here to the next action is ignored.
+removals = [
+    "decertify",
+    "decertification",
+    "remove",
+    "removal of",
+    "discontinue",
+    "eliminate",
+    "close",
+    "closure of",
+    "decommission",
+]
+
+# Look like removals and are not.
+not_removals = ["close to", "close proximity"]
+
+# Actions that are more often the thing being removed, as in "discontinue
+# certification of". They do not end a removal.
+removable = ["certification"]
+
+# Point back at what a removal named: "remove it and install a new one". So
+# does an action whose only object is "new", as in "install new".
+refers_back = ["new one", "new ones", "replace it", "replace them"]
+
+# Bring something in. After a removal of one of the types, a filing that does
+# this but names no type goes to review.
+replacing = ["install*", "replac*", "add", "purchase", "acquire"]
+
+# Saying that something stays as it is. Ignored up to the next action or comma.
+no_change = [
+    "no change to",
+    "no change in",
+    "no changes to",
+    "no changes in",
+    "without change to",
+    "without changing",
+    "no additional",
+    "no new",
+    "no increase in",
+]
+
+# Nothing is being built. Ignored like the list above, and then only what an
+# action is directly about counts.
+no_building = [
+    "no construction",
+    "no renovation",
+    "without construction",
+    "without renovation",
+]
+
+# A plan to do something. One is needed for a type to be listed, and one ends
+# the words that a removal covers.
+actions = [
+    "install*",
+    "replac*",
+    "construct*",
+    "add",
+    "adds",
+    "adding",
+    "addition",
+    "convert",
+    "converts",
+    "converting",
+    "conversion",
+    "certify",
+    "certifying",
+    "certification",
+    "relocat*",
+    "renovat*",
+    "upgrad*",
+    "expand*",
+    "expansion",
+    "create",
+    "creates",
+    "creating",
+    "creation",
+    "build",
+    "establish",
+    "establishing",
+    "acquire",
+    "acquisition",
+    "purchase",
+    "moderniz*",
+    "refurbish*",
+    "reconfigur*",
+    "reconstruct*",
+    "develop",
+    "implement",
+    "update",
+    "updating",
+    "perform",
+    "increase",
+    "realign",
+    "move",
+    "moving",
+]
+
+# Also shows that something is being added. These do not end a removal.
+also_counts = ["new", "additional", "second", "replacement"]
+
+# What `..` stands for in a phrase, along with any number.
+small_words = [
+    "a", "an", "the", "its", "their", "one", "two", "three", "four", "five",
+    "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+    "new", "existing", "current", "old", "outdated", "obsolete", "additional",
+    "requisite", "second", "third", "fixed", "mobile", "net", "slice",
+    "twenty", "thirty", "forty", "fifty", "single", "multi", "specialty",
+    "freestanding", "inpatient", "adult", "child", "adolescent", "geriatric",
+    "semi", "private",
+    "replacement",
+]
+
+# Capitals terms that are also everyday words. In a description written all in
+# capitals the two cannot be told apart, so the filing goes to review.
+everyday_words = ["OR", "PET"]
+
+# Words the state writes straight after two capitals, as in "CTscanner".
+glued_words = ["scanner", "scan", "suite", "room", "unit", "lab", "machine", "simulator"]
+
+# A mention straight before one of these is the space around the thing:
+# "endoscopy prep area", "catheterization recovery area".
+support_space = [
+    "prep",
+    "preparation",
+    "recovery",
+    "holding",
+    "storage",
+    "waiting",
+    "reading room",
+    "control room",
+    "support space",
+    "staff",
+    "lounge",
+    "locker",
+]
+
+# A mention straight after one of these is only in passing.
+passing_before = [
+    "next to",
+    "adjacent to",
+    "near",
+    "close to",
+    "close proximity to",
+    "former",
+    "formerly",
+    "vacated",
+    "vacant",
+]
+
+# Before a mention, these make it passing only when the sentence is about
+# support space: "a recovery area to support" the rooms. Otherwise the thing
+# supported is the purchase.
+in_support_of = ["to support", "in support of"]
+
+# Equipment the site has no type for. A filing that names these and nothing
+# else is left out without review.
+other_kinds = [
+    "dialysis",
+    "hemodialysis",
+    "renal",
+    "reverse osmosis",
+    "ultrasound",
+    "sonography",
+    "x-ray",
+    "mammography",
+    "mammogram",
+    "bone density",
+    "dental",
+    "cardiology",
+    "pharmacy",
+    "laboratory",
+    "sterilizer",
+]
+
+# Equipment words that do not say what kind. These go to review.
+equipment_words = ["equipment", "machine", "modality"]
+
+# A large building project can hold any of the types without naming one.
+# These go to review.
+big_projects = [
+    "tower",
+    "new hospital building",
+    "replacement hospital",
+    "replacement facility",
+    "replacement building",
+    "new building",
+    "story building",
+    "story addition",
+    "new wing",
+    "construct an addition",
+    "moderniz*",
+]
+
+# Openings a title drops when an action follows.
+title_openings = [
+    "perform renovations to",
+    "perform requisite renovations to",
+    "perform minor renovations to",
+    "perform renovations and",
+    "perform requisite renovations and",
+]
+
+# A title's wording must be followed by one of these or by punctuation, so that
+# "new operating room" is not read out of "new operating room lights".
+name_ends = [
+    "and", "at", "in", "into", "on", "to", "with", "within", "for", "from", "of",
+    "by", "as", "which", "located", "that", "while", "including", "through",
+    "after", "replacing", "sntp", "sw", "sw1", "sw2", "sw3", "sw4",
+    # Words that add to the name without changing what it is.
+    "machine", "unit", "room", "rooms", "suite", "lab", "laboratory", "procedure",
+    "installation", "trailer", "o", "extension", "services", "llc", "asc",
+]

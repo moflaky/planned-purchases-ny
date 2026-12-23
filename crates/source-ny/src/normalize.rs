@@ -7,6 +7,7 @@ use serde::Deserialize;
 use time::Time;
 use time::macros::format_description;
 
+use crate::application::read_application;
 use crate::county::find_county;
 use crate::map_status;
 use crate::text::{clean_description, tidy, tidy_city};
@@ -27,12 +28,14 @@ pub(crate) struct Row {
     project_cost: String,
     project_status: String,
     project_status_date: String,
+    /// What the filing was submitted as: one value or several, comma-separated.
+    submission_type_s: String,
 }
 
 /// The `$select` list, matching the fields of [`Row`].
 pub(crate) const FIELDS: &str = "con_project_number,application_received_date,facility_name,\
 project_site_city,project_site_county_name,main_site_city,main_site_county_name,\
-project_description,project_cost,project_status,project_status_date";
+project_description,project_cost,project_status,project_status_date,submission_type_s";
 
 /// Builds the filing, or says why it cannot be used. Values that could not be
 /// read are added to `unknown`.
@@ -103,6 +106,7 @@ pub(crate) fn normalize(
         cost_usd,
         received_on,
         status_on,
+        application: read_application(&row.submission_type_s),
         description: clean_description(&row.project_description),
         original_description: row.project_description,
     })
@@ -173,6 +177,7 @@ mod tests {
             project_cost: "1281354.0".into(),
             project_status: "Under Review".into(),
             project_status_date: "2025-07-24T00:00:00.000".into(),
+            submission_type_s: "Application - Limited Review - Equipment".into(),
         }
     }
 
@@ -193,6 +198,8 @@ mod tests {
         assert_eq!(place(&filing), (Some("Oceanside"), Some("Nassau")));
         assert_eq!(filing.status, Status::Open(StageLabel::UnderStateReview));
         assert_eq!(filing.cost_usd, NonZeroU64::new(1_281_354));
+        assert!(filing.application.filed_as_equipment);
+        assert!(!filing.application.ownership_change);
         assert_eq!(filing.received_on.to_string(), "2025-01-02");
         assert_eq!(filing.status_on.to_string(), "2025-07-24");
         assert_eq!(filing.description, "Certify Cardiac Surgery - Adult");
@@ -326,9 +333,9 @@ mod tests {
     }
 
     #[test]
-    fn select_asks_for_exactly_the_eleven_fields() {
+    fn select_asks_for_exactly_the_twelve_fields() {
         let names: Vec<&str> = FIELDS.split(',').collect();
-        assert_eq!(names.len(), 11);
+        assert_eq!(names.len(), 12);
         let all: serde_json::Map<_, _> = names
             .iter()
             .map(|name| (name.to_string(), "x".into()))

@@ -92,7 +92,7 @@ One catch: serde lets an `Option` field be missing from the JSON. The contract r
 
 ## One trade-off: repairing text
 
-Descriptions arrive with `andRadiology` glued together. Splitting before every capital would also break `HealthAlliance` and `McKinley`, so [`unglue`](../../crates/source-ny/src/text.rs#L83) only splits around a short list of words seen in real filings. New damage gets through until someone adds it; a name is never broken by a guess, and the original text is kept.
+Descriptions arrive with `andRadiology` glued together. Splitting before every capital would also break `HealthAlliance` and `McKinley`, so [`unglue`](../../crates/source-ny/src/text.rs#L102) only splits around a short list of words seen in real filings. New damage gets through until someone adds it; a name is never broken by a guess, and the original text is kept.
 
 **Short answer.** "I chose missed repairs over wrong ones, and kept the raw text so either can be checked."
 

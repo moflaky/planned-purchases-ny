@@ -15,7 +15,7 @@ import {
   type SortOrder,
   sortProjects,
 } from "./logic/filters";
-import { countText, formatDate, staleWarning } from "./logic/format";
+import { countText, formatDayInNewYork, staleWarning } from "./logic/format";
 import { listingOf } from "./logic/leads";
 import { COUNTIES } from "./map/ny-counties";
 import { createCountyMap } from "./ui/county-map";
@@ -228,9 +228,9 @@ export function startApp() {
 
     let refreshed = "";
     if (data) {
-      const built = formatDate(data.generated_at);
+      const built = formatDayInNewYork(data.generated_at);
       // The state's own date matters only when it is older than the refresh.
-      const source = formatDate(data.source_updated_at);
+      const source = formatDayInNewYork(data.source_updated_at);
       refreshed = `Last refreshed ${built}${source === built ? "" : `, with state data from ${source}`}.`;
     }
     setText(byId("refreshed"), refreshed);
@@ -321,6 +321,8 @@ export function startApp() {
     byId("map-toggle").setAttribute("aria-expanded", String(state.mapOpen));
     setText(byId("map-toggle"), state.mapOpen ? "Hide county map" : "Show county map");
     placeMap();
+    // Draws the pins now rather than a frame after the map appears.
+    render();
   });
   // The skip link must not count as a screen change.
   document.querySelector(".skip-link")!.addEventListener("click", (event) => {

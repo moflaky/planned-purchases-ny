@@ -144,7 +144,9 @@ export function createCountyMap(
     }
   }
 
-  new ResizeObserver(draw).observe(host);
+  // Drawing changes the map's height. Done inside the observer's own callback,
+  // that makes Safari report an error, so it waits for the next frame.
+  new ResizeObserver(() => requestAnimationFrame(draw)).observe(host);
 
   return {
     render(next: MapView) {

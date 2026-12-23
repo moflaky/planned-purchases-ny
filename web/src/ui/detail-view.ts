@@ -2,7 +2,7 @@
 // beside the map on a computer and the full-screen dialog on a phone.
 
 import type { EquipmentType, Project } from "../contract";
-import { formatCostFull, formatDate, formatPlace } from "../logic/format";
+import { formatCostFull, formatDate, formatPlace, wholeSentence } from "../logic/format";
 import { button, el } from "./dom";
 
 /**
@@ -43,7 +43,10 @@ export function detailView(project: Project, options: DetailOptions): Node[] {
       el("h2", { tabindex: "-1", "data-key": "heading" }, project.facility),
       el("strong", { class: "detail-cost" }, formatCostFull(project.cost_usd)),
     ),
-    el("p", { class: "detail-title" }, project.title),
+    // A cut-off title would only repeat the start of the description below.
+    ...(wholeSentence(project.title, project.description)
+      ? []
+      : [el("p", { class: "detail-title" }, project.title)]),
     el(
       "div",
       { class: "detail-actions" },

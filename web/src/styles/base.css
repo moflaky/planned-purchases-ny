@@ -27,7 +27,7 @@
   --ink: #13242e;
   --paper: #fbfbf2;
   --white: #ffffff;
-  --pink: #c20f6c;
+  --pink: #d3167a;
   --link: #a80d5d;
   --muted: #43535a;
   --line: #c9cfc4;
@@ -162,6 +162,16 @@ a:hover {
 .segments button:focus-visible {
   position: relative;
   z-index: 1;
+}
+
+/* High-contrast modes drop the backgrounds that show which button is pressed. */
+@media (forced-colors: active) {
+  button[aria-pressed="true"],
+  .pin[aria-pressed="true"] .pin-count {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
 }
 
 .notice {

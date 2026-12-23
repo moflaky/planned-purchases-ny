@@ -38,6 +38,20 @@ test.describe("the production build", () => {
     for (const tag of html.match(/<script\b[^>]*>/gi) ?? []) expect(tag).toContain("src=");
   });
 
+  test("ships the security headers, and is tested under them", async ({ request }) => {
+    const shipped = readFileSync(join(DIST, "_headers"), "utf8");
+    const sent = (await request.get("/")).headers();
+    for (const name of [
+      "Content-Security-Policy",
+      "X-Frame-Options",
+      "X-Content-Type-Options",
+      "Referrer-Policy",
+      "Permissions-Policy",
+    ]) {
+      expect(shipped).toContain(`  ${name}: ${sent[name.toLowerCase()]}\n`);
+    }
+  });
+
   test("ships the font and its licence", () => {
     const names = files().join("\n");
     expect(names).toMatch(/overpass-latin-wght-normal.*\.woff2/);

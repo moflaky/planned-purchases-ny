@@ -1,7 +1,7 @@
 // The list of projects: each row opens the detail and has its own Save button.
 
 import type { Project } from "../contract";
-import { formatCostShort, formatDate, formatPlace } from "../logic/format";
+import { formatCostShort, formatDate, formatPlace, wholeSentence } from "../logic/format";
 import { button, el } from "./dom";
 
 export interface ListHandlers {
@@ -27,8 +27,9 @@ export function createProjectList(host: HTMLElement, handlers: ListHandlers) {
 
   function createRow(project: Project): Row {
     const open = button("", () => handlers.onOpen(project.id), { class: "row-open" });
+    const sentence = wholeSentence(project.title, project.description);
     open.replaceChildren(
-      el("span", { class: "row-title" }, project.title),
+      el("span", { class: sentence ? "row-title sentence" : "row-title" }, sentence ?? project.title),
       el("strong", { class: "row-cost" }, formatCostShort(project.cost_usd)),
       el(
         "span",

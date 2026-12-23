@@ -49,6 +49,9 @@ sensibly after the filing leaves the data.
 - Scripted checks for what a scanner misses: Tab order and visible focus, focus
   returning when a detail closes, spoken announcements, 44 px buttons and no
   sideways scrolling.
+- The same tests were run once in Firefox (all passed) and WebKit, the engine of
+  Safari. Safari does not focus a button when it is clicked, and skips links on
+  Tab by default, so tests that expect either fail there.
 - Not done yet: a real screen reader (VoiceOver, TalkBack) on a real phone.
   Automated scans find only some problems.
 

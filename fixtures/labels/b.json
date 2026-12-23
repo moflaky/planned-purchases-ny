@@ -1,0 +1,217 @@
+{
+  "set": "b",
+  "origin": "spec",
+  "state": "from spec",
+  "match": "exact",
+  "retrieved_on": "2026-12-22",
+  "filings": [
+    {
+      "id": "251062",
+      "received_on": "2025-02-06",
+      "facility": "Elm Manor Nursing and Rehabilitation Center",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish JW Opco LLC as the new operator of Elm Manor Nursing & Rehab Ctr, a 46-bed Residential Health Care Facility currently operated by ILF Operating LLC at 210 North Main St, Canandaigua, and change the name to Lake Manor Center for Nursing",
+      "label": []
+    },
+    {
+      "id": "251091",
+      "received_on": "2025-02-19",
+      "facility": "The Brook at High Falls Nursing Home and Rehabilitation Center",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish JW Brook Opco LLC as new operator of The Brook at High Falls Nursing Home & Rehabilitation Center, a 28-bed residential health care facility currently operated by AGA Operating LLC at 2150 St. Paul Street, Rochester, and rename Riverpark",
+      "label": []
+    },
+    {
+      "id": "251169",
+      "received_on": "2025-04-11",
+      "facility": "Hudson Hill Center for Rehabilitation and Nursing",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish Regency SNF Operations LLC as the new operator of Hudson Hill Center for Rehabilitation and Nursing, a 315-bed Residential Health Care Facility currently operated by Hudson View Care Center, Inc at 65 Ashburton Avenue, Yonkers",
+      "label": []
+    },
+    {
+      "id": "251255",
+      "received_on": "2025-05-27",
+      "facility": "Elizabeth Church Manor Nursing Home",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish Elizabeth NY SNF Operations LLC as the new operator of Elizabeth Church Manor Nursing Home, a 120-bed Residential Health Care Facility currently operated by UMH ECM Corp. at 863 Front Street, Binghamton",
+      "label": []
+    },
+    {
+      "id": "251270",
+      "received_on": "2025-05-31",
+      "facility": "Rego Park Nursing Home",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish S&A Operations LLC as the new operator of Rego Park Nursing Home, a 200-bed Residential Health Care Facility currently operated by Rego Park Nursing Home Ltd, and rename the facility Rego Park Nursing and Rehabilitation",
+      "label": []
+    },
+    {
+      "id": "252096",
+      "received_on": "2025-08-28",
+      "facility": "Beechtree Center for Rehabilitation and Nursing",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish Beach Tree Operations, LLC as the new operator of Beechtree Center for Rehabilitation & Nursing, a 120-bed residential health care facility at 318 South Albany Street, Ithaca",
+      "label": []
+    },
+    {
+      "id": "252216",
+      "received_on": "2025-12-04",
+      "facility": "Buena Vida Rehabilitation and Nursing Center",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish BV SNF Operations LLC as the new operator of Buena Vida Rehabilitation and Nursing Center, a 240-Bed Residential Health Care Facility",
+      "label": []
+    },
+    {
+      "id": "252232",
+      "received_on": "2025-12-26",
+      "facility": "White Oaks Rehabilitation and Nursing Center",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish GPSB Acquisition LLC as the new operator of White Oaks Rehabilitation and Nursing Center, a 200-bed Residential Health Care Facility currently operated by [name] at 8565 Jericho Turnpike, Woodbury",
+      "label": [],
+      "edited": true
+    },
+    {
+      "id": "261021",
+      "received_on": "2026-01-15",
+      "facility": "The Five Towns Premier Rehabilitation & Nursing Center",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish Woodmere OPCO LLC as the new operator of The Five Towns Premier Rehabilitation & Nursing Center, a 280-Bed Residential Health Care Facility at 1050 Central Avenue, Woodmere, (Nassau County) New York",
+      "label": []
+    },
+    {
+      "id": "261112",
+      "received_on": "2026-03-24",
+      "facility": "Fort Hudson Nursing Center, Inc.",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish Fort Nursing and Rehabilitation LLC as the new operator of Fort Hudson Nursing Center, a 196-Bed Residential Health Care Facility, and rename the facility to The Fort Nursing and Rehabilitation",
+      "label": []
+    },
+    {
+      "id": "261211",
+      "received_on": "2026-05-07",
+      "facility": "Isabella Geriatric Center Inc",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish Washington Heights Acquisition I LLC as the new operator of Isabella Geriatric Center Inc, a 705-bed Residential Health Care Facility, and rename the facility to Isabella Rehabilitation and Nursing Center",
+      "label": []
+    },
+    {
+      "id": "261273",
+      "received_on": "2026-06-18",
+      "facility": "Chapin Home for the Aging",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish Chap Home Acquisition I LLC as the new operator of Chapin Home for the Aging, a 220-bed Residential Health Care Facility at 165-01 Chapin Parkway, Jamaica and rename the facility to Hillcrest Rehabilitation Nursing Pavilion",
+      "label": []
+    },
+    {
+      "id": "261289",
+      "received_on": "2026-06-30",
+      "facility": "Good Samaritan Nursing and Rehabilitation Care Center",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish Sayville Acquisition I LLC as the new operator of Good Samaritan Nursing & Rehab Care Center, a 100-bed Residential Health Care Facility at 101 Elm Street, Sayville and rename the facility Great South Bay at Sayville Nursing & Rehab Center",
+      "label": []
+    },
+    {
+      "id": "261290",
+      "received_on": "2026-06-30",
+      "facility": "Our Lady of Consolation Nursing and Rehabilitative Care Center",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish West Islip Acquisition I LLC as the new operator of Our Lady of Consolation Nursing & Rehab, a 345-bed Residential Health Care Facility at 111 Beach Drive, West Islip and rename the facility Great South Bay Nursing & Rehabilitation Center",
+      "label": []
+    },
+    {
+      "id": "261291",
+      "received_on": "2026-06-30",
+      "facility": "St Catherine of Siena Nursing and Rehabilitation Care Center",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish Smithtown Acquisition I LLC as the new operator of St Catherine of Siena Nursing and Rehabilitation Care Center, a 240-Bed facility located at 52 Route 25A, Smithtown and rename the facility to Northview Nursing & Rehabilitation Center",
+      "label": []
+    },
+    {
+      "id": "262037",
+      "received_on": "2026-07-30",
+      "facility": "Absolut Center for Nursing and Rehabilitation at Allegany, LLC",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish CC Allegany LLC as the new operator of Absolut Center for Nursing and Rehab at Allegany, a 37-bed Residential Health Care Facility at 2178 North Fifth Street, Allegany and rename the facility to Calvado Nursing Care & Rehab at Allegany",
+      "label": []
+    },
+    {
+      "id": "262038",
+      "received_on": "2026-07-30",
+      "facility": "Absolut Center for Nursing and Rehabilitation at Aurora Park, LLC",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish CC Aurora Park LLC as the new operator of Absolut Center for Nursing and Rehab at Aurora Park, a 320-bed Residential Health Care Facility at 292 Main Street, East Aurora and rename the facility to Calvado Nursing Care & Rehab at Aurora Park",
+      "label": []
+    },
+    {
+      "id": "262039",
+      "received_on": "2026-07-30",
+      "facility": "Absolut Center for Nursing and Rehabilitation at Gasport, LLC",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish CC Gasport LLC as the new operator of Absolut Center for Nursing and Rehab at Gasport, a 83-Bed Residential Health Care Facility, and rename the facility Calvado Nursing Care & Rehab at Gasport",
+      "label": []
+    },
+    {
+      "id": "262040",
+      "received_on": "2026-07-30",
+      "facility": "Absolut Center for Nursing and Rehabilitation at Three Rivers, LLC",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish CC Three Rivers LLC as the new operator of Absolut Center for Nursing and Rehabilitation at Three Rivers, a 120-Bed Residential Health Care Facility, and rename the facility Calvado Nursing Care & Rehab at Three Rivers",
+      "label": []
+    },
+    {
+      "id": "262138",
+      "received_on": "2026-10-12",
+      "facility": "Premier Nursing and Rehab Center of Far Rockaway",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish Rockway OPCO LLC as the new operator of Premier Nursing and Rehabilitation Center of Far Rockway, a 183-bed Residential Health Care Facility at 22-41 New Haven Avenue, Far Rockaway",
+      "label": []
+    },
+    {
+      "id": "262177",
+      "received_on": "2026-11-11",
+      "facility": "Sunrise Manor Center for Nursing and Rehabilitation",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish Bay Shore OPCO LLC as the new operator of Sunrise Manor Center for Nursing and Rehabilitation, a 183-bed RHCF at 1325 Brentwood Road, Bay Shore and rename the facility Bright Water Center for Rehabilitation and Nursing",
+      "label": []
+    },
+    {
+      "id": "262209",
+      "received_on": "2026-11-30",
+      "facility": "The Grand Rehabilitation and Nursing at Pawling",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish Pawling SNF LLC as the new operator of The Grand Rehabilitation and Nursing at Pawling, a 122-bed Residential Health Care Facility at 9 Reservoir Road, Pawling and rename the facility Pawling Rehabilitation and Nursing Center",
+      "label": []
+    },
+    {
+      "id": "262015",
+      "received_on": "2026-07-16",
+      "facility": "Albany Medical Center Hospital",
+      "status": "Under Review",
+      "cost": "500.0",
+      "description": "Certify 12 Medical/Surgical beds, 5 Intensive Care beds and 1 Maternity bed via an intra-network bed transfer from Columbia Memorial Hospital (Companion to LRA 252217)",
+      "label": []
+    }
+  ]
+}

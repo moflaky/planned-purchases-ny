@@ -1,0 +1,537 @@
+{
+  "set": "c",
+  "origin": "AI-labeled; the owner accepted this method",
+  "state": "final",
+  "match": "exact",
+  "retrieved_on": "2026-12-22",
+  "filings": [
+    {
+      "id": "251081",
+      "received_on": "2025-02-14",
+      "facility": "Port Washington Dialysis Center",
+      "status": "Under Construction",
+      "cost": "681780.0",
+      "description": "Perform renovations at the Huntington on Broadway Dialysis extension clinic to update the reverse osmosis room with new equipment and flooring",
+      "label": []
+    },
+    {
+      "id": "251135",
+      "received_on": "2025-03-20",
+      "facility": "Upper East Side Rehabilitation and Nursing Center",
+      "status": "Under Construction",
+      "cost": "6761167.0",
+      "description": "Perform renovations to expand the physical therapy space, move the staff lounge, and replace some four bedded rooms with new single bedded rooms, without change to total number of beds",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "251158",
+      "received_on": "2025-04-03",
+      "facility": "Mount Sinai West",
+      "status": "Under Construction",
+      "cost": "7976090.0",
+      "description": "Perform renovations to expand the Comprehensive Psychiatric Emergency Program (CPEP) and add 4 Extended Observation Beds (EOBs), with no change to the number of certified beds",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "251174",
+      "received_on": "2025-04-17",
+      "facility": "NYU Langone Hospital-Brooklyn",
+      "status": "Under Construction",
+      "cost": "6967835.0",
+      "description": "Certify Comprehensive Psychiatric Emergency Program (CPEP) services and perform renovations to create a new CPEP space with five Extended Observation Beds, and a mobile crisis unit, with no change to the total number of certified beds",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "251188",
+      "received_on": "2025-04-24",
+      "facility": "Hudson Hill Dialysis Center",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish Regency Dialysis Operations LLC as the new operator of Hudson Hill Dialysis Center, a 12-station Chronic Renal Dialysis Diagnostic and Treatment Center currently operated by Regency Dialysis Center, LLC",
+      "label": []
+    },
+    {
+      "id": "251189",
+      "received_on": "2025-04-24",
+      "facility": "NYU Langone Hospitals",
+      "status": "Contingent Approval Letter Sent",
+      "cost": "9675641.0",
+      "description": "Perform renovations on the sixth floor of Tisch Hospital to convert an existing anesthesia storage space into an operating room",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "251203",
+      "received_on": "2025-04-30",
+      "facility": "Montefiore Nyack",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "1504218.0",
+      "description": "Perform renovations to construct a 4-bay acute dialysis area and a pulmonary function testing lab on the 5th floor of the Maze Building",
+      "label": []
+    },
+    {
+      "id": "251221",
+      "received_on": "2025-05-12",
+      "facility": "Port Washington Dialysis Center",
+      "status": "Under Construction",
+      "cost": "1026500.0",
+      "description": "Perform renovations to relocate and update a reverse osmosis room and equipment repair room",
+      "label": []
+    },
+    {
+      "id": "251230",
+      "received_on": "2025-05-15",
+      "facility": "NYU Langone Hospital-Brooklyn",
+      "status": "Under Construction",
+      "cost": "5111000.0",
+      "description": "Decertify 10 Physical Medicine and Rehabilitation Beds, Relocate 20 Physical Medicine and Rehabilitation Beds to the 3rd floor of the Augustana Building, and perform renovations to update 11 patient rooms",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "251248",
+      "received_on": "2025-05-23",
+      "facility": "NYU Langone Hospital-Brooklyn",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "21978228",
+      "description": "Perform renovations to build eight coronary care rooms to permanently house eight certified coronary care beds",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "251253",
+      "received_on": "2025-05-27",
+      "facility": "Bridgewater Center for Dialysis",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "917200.0",
+      "description": "Certify 8 additional chronic renal dialysis stations for a total of 16 stations, and perform requisite renovations",
+      "label": []
+    },
+    {
+      "id": "251259",
+      "received_on": "2025-05-28",
+      "facility": "Terence Cardinal Cooke Health Care Center",
+      "status": "Under Construction",
+      "cost": "5946901.0",
+      "description": "Decertify three (3) RHCF beds and perform renovations to relocate the Huntington's Disease unit from the 1st to the 3rd floor and update residential space",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "251263",
+      "received_on": "2025-05-29",
+      "facility": "Henry J. Carter Skilled Nursing Facility",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "730000.0",
+      "description": "Perform renovations to 34 SNF beds to install ventilators keeping the standard bed designation",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "251273",
+      "received_on": "2025-06-03",
+      "facility": "Queens Hospital Center",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "4258393.0",
+      "description": "Certify Home Peritoneal Dialysis Training and Support services and perform renovations to create a home dialysis training suite",
+      "label": []
+    },
+    {
+      "id": "251289",
+      "received_on": "2025-06-11",
+      "facility": "The Highlands at Brighton",
+      "status": "Under Construction",
+      "cost": "393596.0",
+      "description": "Certify Nursing Home Hemodialysis - Bedside Only services and perform requisite renovations",
+      "label": []
+    },
+    {
+      "id": "251294",
+      "received_on": "2025-06-13",
+      "facility": "Westchester Community Health Center",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "526748.0",
+      "description": "Certify Medical Services - Other Medical Specialties, install an ultrasound machine, perform renovations, and rename the Mt. Vernon Neighborhood Health Center extension clinic - FQHC - Safety Net",
+      "label": []
+    },
+    {
+      "id": "251300",
+      "received_on": "2025-06-20",
+      "facility": "Livingston Hills Nursing and Rehabilitation Center",
+      "status": "Under Construction",
+      "cost": "305499.0",
+      "description": "Certify Nursing Home Hemodialysis and perform requisite renovations to construct a four (4) station dialysis den at the facility",
+      "label": []
+    },
+    {
+      "id": "251309",
+      "received_on": "2025-06-27",
+      "facility": "Loretto Health and Rehabilitation Center",
+      "status": "Under Construction",
+      "cost": "317205.0",
+      "description": "Decertify 50 Adult Day Health Care slots, Certify Nursing Home Hemodialysis services, and perform requisite renovations",
+      "label": []
+    },
+    {
+      "id": "252104",
+      "received_on": "2025-09-03",
+      "facility": "NYU Langone Hospitals",
+      "status": "Under Construction",
+      "cost": "82951898",
+      "description": "Perform renovations to update and expand the emergency department and add 5 new operating rooms.",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "252149",
+      "received_on": "2025-10-07",
+      "facility": "Sunnyview Hospital and Rehabilitation Center",
+      "status": "Contingent Approval Letter Sent",
+      "cost": "8160407.0",
+      "description": "Convert 7 Medical/Surgical beds to Physical Medicine and Rehabilitation beds and perform renovations to expand the Pediatric Inpatient Rehabilitation Unit",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "252154",
+      "received_on": "2025-10-13",
+      "facility": "Mary Imogene Bassett Hospital",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "600000.0",
+      "description": "Perform renovations to replace six (6) psychiatric beds within three rooms, as well as three patient toilet rooms, that are currently unavailable",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "252168",
+      "received_on": "2025-10-27",
+      "facility": "The Wartburg Home",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Decertify 160 RHCF beds",
+      "label": []
+    },
+    {
+      "id": "252185",
+      "received_on": "2025-11-12",
+      "facility": "Haven Manor Health Care Center,LLC",
+      "status": "Under Construction",
+      "cost": "444635.0",
+      "description": "Certify Nursing Home Hemodialysis and perform requisite renovations to construct a four (4) station dialysis den",
+      "label": []
+    },
+    {
+      "id": "252188",
+      "received_on": "2025-11-17",
+      "facility": "Rosary Hill Home",
+      "status": "Under Construction",
+      "cost": "46912176",
+      "description": "Decertify thirteen (13) Residential Health Care Facility beds and perform renovations to modernize the facility",
+      "label": []
+    },
+    {
+      "id": "252196",
+      "received_on": "2025-11-21",
+      "facility": "Rochester General Hospital",
+      "status": "Under Construction",
+      "cost": "14583030",
+      "description": "Relocate the Seneca Ridge Medical Complex extension clinic from 370 East Ridge Road, Rochester to 1630 Portland Avenue, Rochester, rename the clinic Rochester General Hospital Dialysis Complex, and certify 16 additional chronic renal dislysis station",
+      "label": []
+    },
+    {
+      "id": "252214",
+      "received_on": "2025-12-03",
+      "facility": "Beechwood Homes",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Decertify 70 RHCF Beds",
+      "label": []
+    },
+    {
+      "id": "252217",
+      "received_on": "2025-12-11",
+      "facility": "Columbia Memorial Hospital",
+      "status": "Under Review",
+      "cost": "500.0",
+      "description": "Decertify 167 Beds to pursue Critical Access Hospital Designation (Companion to CON #251193 and LRA #262015)",
+      "label": []
+    },
+    {
+      "id": "252227",
+      "received_on": "2025-12-19",
+      "facility": "Montefiore New Rochelle Hospital",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "24779632",
+      "description": "Decertify two (2) Maternity beds and perform renovations to upgrade the obstetrical unit ? SNTP",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "261013",
+      "received_on": "2026-01-12",
+      "facility": "New Hyde Park Dialysis Center",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "1249381.0",
+      "description": "Certify a new extension clinic to provide Home Hemodialysis and Home Peritoneal Dialysis Training and Support Services located at 258 Herricks Road, Mineola and perform requisite renovations",
+      "label": []
+    },
+    {
+      "id": "261037",
+      "received_on": "2026-01-30",
+      "facility": "NYU Langone Hospitals",
+      "status": "Contingent Approval Letter Sent",
+      "cost": "11536000",
+      "description": "Convert 6 Physical Medicine and Rehabilitation beds to Neonatal Continuing Care beds and perform renovations to expand the Neonatal Intensive Care Unit",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "261077",
+      "received_on": "2026-02-25",
+      "facility": "New York-Presbyterian Hospital - New York Weill Cornell Center",
+      "status": "Contingent Approval Letter Sent",
+      "cost": "19646121",
+      "description": "Perform renovations to the third floor of the Greenberg Pavilion to relocate two operating rooms from the 10th floor of the F-Building",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "261097",
+      "received_on": "2026-03-12",
+      "facility": "Phelps Hospital",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "9288043.0",
+      "description": "Perform renovations to convert an outpatient consultation office into an outpatient Ambulatory Endoscopy Suite with three endoscopy procedure rooms, a six-bed recovery bay, and associated support spaces",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "261109",
+      "received_on": "2026-03-23",
+      "facility": "Glen Cove Hospital",
+      "status": "Under Construction",
+      "cost": "750000.0",
+      "description": "Perform renovations to relocate two (2) ultrasound exam rooms to existing space on the 1st floor",
+      "label": []
+    },
+    {
+      "id": "261124",
+      "received_on": "2026-03-31",
+      "facility": "St. Joseph's Medical Center",
+      "status": "Under Review",
+      "cost": "2000.0",
+      "description": "Convert six (6) Chemical Dependence - Rehabilitation beds to six (6) Chemical Dependence - Detoxification beds at the St. Joseph's Medical Center - St. Vincent's Westchester Division Hospital",
+      "label": []
+    },
+    {
+      "id": "261139",
+      "received_on": "2026-04-09",
+      "facility": "Pathways Nursing and Rehabilitation Center",
+      "status": "Under Review",
+      "cost": "2000.0",
+      "description": "Convert 12 RHCF beds to Ventilator Dependent beds",
+      "label": []
+    },
+    {
+      "id": "261155",
+      "received_on": "2026-04-20",
+      "facility": "Mary Imogene Bassett Hospital",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "1946824.86",
+      "description": "Perform renovations to update a cardiovascular operating room with new equipment and interior finishes",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "261181",
+      "received_on": "2026-04-24",
+      "facility": "Highland Hospital",
+      "status": "Under Review",
+      "cost": "130690340",
+      "description": "Construct a new 5-story tower to the ground level and perform renovations to expand the Emergency Department with no change to total certified beds",
+      "label": []
+    },
+    {
+      "id": "261239",
+      "received_on": "2026-05-26",
+      "facility": "University Hospital SUNY Health Science Center",
+      "status": "Under Review",
+      "cost": "245790.0",
+      "description": "Convert 20 Transitional Care beds to Medical / Surgical beds",
+      "label": []
+    },
+    {
+      "id": "261261",
+      "received_on": "2026-06-10",
+      "facility": "Northern Westchester Hospital",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "196300.0",
+      "description": "Perform renovations to create an Endoscopy prep patient care area on the first floor of the hospital",
+      "label": []
+    },
+    {
+      "id": "262027",
+      "received_on": "2026-07-21",
+      "facility": "Pinestone Dialysis, LLC  d/b/a East Patchogue Dialysis",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish Pinestone Dialysis, LLC as the new operator of East Patchogue Dialysis, a 13-station chronic renal dialysis clinic currently operated as an extension clinic of Bronx Dialysis Center",
+      "label": []
+    },
+    {
+      "id": "262028",
+      "received_on": "2026-07-22",
+      "facility": "Newark-Wayne Community Hospital",
+      "status": "Under Review",
+      "cost": "22250.0",
+      "description": "Decertify fourteen (14) maternity beds",
+      "label": []
+    },
+    {
+      "id": "262034",
+      "received_on": "2026-07-28",
+      "facility": "Ridge Care Dialysis",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish Pannale Dialysis, LLC as the new operator of Ridge Care Dialysis, a 25-station Chronic Renal Dialysis Diagnostic and Treatment Center currently operated by Knickerbocker Dialysis, Inc at 1734 Hancock Street, Ridgewood",
+      "label": []
+    },
+    {
+      "id": "262052",
+      "received_on": "2026-08-11",
+      "facility": "St. Francis Hospital & Heart Center",
+      "status": "Under Review",
+      "cost": "4824682.0",
+      "description": "Perform renovations to convert a Cardiac Operating Room into a Hybrid Operating Room and relocate an Isolation Room in the PACU suite to create space for an equipment room",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "262107",
+      "received_on": "2026-09-11",
+      "facility": "Buffalo General Medical Center",
+      "status": "Under Review",
+      "cost": "797451.0",
+      "description": "Convert 18 Physical Medicine and Rehabilitation beds to Medical / Surgical beds to establish a Medical Surgical Unit, with no change to the total number of certified beds",
+      "label": []
+    },
+    {
+      "id": "262135",
+      "received_on": "2026-10-08",
+      "facility": "Wynn Hospital",
+      "status": "Awaiting Construction Start Notification from Applicant",
+      "cost": "414360.0",
+      "description": "Certify Medical Services - Other Medical Specialties and decertify Linear Accelerator andRadiology ? Therapeutic O/P at MVHS Herkimer Medical Office extension clinic and performrenovations to accommodate cardiology services",
+      "label": []
+    },
+    {
+      "id": "262161",
+      "received_on": "2026-10-28",
+      "facility": "Amsterdam Nursing Home Corp (1992)",
+      "status": "Under Review",
+      "cost": "0.0",
+      "description": "Establish Amsterdam Operations Associates, LLC as the new operator of Amsterdam Nursing Home Corp (1992), a 409 bed Residential Health Care Facility, and rename the facility to Amsterdam Center for Rehabilitation and Nursing",
+      "label": []
+    },
+    {
+      "id": "262165",
+      "received_on": "2026-11-02",
+      "facility": "Claxton-Hepburn Medical Campus",
+      "status": "Under Review",
+      "cost": "25600.0",
+      "description": "Convert two (2) Maternity beds to two (2) Medical/Surgical beds, with no change to the total number of certified beds",
+      "label": []
+    },
+    {
+      "id": "262168",
+      "received_on": "2026-11-02",
+      "facility": "FMS-Southern Manhattan Dialysis Center",
+      "status": "Under Review",
+      "cost": "500.0",
+      "description": "Certify Nursing Home Hemodialysis services at FMS - Huntington Dialysis Center",
+      "label": []
+    },
+    {
+      "id": "262181",
+      "received_on": "2026-11-13",
+      "facility": "Jacobi Medical Center",
+      "status": "Under Review",
+      "cost": "7619074.0",
+      "description": "Perform renovations at the North Central Bronx Hospital to update the surgical suite and create a new endoscopy suite",
+      "label": [
+        "procedure-rooms"
+      ]
+    },
+    {
+      "id": "262207",
+      "received_on": "2026-11-30",
+      "facility": "Metropolitan Hospital Center",
+      "status": "Under Review",
+      "cost": "3501000.0",
+      "description": "Decertify four (4) Psychiatric beds and perform renovations to relocate the Child/Adolescent Psychiatric Unit to the 6th floor",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "262216",
+      "received_on": "2026-12-07",
+      "facility": "Richmond University Medical Center",
+      "status": "Under Review",
+      "cost": "12500000",
+      "description": "Decertify one (1) Neonatal Continuing Care bed, twelve (12) Pediatric beds and performrenovations to realign and modernize the neonatal and pediatric units",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "251222",
+      "received_on": "2025-05-12",
+      "facility": "Rockefeller University Hospital",
+      "status": "Partial Completion",
+      "cost": "2000.0",
+      "description": "Decertify all current services and all 40 Medical/Surgical Beds, certify Medical Services - Other Medical Specialties, convert to a Diagnostic and Treatment Center, rename the facility, and update the address with no change in location",
+      "label": []
+    },
+    {
+      "id": "261070",
+      "received_on": "2026-02-19",
+      "facility": "South Shore University Hospital",
+      "status": "Must Request Permission to Start Construction",
+      "cost": "222660.0",
+      "description": "Convert eleven (11) Neonatal Intermediate Care beds to Neonatal Intensive Care beds, and certify five (5) new Neonatal Intensive Care Beds",
+      "label": [
+        "beds"
+      ]
+    },
+    {
+      "id": "262230",
+      "received_on": "2026-12-18",
+      "facility": "Wynn Hospital",
+      "status": "Received",
+      "cost": "393423.0",
+      "description": "Certify a new extension clinic located at 7785 North State Street, Lowville",
+      "label": []
+    }
+  ]
+}

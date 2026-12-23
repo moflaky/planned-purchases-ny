@@ -100,16 +100,3 @@ jobs:
         run: |
           npm ci --ignore-scripts
           npm run deploy -- --dry-run
-
-  # Temporary: shows that the job's own token may call "enable a workflow".
-  probe-enable:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      actions: write
-    steps:
-      - run: |
-          gh api --include --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/enable"
-          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml" --jq '{state, updated_at}'
-        env:
-          GH_TOKEN: ${{ github.token }}

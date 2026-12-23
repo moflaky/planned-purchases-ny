@@ -1,0 +1,22 @@
+// Wrangler uploads each build to the Worker that Terraform created.
+// Assets only: there is no "main" script and no "run_worker_first", so every
+// request is a static asset request, which is free and unlimited.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "planned-purchases-ny", // must match terraform/main.tf
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    "directory": "./placeholder"
+  },
+
+  // Keep these equal to terraform/main.tf.
+  "workers_dev": true,
+  "preview_urls": false,
+  "logpush": false,
+  "observability": {
+    "enabled": false
+  },
+
+  // Do not send Wrangler usage data about this project to Cloudflare.
+  "send_metrics": false
+}

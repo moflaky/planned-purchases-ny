@@ -3,14 +3,108 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Medical equipment projects that New York hospitals and care facilities have filed with the state." />
+    <meta name="theme-color" content="#13242e" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <title>Planned Purchases NY</title>
   </head>
   <body>
-    <main>
-      <h1>Planned Purchases NY</h1>
-      <p>Not ready yet.</p>
-      <p>This site is independent and not affiliated with New York State.</p>
-    </main>
+    <noscript>
+      <p class="noscript">Planned Purchases NY needs JavaScript to show the projects. This site is independent and not affiliated with New York State.</p>
+    </noscript>
+
+    <div id="projects-screen" class="screen">
+      <a class="skip-link" href="#results">Skip to the project list</a>
+      <header class="top">
+        <h1 id="projects-title" tabindex="-1">Planned purchases<span class="wide-only">, New York</span></h1>
+        <p id="subtitle" class="subtitle narrow-only"></p>
+        <div id="type-filters" class="type-filters" role="group" aria-label="Equipment type"></div>
+        <a id="leads-link-top" class="leads-link-top wide-only" href="#leads">My leads</a>
+      </header>
+
+      <main>
+        <div id="load-state" class="load-state">
+          <p id="load-message" role="status">Loading projects…</p>
+          <button id="retry" type="button" class="primary" hidden>Try again</button>
+          <p class="fine">This site is independent and not affiliated with New York State.</p>
+        </div>
+
+        <div id="content" class="content" hidden>
+          <div class="list-column">
+            <div class="toolbar">
+              <div id="stage-filters" class="segments" role="group" aria-label="Stage"></div>
+              <div class="count-row">
+                <strong id="count" class="count"></strong>
+                <button id="sort" type="button" class="text-button"></button>
+              </div>
+              <div id="active-filters" class="active-filters">
+                <button id="clear-area" type="button" class="chip" hidden></button>
+                <button id="clear-all" type="button" class="text-button" hidden>Clear all filters</button>
+              </div>
+              <div id="empty" class="empty" hidden></div>
+              <p class="notice page-warning wide-only" hidden></p>
+              <p class="fine honest">
+                Cost is the whole project, not just the equipment.
+                <span id="refreshed"></span>
+                This site is independent and not affiliated with New York State.
+              </p>
+              <p id="unmapped" class="fine" hidden></p>
+              <button id="map-toggle" type="button" class="secondary narrow-only" aria-expanded="false" aria-controls="map-panel">Show county map</button>
+            </div>
+
+            <div id="map-slot-narrow"></div>
+
+            <section id="results" class="results" tabindex="-1" aria-label="Projects">
+              <ul id="project-list" class="project-list"></ul>
+            </section>
+          </div>
+
+          <div class="map-column">
+            <div id="map-slot-wide" class="map-slot-wide">
+              <section id="map-panel" class="map-panel" aria-label="County map" aria-describedby="map-help">
+                <div id="map" class="map"></div>
+                <p id="map-help" class="fine map-help">Each number is the projects in one county. Press it to list only those.</p>
+              </section>
+            </div>
+            <section id="detail-panel" class="detail detail-panel wide-only" aria-label="Project detail"></section>
+          </div>
+        </div>
+      </main>
+
+      <nav class="bottom-bar narrow-only" aria-label="Saved leads">
+        <p class="notice page-warning" hidden></p>
+        <a id="leads-link-bottom" class="primary" href="#leads">Open my leads</a>
+      </nav>
+    </div>
+
+    <div id="leads-screen" class="screen leads-screen" hidden>
+      <header class="leads-top">
+        <div class="leads-width">
+          <a id="back-link" class="back-link" href="#">Back to planned purchases</a>
+          <h1 id="leads-title" tabindex="-1">My leads</h1>
+          <p id="leads-summary" class="leads-summary"></p>
+        </div>
+      </header>
+      <main class="leads-main leads-width">
+        <p class="notice page-warning" role="alert" hidden></p>
+        <ul id="lead-list" class="lead-list"></ul>
+        <p id="no-leads" class="empty" hidden>No saved leads yet. Press Save on a project to keep it here.</p>
+      </main>
+      <footer class="leads-foot">
+        <div class="leads-width">
+          <h2>Saved on this device only</h2>
+          <p>Leads stay in this browser. Clearing its data removes them, and they do not appear on your other devices.</p>
+          <p>Cost is the whole project, not just the equipment. <span id="leads-refreshed"></span> This site is independent and not affiliated with New York State.</p>
+        </div>
+      </footer>
+    </div>
+
+    <dialog id="detail-dialog" class="detail-dialog" aria-label="Project detail">
+      <div id="detail-body" class="detail"></div>
+      <p id="announce-dialog" class="visually-hidden" aria-live="polite"></p>
+    </dialog>
+    <p id="announce" class="visually-hidden" aria-live="polite"></p>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

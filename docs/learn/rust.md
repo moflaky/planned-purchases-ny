@@ -16,7 +16,7 @@ Only the fundamentals this code leans on. Line links point at real code.
 
 **What it is.** A struct holds several values at once. An enum is exactly one of several variants, and a variant can carry data.
 
-**Here.** [`Filing`](../../crates/core/src/filing.rs#L22) is a struct. [`Status`](../../crates/core/src/filing.rs#L9) is an enum: `Open` carries a label and `Unrecognized` carries the state's wording. [`StageLabel::stage`](../../crates/core/src/stage.rs#L31) uses `match`, which must cover every variant.
+**Here.** [`Filing`](../../crates/core/src/filing.rs#L33) is a struct. [`Status`](../../crates/core/src/filing.rs#L9) is an enum: `Open` carries a label and `Unrecognized` carries the state's wording. [`StageLabel::stage`](../../crates/core/src/stage.rs#L31) uses `match`, which must cover every variant.
 
 **Trade-off.** Adding a label will not compile until every `match` handles it, which is the point. It also means a small change can touch several places.
 

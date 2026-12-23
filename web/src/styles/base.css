@@ -164,6 +164,16 @@ a:hover {
   z-index: 1;
 }
 
+/* High-contrast modes drop the backgrounds that show which button is pressed. */
+@media (forced-colors: active) {
+  button[aria-pressed="true"],
+  .pin[aria-pressed="true"] .pin-count {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+}
+
 .notice {
   margin-top: 12px;
   padding: 10px 12px;

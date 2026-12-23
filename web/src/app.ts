@@ -321,6 +321,8 @@ export function startApp() {
     byId("map-toggle").setAttribute("aria-expanded", String(state.mapOpen));
     setText(byId("map-toggle"), state.mapOpen ? "Hide county map" : "Show county map");
     placeMap();
+    // Draws the pins now rather than a frame after the map appears.
+    render();
   });
   // The skip link must not count as a screen change.
   document.querySelector(".skip-link")!.addEventListener("click", (event) => {

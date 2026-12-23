@@ -101,6 +101,26 @@ mod tests {
     use super::*;
 
     #[test]
+    fn client_errors_are_sorted_into_retryable_and_not() {
+        let network = [
+            ureq::Error::Io(std::io::Error::other("reset")),
+            ureq::Error::Timeout(ureq::Timeout::Global),
+            ureq::Error::HostNotFound,
+            ureq::Error::ConnectionFailed,
+        ];
+        for error in network {
+            let mapped = HttpError::from(error);
+            assert!(matches!(mapped, HttpError::Network(_)), "{mapped:?}");
+        }
+        assert_eq!(
+            HttpError::from(ureq::Error::StatusCode(503)),
+            HttpError::Status(503)
+        );
+        let other = HttpError::from(ureq::Error::BadUri("nowhere".into()));
+        assert!(matches!(other, HttpError::Other(_)), "{other:?}");
+    }
+
+    #[test]
     fn only_network_errors_429_and_5xx_are_retried() {
         for code in [429, 500, 503, 599] {
             assert!(HttpError::Status(code).is_transient(), "{code}");

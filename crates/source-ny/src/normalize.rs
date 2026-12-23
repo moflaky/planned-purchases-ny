@@ -4,6 +4,8 @@ use std::num::NonZeroU64;
 
 use pp_core::{Date, Filing, LeftOutReason, Status, UnknownValue};
 use serde::Deserialize;
+use time::Time;
+use time::macros::format_description;
 
 use crate::county::find_county;
 use crate::map_status;
@@ -115,11 +117,24 @@ fn date(field: &'static str, text: &str) -> Result<Date, LeftOutReason> {
     if is_blank(text) {
         return Err(LeftOutReason::Missing { field });
     }
-    let day = text.split_once('T').map_or(text, |(day, _time)| day);
-    Date::try_from(day.to_string()).map_err(|_| LeftOutReason::Invalid {
+    let invalid = || LeftOutReason::Invalid {
         field,
         text: text.to_string(),
-    })
+    };
+    let (day, clock) = match text.split_once('T') {
+        Some((day, clock)) => (day, Some(clock)),
+        None => (text, None),
+    };
+    // The time is thrown away, but junk there means the value is not to be
+    // trusted.
+    let format = format_description!(
+        version = 2,
+        "[hour]:[minute]:[second][optional [.[subsecond]]]"
+    );
+    if clock.is_some_and(|clock| Time::parse(clock, format).is_err()) {
+        return Err(invalid());
+    }
+    Date::try_from(day.to_string()).map_err(|_| invalid())
 }
 
 /// Whole dollars, rounding cents. Blank and zero both mean "not given"; `Err`
@@ -275,6 +290,30 @@ mod tests {
                 text: "2025-02-30T00:00:00.000".into()
             })
         );
+    }
+
+    #[test]
+    fn only_a_whole_date_or_timestamp_is_a_date() {
+        for text in [
+            "2025-01-02",
+            "2025-01-02T00:00:00",
+            "2025-01-02T00:00:00.000",
+        ] {
+            let day = date("d", text).map(|d| d.to_string());
+            assert_eq!(day.as_deref(), Ok("2025-01-02"), "{text}");
+        }
+        for text in [
+            "2025-01-02Tgarbage",
+            "2025-01-02T",
+            "2025-01-02T25:00:00.000",
+            "2025-01-02T00:00:00.000 and more",
+            "2025-01-02 00:00:00",
+        ] {
+            assert!(
+                matches!(date("d", text), Err(LeftOutReason::Invalid { .. })),
+                "{text}"
+            );
+        }
     }
 
     #[test]

@@ -48,7 +48,7 @@ One catch: serde lets an `Option` field be missing from the JSON. The contract r
 
 **What it is.** A trait is a set of methods a type promises to provide.
 
-**Here.** [`Source`](../../crates/core/src/source.rs#L47) is what a state has to offer: give me every filing since a date. It has an [associated type](../../crates/core/src/source.rs#L49) for the error, so each source chooses its own. [`NewYork`](../../crates/source-ny/src/source.rs#L230) implements it.
+**Here.** [`Source`](../../crates/core/src/source.rs#L47) is what a state has to offer: give me every filing since a date. It has an [associated type](../../crates/core/src/source.rs#L49) for the error, so each source chooses its own. [`NewYork`](../../crates/source-ny/src/source.rs#L237) implements it.
 
 **Trade-off.** With one state, the trait is a guess about what a second one needs. It is kept to one method so that a wrong guess is cheap to change.
 
@@ -70,13 +70,13 @@ One catch: serde lets an `Option` field be missing from the JSON. The contract r
 
 **Here.** [`Error`](../../crates/source-ny/src/source.rs#L42) lists every way a fetch fails. The [`From`](../../crates/source-ny/src/source.rs#L97) impls let `?` convert an HTTP or JSON error into it. Because it is an enum, [`may_be_mid_update`](../../crates/source-ny/src/source.rs#L62) can pick the failures worth one more full read. A bad date is not an `Error`: it leaves out one filing, so it is data in the [`Batch`](../../crates/core/src/source.rs#L11).
 
-**Short answer.** "One error enum per crate, `From` for the causes, and `?` to pass them up. A bad record is reported in the result; a bad fetch is an error."
+**Short answer.** "One error enum per layer (transport and fetch), `From` for the causes, and `?` to pass them up. A bad record is reported in the result; a bad fetch is an error."
 
 ## Iterators
 
 **What it is.** A chain such as `filter`, `map`, `collect` over a sequence. Nothing runs until something consumes it, and it compiles to about the same code as a loop.
 
-**Here.** [`letters`](../../crates/source-ny/src/county.rs#L75) keeps the letters and lowercases them. [`find_county`](../../crates/source-ny/src/county.rs#L70) uses `find`, which stops at the first match. Where the body pushes to two lists, [a plain `for`](../../crates/source-ny/src/source.rs#L219) reads better.
+**Here.** [`letters`](../../crates/source-ny/src/county.rs#L75) keeps the letters and digits and lowercases them. [`find_county`](../../crates/source-ny/src/county.rs#L70) uses `find`, which stops at the first match. Where the body pushes to two lists, [a plain `for`](../../crates/source-ny/src/source.rs#L226) reads better.
 
 **Short answer.** "I use iterator chains to transform and search, and a loop when there are side effects."
 
@@ -84,7 +84,7 @@ One catch: serde lets an `Option` field be missing from the JSON. The contract r
 
 **What it is.** [`Http`](../../crates/source-ny/src/http.rs#L12) is a one-method trait. `NewYork<H = UreqHttp>` is generic over it, like a C++ template with a default argument, except the trait states what `H` must do.
 
-**Here.** Tests plug in a [scripted client](../../crates/source-ny/src/source.rs#L258), so paging, retries and a wrong count run offline. Retrying sits above the seam, so the tests cover it too.
+**Here.** Tests plug in a [scripted client](../../crates/source-ny/src/source.rs#L265), so paging, retries and a wrong count run offline. Retrying sits above the seam, so the tests cover it too.
 
 **Trade-off.** A generic costs nothing at run time, but `<H: Http>` spreads through the type. `Box<dyn Http>` would read simpler for a virtual call that no one would notice next to a network request.
 

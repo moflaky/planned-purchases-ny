@@ -159,7 +159,7 @@ impl<H: Http> NewYork<H> {
             .map_err(|_| Error::Decode(serde::de::Error::custom(format!("bad count {text:?}"))))
     }
 
-    fn all_rows(&self, filter: &str) -> Result<Vec<Row>, Error> {
+    fn all_rows(&self, filter: &str, expected: usize) -> Result<Vec<Row>, Error> {
         let limit = self.page_size.to_string();
         let mut rows = Vec::new();
         loop {
@@ -175,6 +175,13 @@ impl<H: Http> NewYork<H> {
             let page: Vec<Row> = self.get(ROWS_URL, &query)?;
             let last = page.len() < self.page_size;
             rows.extend(page);
+            // A service that ignored `$offset` would send full pages forever.
+            if rows.len() > expected {
+                return Err(Error::CountMismatch {
+                    expected,
+                    received: rows.len(),
+                });
+            }
             if last {
                 return Ok(rows);
             }
@@ -186,7 +193,7 @@ impl<H: Http> NewYork<H> {
         let filter = format!("application_received_date >= '{since}'");
         let updated = self.rows_updated_at()?;
         let source_count = self.count(&filter)?;
-        let rows = self.all_rows(&filter)?;
+        let rows = self.all_rows(&filter, source_count)?;
 
         let mut seen = HashSet::new();
         for row in &rows {
@@ -376,6 +383,40 @@ mod tests {
         let moved = || vec![updated(1), count(1), page(&["1"]), updated(2)];
         let ny = source(moved().into_iter().chain(moved()));
         assert!(matches!(ny.fetch(since()), Err(Error::ChangedDuringFetch)));
+    }
+
+    #[test]
+    fn paging_stops_when_more_rows_arrive_than_were_counted() {
+        // The same full page again and again, as if `$offset` were ignored.
+        let stuck = || vec![updated(1), count(3), page(&["1", "2"]), page(&["1", "2"])];
+        let ny = source(stuck().into_iter().chain(stuck()));
+        assert!(matches!(
+            ny.fetch(since()),
+            Err(Error::CountMismatch {
+                expected: 3,
+                received: 4
+            })
+        ));
+    }
+
+    #[test]
+    fn a_repeated_id_is_refetched_once() {
+        let mut replies = vec![updated(1), count(3), page(&["1", "2"]), page(&["2"])];
+        replies.extend(pass(3, &[&["1", "2"], &["3"]]));
+        assert_eq!(source(replies).fetch(since()).unwrap().filings.len(), 3);
+    }
+
+    #[test]
+    fn an_update_during_the_fetch_is_refetched_once() {
+        let mut replies = vec![updated(1), count(1), page(&["1"]), updated(2)];
+        replies.extend(pass(1, &[&["1"]]));
+        assert_eq!(source(replies).fetch(since()).unwrap().filings.len(), 1);
+    }
+
+    #[test]
+    fn a_row_without_an_id_fails_without_a_refetch() {
+        let ny = source([updated(1), count(1), page(&[" "])]);
+        assert!(matches!(ny.fetch(since()), Err(Error::MissingId)));
     }
 
     #[test]

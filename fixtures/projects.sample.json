@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-22T11:00:00Z",
+  "source_updated_at": "2026-12-22T06:30:00Z",
+  "equipment_types": [
+    {
+      "id": "ct-pet",
+      "label": "CT and PET"
+    },
+    {
+      "id": "mri",
+      "label": "MRI"
+    },
+    {
+      "id": "procedure-rooms",
+      "label": "Procedure rooms"
+    },
+    {
+      "id": "cancer-treatment",
+      "label": "Cancer treatment"
+    },
+    {
+      "id": "beds",
+      "label": "Beds"
+    }
+  ],
+  "projects": [
+    {
+      "id": "900001",
+      "title": "Replace a CT scanner",
+      "types": [
+        "ct-pet"
+      ],
+      "facility": "Example Valley Hospital (made up)",
+      "city": "Sampleton",
+      "county": "Albany",
+      "stage": "review",
+      "stage_label": "Under state review",
+      "cost_usd": 1850000,
+      "received_on": "2026-11-30",
+      "status_on": "2026-12-02",
+      "description": "Replace the existing CT scanner in the imaging department."
+    },
+    {
+      "id": "900002",
+      "title": "Add an MRI unit and a PET/CT scanner",
+      "types": [
+        "mri",
+        "ct-pet"
+      ],
+      "facility": "Placeholder Medical Center (made up)",
+      "city": "New York",
+      "county": "New York",
+      "stage": "review",
+      "stage_label": "Conditionally approved",
+      "cost_usd": 7400000,
+      "received_on": "2026-10-14",
+      "status_on": "2026-12-10",
+      "description": "Renovate the imaging suite to add one MRI unit and one PET/CT scanner."
+    },
+    {
+      "id": "900003",
+      "title": "Add procedure rooms",
+      "types": [
+        "procedure-rooms"
+      ],
+      "facility": "Fictional Surgery Center (made up)",
+      "city": "Brooklyn",
+      "county": "Kings",
+      "stage": "approved",
+      "stage_label": "Approved, not started",
+      "cost_usd": 3200000,
+      "received_on": "2026-06-03",
+      "status_on": "2026-09-18",
+      "description": "Construct two additional procedure rooms."
+    },
+    {
+      "id": "900004",
+      "title": "Replace a linear accelerator",
+      "types": [
+        "cancer-treatment"
+      ],
+      "facility": "Invented Cancer Institute (made up)",
+      "city": "Canton",
+      "county": "St. Lawrence",
+      "stage": "construction",
+      "stage_label": "Under construction",
+      "cost_usd": 5600000,
+      "received_on": "2025-08-21",
+      "status_on": "2026-07-01",
+      "description": "Replace a linear accelerator and renovate the treatment vault."
+    },
+    {
+      "id": "900005",
+      "title": "Add 12 medical beds",
+      "types": [
+        "beds"
+      ],
+      "facility": "Sample Community Hospital (made up)",
+      "city": null,
+      "county": null,
+      "stage": "review",
+      "stage_label": "Under state review",
+      "cost_usd": null,
+      "received_on": "2026-09-09",
+      "status_on": "2026-09-11",
+      "description": "Certify 12 additional medical and surgical beds."
+    },
+    {
+      "id": "900006",
+      "title": "Convert beds to intensive care",
+      "types": [
+        "beds"
+      ],
+      "facility": "Make-Believe General Hospital (made up)",
+      "city": "Queens",
+      "county": "Queens",
+      "stage": "approved",
+      "stage_label": "Approved, not started",
+      "cost_usd": 2100000,
+      "received_on": "2026-03-27",
+      "status_on": "2026-08-05",
+      "description": "Convert medical beds to intensive care beds."
+    },
+    {
+      "id": "900007",
+      "title": "Install an MRI unit",
+      "types": [
+        "mri"
+      ],
+      "facility": "Nowhere County Imaging (made up)",
+      "city": "Testville",
+      "county": null,
+      "stage": "construction",
+      "stage_label": "Under construction",
+      "cost_usd": 2750000,
+      "received_on": "2025-05-16",
+      "status_on": "2026-04-22",
+      "description": "Install an MRI unit in leased space."
+    },
+    {
+      "id": "900008",
+      "title": "Construct a catheterization lab",
+      "types": [
+        "procedure-rooms"
+      ],
+      "facility": "Example Heart Pavilion (made up)",
+      "city": "Buffalo",
+      "county": "Erie",
+      "stage": "review",
+      "stage_label": "Under state review",
+      "cost_usd": 4300000,
+      "received_on": "2026-12-01",
+      "status_on": "2026-12-15",
+      "description": "Construct a new cardiac catheterization laboratory."
+    }
+  ],
+  "closed_ids": [
+    "900101",
+    "900102",
+    "900103"
+  ]
+}

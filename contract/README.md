@@ -9,7 +9,7 @@
 | `source_updated_at` | When the state last changed its data. The job can run fine while the source is stale. |
 | `equipment_types` | `id` and `label` for each filter, so the page has no hard-coded equipment list. |
 | `projects` | The open filings that sorted into at least one type. |
-| `closed_ids` | Every filing in the window that has closed, whatever its equipment. A saved project found here is closed. One found in neither list is "No longer listed". |
+| `closed_ids` | Closed filings in the window that the rules would list, because only those can have been saved. A saved project found here is closed. One found in neither list is "No longer listed". |
 
 Each project:
 
